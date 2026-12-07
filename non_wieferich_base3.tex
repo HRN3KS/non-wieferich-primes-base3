@@ -1,254 +1,501 @@
+% !TeX program = pdflatex
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,mathtools}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.02in]{geometry}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Counting base-three non-Wieferich primes by finite interpolation},pdfauthor={}}
+\hypersetup{pdftitle={Non-Wieferich primes to base 3},pdfauthor={}}
 \ifdefined\pdfinfoomitdate
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
 \fi
 \newtheorem{theorem}{Theorem}
-\newtheorem*{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
 \newcommand{\F}{\mathbb F}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\den}{\operatorname{den}}
-\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\,\mathrm d}
 \raggedbottom
+
 \begin{document}
-\title[Counting base-three non-Wieferich primes]{Counting base-three non-Wieferich primes\\ by finite interpolation}
-\date{}
+\title{Non-Wieferich primes to base 3}
+\subjclass[2020]{Primary 11A07. Secondary 11N05.}
+\keywords{Fermat quotient, Wieferich prime, harmonic sum, rational interpolation}
 \begin{abstract}
-For every fixed rational $c$, the primes at which the base-three Fermat quotient differs from $c$ have lower relative density at least $1/66$. A finite-difference identity turns one harmonic congruence into a short list of values of a rational function. We count integer tuples by recording these values and the integer quotients of their measurements. Interpolation proves that the record determines the tuple.
+We prove that the set of primes $p\ne3$ for which $3^{p-1}\not\equiv1\pmod{p^2}$ has lower relative density at least $1/66$ among the primes. The same bound holds for the primes at which the Fermat quotient to base $3$ differs from any fixed rational number modulo $p$.
 \end{abstract}
 \maketitle
-Write $q_p=(3^{p-1}-1)/p\pmod p$ for $p>3$. Fix $c\in\Q$ and put $\mathcal E=\{p>3:p\nmid\den(c),\ q_p\ne c\text{ in }\F_p\}$.
-\begin{theorem}
-$\displaystyle\liminf_{x\to\infty}\frac{\#\{p\le x:p\in\mathcal E\}}{\pi(x)}\ge\frac1{66}.$
+
+\section{Introduction}
+
+For a prime $p$ and an integer $a$ prime to $p$, the Fermat quotient
+\[
+ q_p(a)=\frac{a^{p-1}-1}{p}\pmod p
+\]
+is an element of $\F_p$. A prime $p\nmid a$ is non-Wieferich to base $a$ if $q_p(a)\ne0$. Our main result gives a quantitative bound for the avoidance of any fixed rational value by $q_p(3)$.
+
+\begin{theorem}\label{thm:main}
+Let $c\in\Q$, and let $\den(c)$ denote its positive denominator in lowest terms. Define
+\[
+ \mathcal E_c=\{p>3:p\nmid\den(c),\ q_p(3)\ne c\text{ in }\F_p\}.
+\]
+Then
+\[
+ \liminf_{x\to\infty}
+ \frac{\#\{p\le x:p\in\mathcal E_c\}}{\pi(x)}
+ \ge \frac1{66},
+\]
+where $\pi(x)$ is the number of primes up to $x$.
 \end{theorem}
-Taking $c=0$ counts non-Wieferich primes to base three. The same assertion holds for every fixed base $3^k$, $k\ge1$, since its Fermat quotient is $kq_p$ modulo $p$ and only finitely many primes divide $3k$.
 
-The congruence count follows the elementary version of the companion paper on non-Wall--Sun--Sun primes \cite{WSS}, in the line of work of Matsusaka and Bachmann \cite{MB}. At base three the moments have a direct bound in the original coordinates, so ordinary boxes suffice. For infinitude results with nonzero rational targets see \cite{MS,E}. The ordinary prime number theorem used in the two weighted counts is derived by elementary summation in Appendix~\ref{app}.
+In particular, the non-Wieferich primes to base $3$ have lower relative density at least $1/66$. For nonzero rational values, infinitude results for Fermat quotients were obtained by Matsusaka and Seki \cite{MS} and by Evans \cite{E}. The present argument is related to work of Matsusaka \cite{Matsusaka} and Bachmann \cite{Bachmann} and uses congruence counting as in the companion manuscript \cite{WSS}.
 
-\section{One harmonic sum and its finite differences}
-Set $O_j(t)=(t+j/3)^{-1}+(t-j/3)^{-1}$,
-$E_j(t)=(t+j/3)^{-1}-(t-j/3)^{-1}$ and $F=O_1-O_0$.
-Our only input specific to the Fermat quotient is
-\begin{equation}\label{harm}
- \sum_{n=1}^h F(n)\equiv 3+\tfrac92 q_p\pmod p,\qquad h=\lfloor p/6\rfloor.
-\end{equation}
-Indeed, put $H_s=\sum_{i=1}^s1/i$, $b=\lfloor p/3\rfloor$, $d=\lfloor p/2\rfloor$.
-The least positive residues $3j-p\lfloor3j/p\rfloor$ for $1\le j<p$ permute that range. Expanding their product modulo $p^2$ gives
-$3q_p=\sum_{j<p,\,j\ge1}\lfloor3j/p\rfloor/j=-2H_b$ in $\F_p$,
-using $H_s=H_{p-1-s}$ by reflection. The map $j\mapsto p-2j$ takes
-$p/3<j<p/2$ bijectively onto the positive odd integers below $p/3$.
-Thus $H_d-H_b=-2(H_b-H_h/2)$. Grouping the integers from $2$ to $3h+1$ by residue modulo three gives
-$\sum_{n=1}^h F(n)=3(H_{3h+1}-1-H_h)$.
-For $p=6h+1$ or $6h+5$, respectively, $3h+1=d+1$ or $d-1$; in both cases $H_{3h+1}=H_d+2$ modulo $p$. This proves \eqref{harm}.
+The proof starts from a harmonic-sum identity for $q_p(3)$. We use this identity to construct an injective map on integer tuples whose reductions at primes with $q_p(3)=c$ are determined by evaluations of a rational function. Counting the possible evaluations and comparing them with the number of integer inputs gives an upper bound for a weighted sum over those primes. To pass to density, we use the ordinary prime number theorem, whose elementary proof is recalled in Appendix~\ref{app}.
 
-Take $m\ge4$ and let $A,B$ consist of the positive integers up to $3m$ in the classes $\{0,1\},\{0,-1\}$ modulo three, respectively. Both sets have $2m$ elements. For each $a\in A,b\in B$ we now write
-\begin{equation}\label{primitive}
- E_a(t)O_b(t)=P_{ab}(t)-P_{ab}(t-1)+\lambda_{ab}F(t),
- \qquad P_{ab}(-1-t)=P_{ab}(t).
-\end{equation}
-Here are explicit primitives. Write $j=3u+r$ with $r=0,\pm1$, put $v_i=i+r/3$, and set
+\section{Harmonic sums and finite differences}\label{sec:harmonic}
+
+For $j\in\Z$ define the even and odd rational functions
+\begin{align*}
+ E_j(t)&=\frac1{t+j/3}-\frac1{t-j/3},\\
+ O_j(t)&=\frac1{t+j/3}+\frac1{t-j/3}.
+\end{align*}
+Put $F=O_1-O_0$. The following congruence expresses the Fermat quotient in terms of $F$.
+
+\begin{lemma}\label{lem:harm}
+If $p>3$ is prime and $h=\lfloor p/6\rfloor$, then
 \[
- S_j(t)=\sum_{i=1}^{u}\left(\frac1{t+v_i}-\frac1{t+1-v_i}\right),\qquad
- Q_{3u}(t)=\sum_{i=1}^{u}\left(\frac1{(t+i)^2}+\frac1{(t+1-i)^2}\right).
-\]
-Both sums are invariant under $t\mapsto-1-t$. With $\Delta S(t)=S(t)-S(t-1)$, telescoping gives $\Delta S_j=O_j-O_r$ and $\Delta Q_j=E_jO_j$ for $3\mid j$. For $a\ne b$, partial fractions give $E_aO_b=C_{ab}(O_a-O_b)$ with
-$C_{ab}=3((b-a)^{-1}-(b+a)^{-1})$. Thus, writing $\eps_j=\mathbf1_{3\nmid j}$, the pair $(P_{ab},\lambda_{ab})$ is
-\[
- \begin{cases}
- (C_{ab}(S_a-S_b),\ C_{ab}(\eps_a-\eps_b)),&a\ne b,\\
- (Q_a,0),&a=b.
- \end{cases}
-\]
-The second line uses $A\cap B\subset3\Z$. This choice of shared poles is what leaves only one harmonic sum in \eqref{primitive}.
-
-For any rational linear combination of these products $f=\Delta P+\lambda F$, set $z=-1/6$, $\gamma=3+9c/2$, and, for an integer $v\ge m$, define
-\begin{equation}\label{moment}
- \mathcal S_v(f)=P(z)-P(v)+\lambda\left(\gamma-\sum_{n=1}^v F(n)\right).
-\end{equation}
-This is a linear functional of $f$. Indeed, the sum of the simple-pole coefficients at all integer poles of $\Delta P$ is zero by translation, whereas that sum for $F$ is $-2$. Thus $\lambda$ is unique, and two choices of $P$ differ by a periodic rational function, hence by a constant (a pole would have infinitely many translates, and a periodic polynomial is constant).
-
-For $p>6m$, $p\nmid6\den(c)$, the terms of \eqref{moment} for $f=E_aO_b$ at $v=h$ are integral at $p$: the fixed-endpoint denominators before squaring are bounded by $6m$ after clearing sixths, and the variable-endpoint denominators by $3h+3m<p$ after clearing thirds. Since $h\equiv z$ or $-1-z\pmod p$, reflection and \eqref{harm} give $\mathcal S_h(E_aO_b)\equiv0$ if $q_p=c$. For any $L\ge m$, telescoping gives the identity
-\begin{equation}\label{factor}
- \mathcal S_L(f)=\mathcal S_h(f)+\sum_{L<n\le h}f(n),
-\end{equation}
-where reversing the endpoints negates the sum.
-
-\section{Clearing denominators by least common multiples}
-Fix $2m-3\le L\le2m$. For each occurrence of $j$ on either side form an integer $D_j$ as follows (the opposite side matters). Start with the least common multiple of
-\begin{enumerate}
-\item the reduced denominators of the individual reciprocals in $S_j(z)$, and of $(i\pm r/3)^{-1}$ for $1\le i\le L\pm u$, with corresponding signs;
-\item the positive numbers $|j-k|$ and $j+k$ for $k$ on the opposite side, omitting zero.
-\end{enumerate}
-Multiply this lcm by $\den(\gamma)$. Write $d_a,e_b$ for the factors on $A,B$.
-\begin{lemma}
-Each $d_a e_b\mathcal S_L(E_aO_b)$ is an integer. For $p>6m$ as above the values of $d_a E_a(n)$ and $e_b O_b(n)$ at the nodes of \eqref{factor} are integral at $p$. Uniformly in $L$,
-\[
- \log\Bigl(\prod_a d_a\prod_b e_b\Bigr)\le(41/2+o(1))m^2.
+ \sum_{n=1}^h F(n)\equiv 3+\frac92q_p(3)\pmod p.
 \]
 \end{lemma}
+
 \begin{proof}
-In a difference of two first-order terms in \eqref{moment} one may use
+Write $H_s=\sum_{i=1}^s 1/i$, $b=\lfloor p/3\rfloor$, and $d=\lfloor p/2\rfloor$. As $j$ runs from $1$ to $p-1$, the least positive residues $3j-p\lfloor 3j/p\rfloor$ permute the integers in that range. Expanding their product modulo $p^2$ and cancelling $(p-1)!$ gives
 \[
- S_j(L)+\sum_{n=1}^L O_r(n)=
- \sum_{i=1}^{L+u}\frac1{i+r/3}+\sum_{i=1}^{L-u}\frac1{i-r/3},
- \qquad O_r=O_0+\eps_j F .
+ 3q_p(3)=\sum_{j=1}^{p-1}\frac{\lfloor3j/p\rfloor}{j}=-2H_b
+ \qquad\text{in }\F_p.
 \]
-This is cancellation of the end terms in the two shifted sums. Thus the first lcm list clears the term belonging to $j$; $C_{ab}$ can be cleared on either side by the second list. On the diagonal the two factors together clear the squared denominators in $Q_j(z)$ and $Q_j(L)$ (at $L$ the integer denominators are at most $L+u$). This proves integrality.
+For the second equality, split the floor into the indicators of $j>p/3$ and $j>2p/3$. Reflection gives $H_{p-1}=0$ and $H_s=H_{p-1-s}$ in $\F_p$.
 
-For $n$ strictly above the smaller endpoint and at most the larger, $3n-j>0$. If $h\ge L$, then $3n+j\le3h+3m<p$. If $h<L$, the reciprocals $(n\pm j/3)^{-1}$ occur in the first list after writing $n\pm j/3=(n\pm u)\pm r/3$. Thus $d_aE_a(n)$ and $e_bO_b(n)$ are integral at $p$ in both cases.
-
-It remains to price the lcm's. All list entries (denominators in the first list) are at most $9m$. Primes $p\le3m$ cost at most $(12+o(1))m^2$: on each of $4m$ sides the first powers cost $\theta(3m)$ and the higher powers at most $O(\sqrt m\log m)$. The fixed factor costs $O_c(m)$.
-For $p>3m$ one power suffices. The following upper limits for its occurrence are in units of $m$, with $x=j/m$:
+The map $j\mapsto p-2j$ takes the integers in $(p/3,p/2)$ bijectively to the positive odd integers below $p/3$. Therefore
 \[
-\begin{array}{c|c|c}
- j & \text{condition} & p/m\ \text{at most}\\ \hline
- 3\mid j & \text{opposite fractional class equals }p\bmod 3 & 3+x\\
- 3\mid j & \text{otherwise} & 2x\\
- 3\nmid j & j\equiv p\pmod3 & 6+x\\
- 3\nmid j & j\equiv-p\pmod3 & \max(6-x,3+x/2)
-\end{array}
+ H_d-H_b=-2\left(H_b-\frac12H_h\right)
+ \qquad\text{in }\F_p,
 \]
-Indeed the two denominators at $z$, before cancellation and up to sign, are $6i+2r-1,6i+2r-5$, of absolute value at most $2j$. For $r=\pm1$ each is either $0$ or $r$ modulo three, and the only possible negative value is $-1$. A multiple of $p>3m$ here must therefore equal $p$ and, for fractional poles, match $j$ modulo three.
-At $L$, integer poles have denominators at most $3m$. Fractional poles have positive denominators in the classes $\pm j$, bounded respectively by $6m\pm j$. Only $p$ and $2p$ are possible multiples. Finally the second list can only contribute $j+k=p$; exactly one index is divisible by three, and the other matches $p$. These facts give all four limits.
-
-For each fixed $p>3m$, each line contains one residue class of indices on one side. Its count in an interval of indices of length $s$ is $s/3+O(1)$. If $H(x)$ denotes the limit in a line, its cost divided by $m^2$ is therefore at most
-$\frac13\int_0^3(H(x)-3)_+\,dx+o(1)$, where $y_+=\max(y,0)$.
-Indeed, counting first in $x$ gives the area under the cap above height three: the weighted prime sum in $t=p/m$ converges to integration in $t$ by $\theta(tm)/m\to t$ and step-function approximation. The $O(1)$ endpoint errors sum to $O(m)$ before normalization. In table order the four areas divided by three are $3/2,3/4,9/2,7/4$ (the last cap switches at $x=2$). Adding $12$ gives $41/2$.
+so $H_h=H_d+H_b$. Grouping the integers from $2$ to $3h+1$ by their residue classes modulo $3$ gives the rational identity
+\[
+ \sum_{n=1}^h F(n)=3(H_{3h+1}-1-H_h).
+\]
+If $p=6h+1$, then $3h+1=d+1$ and $(d+1)^{-1}=2$ in $\F_p$. If $p=6h+5$, then $3h+1=d-1$ and $d^{-1}=-2$ in $\F_p$. In both cases $H_{3h+1}=H_d+2$ in $\F_p$. Substituting $H_h=H_d+H_b$ and $H_b=-3q_p(3)/2$ proves the congruence.
 \end{proof}
 
-\section{Counting integer tuples from their samples}
-Choose a sufficiently large prime $q\nmid6\den(c)$ outside $\mathcal E$, and set
+Fix an integer $m\ge4$. We use two sets of positive indices, each of cardinality $2m$:
+\begin{align*}
+ A&=\{1\le j\le3m:j\equiv0\text{ or }1\pmod3\},\\
+ B&=\{1\le j\le3m:j\equiv0\text{ or }-1\pmod3\}.
+\end{align*}
+We write $\Delta R(t)=R(t)-R(t-1)$ for the backward difference of a rational function $R$.
+
+\begin{lemma}\label{lem:difference}
+For each $a\in A$ and $b\in B$, there exist a rational function $P_{ab}$ and a rational number $\lambda_{ab}$ such that
+\begin{equation}\label{primitive}
+ E_a(t)O_b(t)=\Delta P_{ab}(t)+\lambda_{ab}F(t),
+ \qquad P_{ab}(-1-t)=P_{ab}(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $j=3u+r$ with $r\in\{-1,0,1\}$ and $u\ge0$. Set
+\begin{align*}
+ S_j(t)&=\sum_{i=1}^{u}
+ \left(\frac1{t+i+r/3}-\frac1{t+1-i-r/3}\right),\\
+ Q_{3u}(t)&=\sum_{i=1}^{u}
+ \left(\frac1{(t+i)^2}+\frac1{(t+1-i)^2}\right).
+\end{align*}
+Both functions are invariant under $t\mapsto-1-t$. By telescoping,
 \[
- H=\lfloor q/6\rfloor,\qquad m=\lceil H/4\rceil,\qquad L=H-2m,\qquad N=2m .
+ \Delta S_j=O_j-O_r,
+ \qquad
+ \Delta Q_{3u}=E_{3u}O_{3u}.
 \]
-Then $2m-3\le L\le2m$, $q=24m+O(1)$, and $L<n\le H$ contains exactly $N$ integers. Each integer tuple $x=(x_b)_{b\in B}$ gives an odd rational function and $N$ integer measurements
+If $a\ne b$, partial fractions yield
 \[
+ E_aO_b=C_{ab}(O_a-O_b),
+ \qquad
+ C_{ab}=3\left(\frac1{b-a}-\frac1{b+a}\right).
+\]
+Let $\eps_j$ be $1$ if $3\nmid j$ and $0$ otherwise. Since $O_{-1}=O_1$, we have $O_r=O_0+\eps_j F$. We may therefore take
+\[
+ P_{ab}=C_{ab}(S_a-S_b),
+ \qquad
+ \lambda_{ab}=C_{ab}(\eps_a-\eps_b)
+ \quad(a\ne b).
+\]
+If $a=b$, then $3\mid a$ by the definition of $A$ and $B$. In that case we take $P_{aa}=Q_a$ and $\lambda_{aa}=0$.
+\end{proof}
+
+Put $z=-1/6$ and $\gamma=3+9c/2$. Every rational linear combination $f$ of the products $E_aO_b$ has a representation $f=\Delta P+\lambda F$ obtained from \eqref{primitive}. For integers $v\ge m$, define
+\begin{equation}\label{moment}
+ \mathcal S_v(f)=P(z)-P(v)
+ +\lambda\left(\gamma-\sum_{n=1}^{v}F(n)\right).
+\end{equation}
+This defines a linear functional on the span of the products. In fact, the sum of the residues of $\Delta P$ at its integer poles is zero, since shifting the variable by an integer preserves the sum. For $F$ the same sum equals $-2$. Thus $\lambda$ is uniquely determined by $f$. If two rational functions have the same difference, their difference is periodic. A periodic rational function has no poles and is a constant polynomial, so it does not affect \eqref{moment}.
+
+For integers $L,h\ge m$, telescoping \eqref{primitive} gives
+\begin{equation}\label{factor}
+ \mathcal S_L(f)-\mathcal S_h(f)=\sum_{L<n\le h} f(n).
+\end{equation}
+Here and below, if $h<L$, the sum denotes the negative of the sum over $h<n\le L$.
+
+Suppose now that $p>6m$, that $p\nmid6\den(c)$, and that $h=\lfloor p/6\rfloor$. The expressions in \eqref{moment} for $f=E_aO_b$ and $v=h$ are integral at $p$. After clearing sixths, the denominators of the simple fractions at $z$ are nonzero integers of absolute value at most $6m$. The denominators of $C_{ab}$ divide $(b-a)(b+a)$ for $a\ne b$, and both factors are prime to $p$. At $h$, after clearing thirds, the positive denominators are at most $3h+3m<p$. These observations also apply to the fractions that are squared. For $p\equiv1\pmod6$ we have $h\equiv z\pmod p$, and for $p\equiv-1\pmod6$ we have $h\equiv-1-z\pmod p$. By reflection and Lemma~\ref{lem:harm},
+\begin{equation}\label{eq:vanishing}
+ q_p(3)=c\quad\Longrightarrow\quad
+ \mathcal S_h(E_aO_b)\equiv0\pmod p
+ \qquad(a\in A,\ b\in B).
+\end{equation}
+
+\section{Denominator estimates}
+
+Fix an integer $L$ with $2m-3\le L\le2m$. For $J\in\{A,B\}$ and $j\in J$, let $J'$ be the other index set. Write $j=3u+r$ as above. Define $D_J(j)$ to be $\den(\gamma)$ times the least common multiple of the following integers:
+\begin{enumerate}
+ \item the reduced denominators of the individual summands
+ \[
+  \frac1{z+i+r/3},\qquad \frac1{z+1-i-r/3}
+  \qquad(1\le i\le u)
+ \]
+ and of the fractions $(i+r/3)^{-1}$ for $1\le i\le L+u$ and $(i-r/3)^{-1}$ for $1\le i\le L-u$;
+ \item the numbers $j+k$ and the nonzero numbers $|j-k|$ for $k\in J'$.
+\end{enumerate}
+Set $d_a=D_A(a)$ and $e_b=D_B(b)$.
+
+\begin{lemma}\label{lem:integrality}
+For all $a\in A$ and $b\in B$,
+\[
+ d_ae_b\mathcal S_L(E_aO_b)\in\Z .
+\]
+If $p>6m$ is prime and $h=\lfloor p/6\rfloor$, then $d_aE_a(n)$ and $e_bO_b(n)$ are integral at $p$ for every integer $n$ in the sum in \eqref{factor}.
+\end{lemma}
+
+\begin{proof}
+Cancellation in the shifted sums gives
+\begin{equation}\label{eq:shifted}
+ S_j(L)+\sum_{n=1}^L O_r(n)=
+ \sum_{i=1}^{L+u}\frac1{i+r/3}+
+ \sum_{i=1}^{L-u}\frac1{i-r/3}.
+\end{equation}
+Denote the right side by $V_j$. For $a\ne b$, substituting the formulas for $P_{ab}$ and $\lambda_{ab}$ into \eqref{moment} and using \eqref{eq:shifted} gives
+\[
+ \mathcal S_L(E_aO_b)
+ =C_{ab}\bigl[(S_a(z)-V_a+\gamma\eps_a)
+              -(S_b(z)-V_b+\gamma\eps_b)\bigr].
+\]
+The first list of denominators and the factor $\den(\gamma)$ clear the expression in each parenthesis at its own index. The second list clears $C_{ab}$ at either index, so we may use the opposite factor for $C_{ab}$ in each term of the difference. If $a=b$, we have $\mathcal S_L(E_aO_a)=Q_a(z)-Q_a(L)$. The reduced denominators of the reciprocals underlying these squares occur in the first list for $a$ on both sides. Hence their squares divide $d_ae_a$.
+
+For the second assertion, $n>m$ at every summation point, so $3n-j>0$. If $h\ge L$, then $3n+j\le3h+3m<p$ and all the reciprocals are already integral at $p$. If $h<L$, write $n\pm j/3=(n\pm u)\pm r/3$. The reduced denominators of the reciprocals occur in the first list because $1\le n\pm u\le L\pm u$.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+Uniformly for $2m-3\le L\le2m$ as $m\to\infty$,
+\[
+ \log\left(\prod_{a\in A}d_a\prod_{b\in B}e_b\right)
+ \le \left(\frac{41}{2}+o(1)\right)m^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The factors $\den(\gamma)$ contribute $O_c(m)$. All the integers in the two lists are at most $9m$. On each of the $4m$ factors the primes $p\le3m$ contribute at most
+\[
+ \theta(3m)+O(\sqrt m\log m),
+ \qquad \theta(x)=\sum_{p\le x}\log p.
+\]
+Indeed, only primes $p\le\sqrt{9m}$ can contribute higher powers. By the prime number theorem, the contribution from $p\le3m$ is at most $(12+o(1))m^2$.
+
+For $p>3m$, each least common multiple contains at most the first power of $p$. Write $x=j/m$. The following table gives upper bounds for $p/m$ whenever $p$ divides the least common multiple belonging to $j\in J$. In the first two rows the comparison concerns the nonzero residue class in $J'$.
+\[
+ \begin{array}{ccl}
+  \hline
+  \text{Index }j & \text{Condition} & \text{Upper bound for }p/m\\
+  \hline
+  3\mid j & J'\text{ contains indices congruent to }p\pmod3 & 3+x\\
+  3\mid j & J'\text{ has no such indices} & 2x\\
+  3\nmid j & j\equiv p\pmod3 & 6+x\\
+  3\nmid j & j\equiv-p\pmod3 & \max(6-x,3+x/2)\\
+  \hline
+ \end{array}
+\]
+To verify the table, first consider the fractions at $z$. Before cancellation, their denominators are $6i+2r-1$ and, up to sign, $6i+2r-5$. Their absolute values are at most $2j$. If $3\nmid j$, each of these integers is $0$ or $r$ modulo $3$, and the only possible negative value in the displayed lists is $-1$. Since $2j<2p$, a divisor $p>3m$ of one of these denominators is the denominator itself in absolute value. In the fractional case this requires $p\equiv j\pmod3$.
+
+In the sums at $L$, if $3\mid j$ the denominators are at most $3m$. Otherwise the positive denominators, before cancellation, belong to the classes $j$ and $-j$ modulo $3$ and are bounded by $6m+j$ and $6m-j$, respectively. A multiple of $p$ in either list must be $p$ or $2p$. If $p\equiv j\pmod3$, it follows that $p\le6m+j$. If $p\equiv-j\pmod3$, then either $p\le6m-j$ or $2p\le6m+j$. Finally, in the second list $p$ can divide only a sum $j+k=p$. Exactly one of the two indices is divisible by $3$, and the other is congruent to $p$ modulo $3$. The bound $p\le3m+j$ covers this case and also dominates $2j$.
+
+For each fixed $p>3m$, each row of the table uses one residue class of indices in one of the two sets. If $H(x)$ denotes its upper bound, the number of eligible indices in that row is at most
+\[
+ \frac m3\,\bigl|\{x\in[0,3]:H(x)\ge p/m\}\bigr|+O(1),
+\]
+where the vertical bars denote length. The error is uniform since each set here is a union of at most two intervals. For bounded piecewise continuous $g$, the prime number theorem gives
+\[
+ \frac1m\sum_{3m<p\le9m}g(p/m)\log p
+ \longrightarrow \int_3^9g(t)\dd t.
+\]
+This follows first for interval indicators and then by step-function approximation. Applying it row by row and integrating in the other order bounds the contribution of a row, divided by $m^2$, by
+\[
+ \frac13\int_0^3 (H(x)-3)_+\dd x+o(1),
+ \qquad s_+=\max(s,0).
+\]
+The four integrals with the factor $1/3$ are $3/2$, $3/4$, $9/2$, and $7/4$, respectively. For the last integral the two linear functions meet at $x=2$. Adding these bounds to $12$ gives $41/2$.
+\end{proof}
+
+\section{Interpolation and congruence counting}\label{sec:count}
+
+Assume that there are infinitely many primes outside $\mathcal E_c$ and let $q$ be one of them, sufficiently large that $q\nmid6\den(c)$. Set
+\[
+ H=\left\lfloor\frac q6\right\rfloor,\qquad
+ m=\left\lceil\frac H4\right\rceil,\qquad
+ N=2m,\qquad L=H-N.
+\]
+These choices give $2m-3\le L\le2m$, $q=24m+O(1)$, and exactly $N$ integers in $(L,H]$.
+
+For $x=(x_b)_{b\in B}\in\Z^B$ put
+\begin{equation}\label{eq:map}
  G_x(t)=\sum_{b\in B}x_be_bO_b(t),\qquad
  Y_a(x)=d_a\mathcal S_L(E_aG_x)\quad(a\in A).
-\]
-For every $p>6m$ with $q_p=c$ and $p\nmid6\den(c)$, equation~\eqref{factor} gives
+\end{equation}
+By Lemma~\ref{lem:integrality}, each $Y_a(x)$ is an integer. If $p>6m$, $p\nmid6\den(c)$, and $q_p(3)=c$, then \eqref{factor} and \eqref{eq:vanishing} give
 \begin{equation}\label{measure}
- Y_a(x)\equiv\sum_{L<n\le h} \bigl(d_aE_a(n)\bigr)G_x(n)\pmod p .
+ Y_a(x)\equiv\sum_{L<n\le h} d_aE_a(n)G_x(n)\pmod p,
+ \qquad h=\lfloor p/6\rfloor .
 \end{equation}
-Thus the $|h-L|$ samples of $G_x$ determine all the measurements modulo $p$, including when $p$ divides a clearing factor.
+All factors in the sum are integral at $p$ by Lemma~\ref{lem:integrality}. In particular, the values of $G_x(n)$ at the $|h-L|$ points of this sum determine every $Y_a(x)$ modulo $p$.
 
-\emph{Why the measurements distinguish integer inputs.}
-At $q$ all clearing factors are units. For either pole set $J=A,B$, the fractions
-$\sum_{j\in J}u_j/(X-j^2/9)$ take every prescribed list of values at the $N$ points $X=n^2$, $L<n\le H$, exactly once over $\F_q$. Indeed, the pole squares are distinct within each set, the node squares are distinct ($2\max(j,n)<q$), and $0<3n-j\le3n+j<q$. Vanishing at every node forces the numerator of degree $<N$ to vanish identically. Evaluating the cleared numerator at each pole square gives $u_j=0$. Counting the $q^N$ possible inputs and lists proves existence as well.
-Since $E_j(n)=-(2j/3)/(n^2-j^2/9)$, a combination of the $d_aE_a$ can pick out any single node in \eqref{measure}. If every $Y_a(x)=0$, this gives $G_x(n)=0$ at every node. Dividing by $2n$ and using $O_b(n)=2n/(n^2-b^2/9)$, uniqueness on $B$ gives $q\mid x_b$ for all $b$. Any nonzero integer solution could first be divided by its largest common power of $q$, a contradiction. Additivity proves the assertion.
+\begin{lemma}\label{lem:injective}
+The map $x\mapsto(Y_a(x))_{a\in A}$ on $\Z^B$ is injective.
+\end{lemma}
 
-\emph{How many records fit in a box.}
-Let $\mathcal P$ be the primes $6m<p<q$ outside $\mathcal E$, $P=\prod_{p\in\mathcal P}p$, and $r_p=|\lfloor p/6\rfloor-L|$. For large $q$ every $p\in\mathcal P$ is prime to $6\den(c)$. For $T>0$ take all integer inputs with $|e_bx_b|\le T$. Record the $r_p$ samples modulo each $p\in\mathcal P$ and the $N$ integers $\lfloor Y_a(x)/P\rfloor$. This record determines $x$. Equal samples make the difference of each measurement divisible by every $p$, hence by $P$. Equal quotients put that difference strictly between $-P$ and $P$. The measurements therefore agree.
-
-From the explicit sums, $|\mathcal S_L(E_aO_b)|\le C_c m$ uniformly: each sum has $O(m)$ terms of bounded size and $|C_{ab}|\le6$. Hence $|Y_a(x)|\le d_a NC_c mT$. Counting records gives
+\begin{proof}
+At $p=q$, the summation points in \eqref{measure} are the integers $L<n\le H$. For either $J=A$ or $J=B$, consider the evaluation of
 \[
- \prod_b(2\lfloor T/e_b\rfloor+1)\le
- \prod_{p\in\mathcal P}p^{r_p}
- \prod_a\left(2+\frac{2d_aNC_c mT}{P}\right).
+ R(X)=\sum_{j\in J}\frac{u_j}{X-j^2/9}
+ \qquad(u_j\in\F_q)
 \]
-Divide by $(2T)^N$ and let $T\to\infty$ with $q$ fixed. By the denominator lemma, writing $w(p)=N-|\lfloor p/6\rfloor-L|$ throughout the interval,
-\begin{equation}\label{count}
- \sum_{p\in\mathcal P}w(p)\log p\le N\log(NC_c m)+\log\Bigl(\prod_a d_a\prod_b e_b\Bigr)
- \le (41/2+o(1))m^2 .
-\end{equation}
+at the $N$ points $X=n^2$. The squares of the indices in $J$ are distinct in $\F_q$, as are the squares of the summation points, since twice every index and summation point is less than $q$. Moreover, $0<3n-j\le3n+j<q$, so none of the evaluation points is a pole. If all the evaluations vanish, clearing the denominators gives a polynomial of degree at most $N-1$ with $N$ distinct roots. This polynomial is zero, and evaluating it at the pole squares shows that every $u_j$ vanishes. The $q^N$ possible tuples $(u_j)$ therefore give every list of $N$ values exactly once.
 
-\section{Keeping the location of the primes}
-On $6m<p<q$ the weight $w(p)$ differs by $O(1)$ from $m(2-|p/(6m)-2|)$. The ordinary prime number theorem, applied to its two linear pieces, gives
+Since $q>9m$ and $q\nmid\den(\gamma)$, all $d_a$ and $e_b$ are units modulo $q$. At the summation points,
+\[
+ E_a(n)=-\frac{2a/3}{n^2-a^2/9},\qquad
+ O_b(n)=\frac{2n}{n^2-b^2/9}.
+\]
+If every $Y_a(x)$ vanishes, apply the interpolation just proved for $J=A$ to take a linear combination of the functions $d_aE_a$ whose value is $1$ at one prescribed summation point and $0$ at the others. Equation~\eqref{measure} then shows that $G_x$ vanishes at the prescribed point. Thus $G_x$ vanishes at all $N$ points. Dividing its values by $2n$ and applying the same uniqueness statement for $J=B$ gives $x_b\equiv0\pmod q$ for every $b$. If a nonzero tuple lay in the kernel, we could divide all of its coordinates by their highest common power of $q$ and obtain a tuple in the kernel with at least one coordinate prime to $q$. Hence the kernel is trivial.
+\end{proof}
+
+Let $\mathcal P$ denote the primes $6m<p<q$ outside $\mathcal E_c$, and write
+\[
+ P=\prod_{p\in\mathcal P}p,\qquad r_p=|\lfloor p/6\rfloor-L|.
+\]
+For all sufficiently large $q$, every $p\in\mathcal P$ is prime to $6\den(c)$, so \eqref{measure} applies. For $T>0$, consider the integer inputs with $|e_bx_b|\le T$ for all $b$. Associate to each input the following data:
+\begin{enumerate}
+ \item for each $p\in\mathcal P$, the $r_p$ values $G_x(n)\pmod p$ from \eqref{measure};
+ \item for each $a\in A$, the integer $\lfloor Y_a(x)/P\rfloor$.
+\end{enumerate}
+If two inputs give the same first set of data, their corresponding integers $Y_a(x)$ agree modulo every $p\in\mathcal P$, hence modulo $P$. Equality in the second set then implies equality of the integers themselves, by uniqueness of quotient and remainder. Lemma~\ref{lem:injective} shows that the two inputs agree.
+
+The formulas in Section~\ref{sec:harmonic} give $|\mathcal S_L(E_aO_b)|\le C_cm$ for a constant $C_c\ge1$ uniform in $a,b,m,L$. Each sum has $O(m)$ terms of bounded absolute value, and the coefficients $C_{ab}$ have absolute value at most $6$. It follows from \eqref{eq:map} that $|Y_a(x)|\le d_a NC_cmT$. Comparing the number of inputs with the number of possible lists gives
+\[
+ \prod_{b\in B}\left(2\left\lfloor\frac{T}{e_b}\right\rfloor+1\right)
+ \le
+ \left(\prod_{p\in\mathcal P} p^{r_p}\right)
+ \prod_{a\in A}\left(2+\frac{2d_aNC_cmT}{P}\right).
+\]
+Divide by $(2T)^N$ and let $T\to\infty$ with $q$ fixed. After taking logarithms we obtain
+\begin{align}
+ \sum_{p\in\mathcal P}(N-r_p)\log p
+ &\le N\log(NC_cm)+
+    \log\left(\prod_{a\in A}d_a\prod_{b\in B}e_b\right)\notag\\
+ &\le \left(\frac{41}{2}+o(1)\right)m^2,\label{count}
+\end{align}
+where the second inequality follows from Lemma~\ref{lem:cost} as $q\to\infty$.
+
+\section{The density bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If the complement of $\mathcal E_c$ among the primes is finite, then $\mathcal E_c$ has relative density $1$. We may therefore assume that this complement is infinite and use the parameters of Section~\ref{sec:count}. For primes $6m<p<q$ put
+\[
+ w(p)=N-|\lfloor p/6\rfloor-L|
+     =m\left(2-\left|\frac{p}{6m}-2\right|\right)+O(1).
+\]
+The prime number theorem and $q=24m+O(1)$ give
 \[
  \frac1{m^2}\sum_{6m<p<q}w(p)\log p
- =\int_6^{24}(2-|t/6-2|)\,dt+o(1)=21+o(1).
+ =\int_6^{24}\left(2-\left|\frac{t}{6}-2\right|\right)\dd t+o(1)
+ =21+o(1).
 \]
-Here moving the upper endpoint by $O(1)$ costs $O(m\log m)$. Subtracting \eqref{count} shows that the primes of $\mathcal E$ in this interval contribute at least $(1/2-o(1))m^2$.
-
-Write $U(x)=\sum_{p\le x,\,p\in\mathcal E}\log p$ and $d=\liminf_{x\to\infty} U(x)/x$.
-Since $\theta(x)\sim x$, the same lower limit is obtained for $U(x)/\theta(x)$. If the complement is finite then $d=1$. Otherwise this ratio can only increase between successive primes outside $\mathcal E$, since each intervening prime adds the same weight to both sums. We may thus take $q\to\infty$ through such primes with $U(q)=(d+o(1))q$.
-
-Within the counting interval $w(p)\le\min(p/6,2m)+O(1)$. The contribution from $\mathcal E$ is therefore at most
-\begin{equation}\label{layers}
- m\{U(q)-U(6m)\}
- +\frac16\int_{6m}^{12m}\{U(q)-U(t)\}\,dt+O(m).
+Subtracting \eqref{count} yields
+\begin{equation}\label{eq:lower}
+ \sum_{\substack{6m<p<q\\p\in\mathcal E_c}}w(p)\log p
+ \ge \left(\frac12-o(1)\right)m^2.
 \end{equation}
-Indeed, a prime $6m<p<q$ receives $m$ from the first term and $\min(p-6m,6m)/6$ from the second. Uniformly for $6m\le t\le12m$ we have $U(t)\ge(d-o(1))t$ by the definition of lower limit. Using $q=24m+O(1)$ in \eqref{layers} gives
-\[
- \tfrac12\le d\left[(24-6)+\tfrac16\int_6^{12}(24-t)\,dt\right]+o(1)
- =33d+o(1).
-\]
-Hence $d\ge1/66$. Finally $\#\{p\le x:p\in\mathcal E\}\ge U(x)/\log x$ and $\pi(x)\sim x/\log x$, as required.\qed
 
-\clearpage
+Put $U(x)=\sum_{p\le x,\;p\in\mathcal E_c}\log p$ and $\delta=\liminf_{x\to\infty} U(x)/x$. Since $\theta(x)\sim x$, we also have $\delta=\liminf_{x\to\infty}U(x)/\theta(x)$. Between successive primes outside $\mathcal E_c$ the ratio $U(x)/\theta(x)$ is nondecreasing, because each intervening prime adds the same amount to numerator and denominator. We may therefore choose an unbounded sequence of primes $q$ outside $\mathcal E_c$ along which
+\[
+ U(q)=(\delta+o(1))q.
+\]
+Uniformly on $6m\le t\le12m$ we have $U(t)\ge(\delta-o(1))t$ by the definition of $\delta$.
+
+On the interval $6m<p<q$, we have $w(p)\le\min(p/6,2m)+O(1)$. The contribution of the $O(1)$ term to the weighted sum is $O(m)$. For each prime in this interval the remaining bound is
+\[
+ \min(p/6,2m)=m+\frac16\int_{6m}^{12m}\mathbf1_{\{t<p\}}\dd t.
+\]
+Summing this identity over $p\in\mathcal E_c$ with weight $\log p$ gives the upper bound
+\begin{align*}
+ &m\{U(q)-U(6m)\}
+   +\frac16\int_{6m}^{12m}\{U(q)-U(t)\}\dd t+O(m)\\
+ &\qquad\le
+ m^2\left(\delta\left[18+\frac16\int_6^{12}(24-t)\dd t\right]+o(1)\right)
+ = (33\delta+o(1))m^2.
+\end{align*}
+Here $q$ itself lies outside $\mathcal E_c$. Comparing with \eqref{eq:lower} gives $\delta\ge1/66$. Finally,
+\[
+ \#\{p\le x:p\in\mathcal E_c\}\ge\frac{U(x)}{\log x},
+ \qquad \pi(x)\sim\frac{x}{\log x},
+\]
+which proves the theorem.
+\end{proof}
+
+\begin{corollary}
+For every fixed integer $k\ge1$ and every $c\in\Q$, the primes $p\nmid 3\den(c)$ for which $q_p(3^k)\ne c$ have lower relative density at least $1/66$.
+\end{corollary}
+
+\begin{proof}
+The binomial theorem gives $q_p(3^k)=kq_p(3)$ in $\F_p$. Apply Theorem~\ref{thm:main} to $c/k$ and omit the finitely many primes dividing $k$.
+\end{proof}
+
 \appendix
-\section{The prime estimate by elementary summation}\label{app}
-For completeness we derive $\theta(x)\sim x$. This is the classical Selberg argument \cite{Selberg,Erdos}; the details here use finite convolutions and real-variable partial summation. Readers taking the ordinary prime number theorem as known may omit the appendix.
+\section{An elementary proof of the prime number theorem}\label{app}
 
-Write $\Lambda(p^k)=\log p$ for $k\ge1$, with $\Lambda(n)=0$ otherwise, and $\psi(x)=\sum_{n\le x}\Lambda(n)$. Since each prime power in $(n,2n]$ contributes its prime to $\binom{2n}{n}$ by the factorial valuation formula,
-$\psi(2n)-\psi(n)\le 2n\log 2$. Summing at powers of two gives $\psi(x)=O(x)$. Now
-$\log(\lfloor x\rfloor!)=\sum_{n\le x}\Lambda(n)\lfloor x/n\rfloor$
-and integral comparison for $\sum\log n$ give
-\begin{equation}\label{mert}
- \sum_{n\le x}\frac{\Lambda(n)}n=\log x+O(1).
-\end{equation}
-
-\textit{The convolution identity.}
-Write $*$ for divisor convolution, $\ell(n)=\log n$, $\mathbf1(n)=1$, $d=\mathbf1*\mathbf1$, and $\mu$ for the M\"obius function. With $\ell^2$ denoting pointwise squaring,
+We give an elementary proof of the prime number theorem based on Selberg's convolution identity \cite{Selberg,Erdos}. Let $\Lambda$ be the von Mangoldt function and put $\psi(x)=\sum_{n\le x}\Lambda(n)$. The factorial valuation formula gives
 \[
- W:=\ell\Lambda+\Lambda*\Lambda=\mu*\ell^2.
+ \psi(2n)-\psi(n)\le \log\binom{2n}{n}\le2n\log 2.
 \]
-Indeed $\mathbf1*\Lambda=\ell$; multiplying by $\ell$ differentiates a convolution by the product rule since $\log(ab)=\log a+\log b$. We show
-\begin{equation}\label{sel}
- \sum_{n\le y}W(n)=2y\log y+O(y)\qquad(y\ge1).
+Indeed, a power $p^k\in(n,2n]$ contributes one to the $p$-adic valuation of $\binom{2n}{n}$, and every term in the valuation formula is nonnegative. Summing at powers of two gives $\psi(x)=O(x)$. The identity
+\[
+ \log(\lfloor x\rfloor!)=\sum_{n\le x}\Lambda(n)\lfloor x/n\rfloor
+\]
+then yields
+\begin{equation}\label{mert}
+ \sum_{n\le x}\frac{\Lambda(n)}n=\log x+O(1),
 \end{equation}
-Let $\gamma_0$ be Euler's constant. Counting divisor pairs on either side of $\sqrt y$ gives
-$\sum_{n\le y}d(n)=2\sum_{k\le\sqrt y}\lfloor y/k\rfloor-\lfloor\sqrt y\rfloor^2
-=y(\log y+2\gamma_0-1)+O(\sqrt y)$, using $H_k=\log k+\gamma_0+O(1/k)$ by integral comparison. Since $2(\mathbf1*\ell)(n)=d(n)\log n$, partial summation gives, for $v=\log y$,
+by replacing each floor by $x/n$ with error $O(1)$ and comparing the sum of logarithms with its integral.
+
+Write $*$ for Dirichlet convolution. Let $\ell(n)=\log n$, let $\mathbf1$ be the constant function $1$, let $\tau(n)=\sum_{k\mid n}1$, and let $\mu$ be the M\"obius function. We have
+\[
+ W:=\ell\Lambda+\Lambda*\Lambda=\mu*\ell^2,
+\]
+where the products $\ell\Lambda$ and $\ell^2$ are pointwise. This follows from $\mathbf1*\Lambda=\ell$ and the product rule for multiplication by $\ell$ under convolution, which follows from $\log(ab)=\log a+\log b$.
+
+We next show that
+\begin{equation}\label{sel}
+ \sum_{n\le y}W(n)=2y\log y+O(y).
+\end{equation}
+Counting divisor pairs with at least one coordinate at most $\sqrt y$ gives
+\[
+ \sum_{n\le y}\tau(n)
+ =2\sum_{k\le\sqrt y}\left\lfloor\frac yk\right\rfloor
+  -\lfloor\sqrt y\rfloor^2
+ =y(\log y+2\gamma_0-1)+O(\sqrt y),
+\]
+where $\gamma_0$ is Euler's constant. Since $2(\mathbf1*\ell)(n)=\tau(n)\log n$, partial summation gives, with $v=\log y$,
 \[
  \sum_{n\le y}2(\mathbf1*\ell)(n)
- =y\{v^2+(2\gamma_0-2)v+2-2\gamma_0\}+O(\sqrt y\log(2y)).
+ =y\{v^2+(2\gamma_0-2)v+2-2\gamma_0\}
+   +O(\sqrt y\log(2y)).
 \]
-Similarly $\sum_{n\le y}\ell(n)^2=y(v^2-2v+2)+O(\log^2(2y))$. Hence
-$G=\ell^2-2\mathbf1*\ell+2\gamma_0 d-4\gamma_0^2\mathbf1$ has partial sums $O(\sqrt y\log^2(2y))$. Convolving with $\mu$ leaves partial sums $O(y)$, since
-$\sum_{k\le y}\sqrt{y/k}\log^2(2y/k)=O(y)$ by grouping $k$ in dyadic intervals. But $\mu*G=W-2\ell+2\gamma_0\mathbf1-4\gamma_0^2\mathbf1_{n=1}$. This proves \eqref{sel}.
-
-\textit{An averaging inequality.}
-Set $R(x)=\psi(x)-x$. By partial summation, $\sum_{n\le x}\ell(n)\Lambda(n)=\psi(x)\log x+O(x)$. Expanding \eqref{sel} and using \eqref{mert} gives
-$R(x)\log x=-\sum_{n\le x}\Lambda(n)R(x/n)+O(x)$.
-Multiply by $\log x=\log n+\log(x/n)$ inside the sum and use the same identity at $x/n$ in the second part. Taking absolute values yields
+Also, integral comparison gives
 \[
- |R(x)|\log^2x\le\sum_{n\le x}W(n)|R(x/n)|+O(x\log(2x)).
+ \sum_{n\le y}\ell(n)^2
+ =y(v^2-2v+2)+O(\log^2(2y)).
 \]
-In this sum \eqref{sel} permits replacement of $W$ by $2\log t\,dt$ at cost $O(x\log(2x))$. In detail, the cumulative error is $O(t)$; partial summation against $|R(x/t)|$ costs the endpoint errors $O(x)$ and at most a constant times
-$\int_1^x t(x/t^2)\,dt+\sum_{n\le x}(x/n)\Lambda(n)$, by the continuous variation and the jumps of $R(x/t)$. Both are $O(x\log(2x))$ by \eqref{mert}. Write $r(u)=e^{-u}R(e^u)$. On putting $x=e^T$ the inequality becomes
+Consequently
+\[
+ G=\ell^2-2\mathbf1*\ell+2\gamma_0\tau-4\gamma_0^2\mathbf1
+\]
+has partial sums $O(\sqrt y\log^2(2y))$. The partial sums of $\mu*G$ are $O(y)$, since
+\[
+ \sum_{k\le y}\sqrt{y/k}\,\log^2(2y/k)=O(y).
+\]
+For this last bound, group the indices into intervals $y/2^{j+1}<k\le y/2^j$ and sum the resulting convergent series in $j$. Convolution with $\mu$ gives
+\[
+ \mu*G=W-2\ell+2\gamma_0\mathbf1-4\gamma_0^2\mathbf1_{\{n=1\}}.
+\]
+This proves \eqref{sel}.
+
+Put $R(x)=\psi(x)-x$. Since $\psi(x)=O(x)$, partial summation gives $\sum_{n\le x}\ell(n)\Lambda(n)=\psi(x)\log x+O(x)$. Expanding the convolution in \eqref{sel} and applying \eqref{mert} now gives
+\[
+ R(x)\log x=-\sum_{n\le x}\Lambda(n)R(x/n)+O(x).
+\]
+Multiply by $\log x=\log n+\log(x/n)$ inside the sum and apply the same identity at $x/n$ to the part containing $\log(x/n)$. This gives
+\[
+ R(x)\log^2 x
+ =\sum_{n\le x}\bigl((\Lambda*\Lambda)(n)-\ell(n)\Lambda(n)\bigr)
+         R(x/n)+O(x\log(2x)).
+\]
+In particular,
+\[
+ |R(x)|\log^2 x
+ \le\sum_{n\le x}W(n)|R(x/n)|+O(x\log(2x)).
+\]
+By \eqref{sel}, the cumulative difference between the weights $W(n)$ and the measure $2\log t\dd t$ on $[1,x]$ is $O(t)$ at $t$. Partial summation therefore replaces the last sum by $\int_1^x 2\log t\,|R(x/t)|\dd t$ with error $O(x\log(2x))$. In detail, the boundary terms are $O(x)$ because $R(u)=O(u)$. Between jumps, $|R(x/t)|$ varies at a rate bounded by $x/t^2$. At $t=x/n$ its variation at the jump is at most $\Lambda(n)$. The weighted variation is thus bounded by a constant times
+\[
+ \int_1^x t\,\frac{x}{t^2}\dd t+
+ \sum_{n\le x}\frac{x}{n}\Lambda(n)=O(x\log(2x)).
+\]
+
+Write $r(u)=e^{-u}R(e^u)$ and substitute $x=e^T$ in the resulting integral inequality. We obtain
 \begin{equation}\label{avg}
- |r(T)|\le\frac2{T^2}\int_0^T (T-v)|r(v)|\,dv+O(1/T).
+ |r(T)|\le\frac{2}{T^2}\int_0^T (T-v)|r(v)|\dd v+O(1/T).
 \end{equation}
-Also $r$ is bounded, and $\int_0^T r(v)\,dv=\sum_{n\le e^T}\Lambda(n)/n-e^{-T}\psi(e^T)-T=O(1)$.
-
-\textit{Why the average contracts.}
-On large arguments $r$ varies uniformly little over short intervals. To see this, for $0<b<1/2$, $N=\lfloor(1+b)y\rfloor$ and $k=N-\lfloor y\rfloor$, every prime in $(y,(1+b)y]$ divides $\binom Nk$. Its logarithm is at most $k\log(eN/k)$ by $k!\ge(k/e)^k$. Higher prime powers up to $2y$ together contribute $O(\sqrt y\log^2(2y))$. Thus
+The function $r$ is bounded. Its primitive is also bounded, since \eqref{mert} gives
 \[
- \limsup_{u\to\infty}\sup_{0\le s\le\log(1+b)}|r(u+s)-r(u)|
- \ll b\log(2/b),
+ \int_0^T r(v)\dd v
+ =\sum_{n\le e^T}\frac{\Lambda(n)}n-e^{-T}\psi(e^T)-T=O(1).
 \]
-using also $\psi(y)=O(y)$.
 
-Suppose $a=\limsup |r|>0$. Fix $s>0$ so small that on any interval of length $s$ sufficiently far out the oscillation is at most $a/8$. Since the primitive of $r$ is bounded, every sufficiently long interval contains a value $\le a/8$ and a value $\ge-a/8$. Subdividing the interval in steps of length at most $s$ between those points produces a value with $|r|\le a/4$. Consequently every block of some fixed length $B$ sufficiently far out contains a subinterval of length $s$ where $|r|\le a/2$ (apply the previous argument inside the block with its last $s$ removed). On $[0,T/2]$ these subintervals have total length at least $sT/(2B)-O(1)$ and weight $2(T-v)/T^2\ge1/T$. Elsewhere $|r|\le a+\epsilon$ apart from a fixed initial interval, of weight $O_\epsilon(1/T)$. Taking the upper limit in \eqref{avg} gives $a\le a+\epsilon-as/(4B)$. Sending $\epsilon$ to zero is a contradiction. Hence $\psi(x)\sim x$; removing higher powers gives $\theta(x)\sim x$, and partial summation gives $\pi(x)\sim x/\log x$.\qed
+To bound the oscillation of $r$, fix $0<b<1/2$. For large $y$ set $N=\lfloor(1+b)y\rfloor$ and $k=N-\lfloor y\rfloor$. Every prime in $(y,(1+b)y]$ divides $\binom Nk$, since it appears in the numerator and exceeds $k$. The logarithm of this binomial coefficient is at most $k\log(eN/k)$, by $k!\ge(k/e)^k$. The higher prime powers up to $2y$ contribute $O(\sqrt y\log^2(2y))$. Combining these bounds with $\psi(y)=O(y)$ gives
+\[
+ \limsup_{u\to\infty}
+ \sup_{0\le s\le\log(1+b)}
+ |r(u+s)-r(u)|\ll b\log(2/b).
+\]
 
-\smallskip
-\noindent\textit{Acknowledgment.} This research draft was developed with AI assistance. The finite checks accompanying the manuscript are supplementary.
+Suppose that $a=\limsup_{u\to\infty}|r(u)|>0$. Choose $s>0$ so that the oscillation of $r$ on any interval of length $s$ sufficiently far out is at most $a/8$. Since the primitive is bounded, any sufficiently long interval contains a point with $r\le a/8$ and a point with $r\ge-a/8$. Subdivide the interval between these two points in steps of length at most $s$. There is then a point in the interval with $|r|\le a/4$. Thus every block of some fixed length $B$ sufficiently far out contains a subinterval of length $s$ on which $|r|\le a/2$. To ensure that the subinterval lies in the block, apply the preceding argument after removing the last $s$ of the block and extend to the right of the point it gives.
+
+In $[0,T/2]$ these subintervals have total length at least $sT/(2B)-O(1)$, and the weight $2(T-v)/T^2$ there is at least $1/T$. For any $\epsilon>0$ we have $|r|\le a+\epsilon$ outside a fixed initial interval. The weight of that initial interval is $O_\epsilon(1/T)$. Taking the upper limit in \eqref{avg} gives
+\[
+ a\le a+\epsilon-\frac{as}{4B}.
+\]
+Letting $\epsilon\to0$ gives a contradiction. Hence $\psi(x)\sim x$. Removing the higher prime powers gives $\theta(x)\sim x$, from which partial summation yields $\pi(x)\sim x/\log x$. \qed
+
 \begin{thebibliography}{9}
-\bibitem{WSS} \emph{A positive density of non-Wall--Sun--Sun primes}, companion manuscript, elementary-proof revision, section on congruence counting (2026).
-\bibitem{MB} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes}, preprint (2026); T. Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}, arXiv:2611.36287.
-\bibitem{MS} T. Matsusaka and S. Seki, \emph{Some results on naive transcendence in the ring of integers modulo infinitely large primes}, arXiv:2604.25566, Thm.~8.1.
-\bibitem{E} D. Evans, \emph{Irrationality of finite logarithms in a congruence-class ad\'ele ring}, arXiv:2607.27774, Thm.~1.2(i).
-\bibitem{Selberg} A. Selberg, \emph{An elementary proof of the prime-number theorem}, Ann. of Math. (2) \textbf{50} (1949), 305--313.
-\bibitem{Erdos} P. Erd\H{o}s, \emph{On a new method in elementary number theory which leads to an elementary proof of the prime number theorem}, Proc. Nat. Acad. Sci. USA \textbf{35} (1949), 374--384.
+\bibitem{Bachmann}
+H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes}, preprint, 2026.
+
+\bibitem{Erdos}
+P. Erd\H{o}s, \emph{On a new method in elementary number theory which leads to an elementary proof of the prime number theorem}, Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 374--384.
+
+\bibitem{E}
+D. Evans, \emph{Irrationality of finite logarithms in a congruence-class ad\'ele ring}, arXiv:2607.27774, Theorem 1.2(i).
+
+\bibitem{Matsusaka}
+T. Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}, arXiv:2611.36287.
+
+\bibitem{MS}
+T. Matsusaka and S. Seki, \emph{Some results on naive transcendence in the ring of integers modulo infinitely large primes}, arXiv:2604.25566, Theorem 8.1.
+
+\bibitem{WSS}
+\emph{A positive density of non-Wall--Sun--Sun primes}, companion manuscript, elementary proof, 2026.
+
+\bibitem{Selberg}
+A. Selberg, \emph{An elementary proof of the prime-number theorem}, Ann. of Math. (2) \textbf{50} (1949), 305--313.
 \end{thebibliography}
 \end{document}

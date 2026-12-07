@@ -1,4 +1,4 @@
-# Counting base-three non-Wieferich primes by finite interpolation
+# Non-Wieferich primes to base 3
 
 [Paper (PDF)](non_wieferich_base3.pdf) · [LaTeX source](non_wieferich_base3.tex)
 
@@ -17,4 +17,4 @@ Build the manuscript with pdfLaTeX using the command below. The finite checks re
 
 The [counting verifier](verify_counting.py) checks the reconstruction from samples and integer quotients, interpolation at individual nodes, and the weight and area used for the density bound. It uses varying auxiliary targets to exercise the finite congruences. The theorem fixes the target before taking limits. The [output](verification_counting.log) records the run. The earlier verification scripts remain available for the shared harmonic identities and denominator calculations.
 
-This is an AI-assisted research draft for independent review. The finite checks are supplementary to the proof.
+AI tools assisted in preparing and revising the manuscript. The finite checks are supplementary to the proof.
