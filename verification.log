@@ -1,0 +1,21 @@
+m=2: OK {'integer': 80, 'congruence': 784, 'rank': 13, 'anchor': 0, 'local_poles': 2}
+m=3: OK {'integer': 180, 'congruence': 2520, 'rank': 17, 'anchor': 1, 'local_poles': 2}
+m=4: OK {'integer': 320, 'congruence': 5120, 'rank': 19, 'anchor': 1, 'local_poles': 2}
+m=5: OK {'integer': 500, 'congruence': 10000, 'rank': 21, 'anchor': 0, 'local_poles': 4}
+m=6: OK {'integer': 720, 'congruence': 16560, 'rank': 24, 'anchor': 0, 'local_poles': 5}
+m=7: OK {'integer': 980, 'congruence': 25480, 'rank': 26, 'anchor': 0, 'local_poles': 5}
+m=8: OK {'integer': 1280, 'congruence': 37120, 'rank': 29, 'anchor': 1, 'local_poles': 5}
+m=9: OK {'integer': 1620, 'congruence': 50220, 'rank': 31, 'anchor': 0, 'local_poles': 6}
+m=10: OK {'integer': 2000, 'congruence': 72000, 'rank': 36, 'anchor': 1, 'local_poles': 7}
+m=11: OK {'integer': 2420, 'congruence': 91960, 'rank': 38, 'anchor': 0, 'local_poles': 7}
+m=12: OK {'integer': 2880, 'congruence': 118080, 'rank': 41, 'anchor': 0, 'local_poles': 8}
+m=13: OK {'integer': 3380, 'congruence': 148720, 'rank': 44, 'anchor': 1, 'local_poles': 9}
+m=14: OK {'integer': 3920, 'congruence': 176400, 'rank': 45, 'anchor': 1, 'local_poles': 7}
+m=15: OK {'integer': 4500, 'congruence': 216000, 'rank': 48, 'anchor': 0, 'local_poles': 8}
+m=16: OK {'integer': 5120, 'congruence': 266240, 'rank': 52, 'anchor': 0, 'local_poles': 10}
+m=17: OK {'integer': 5780, 'congruence': 312120, 'rank': 54, 'anchor': 1, 'local_poles': 10}
+m=18: OK {'integer': 6480, 'congruence': 362880, 'rank': 56, 'anchor': 1, 'local_poles': 9}
+m=19: OK {'integer': 7220, 'congruence': 418760, 'rank': 58, 'anchor': 1, 'local_poles': 9}
+m=20: OK {'integer': 8000, 'congruence': 496000, 'rank': 62, 'anchor': 0, 'local_poles': 11}
+Totals: {'integer': 57380, 'congruence': 2826964, 'rank': 714, 'anchor': 9, 'local_poles': 126}
+All finite checks passed; this is not a proof of the theorem.

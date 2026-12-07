@@ -14,6 +14,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Z}{\mathbb Z}
@@ -25,11 +26,11 @@
 \begin{document}
 \title[Non-Wieferich primes to base three]{A positive lower density of non-Wieferich primes to base three}
 \author{}
-\date{December 7, 2026 \quad (draft for verification)}
+\date{December 7, 2026 \quad (revised draft)}
 \subjclass[2020]{Primary 11A07, 11N13; Secondary 11B75}
 \keywords{Fermat quotients, non-Wieferich primes, harmonic sums, rational functions, Chinese remainder theorem}
 \begin{abstract}
-For each fixed rational number $c$, we prove that the primes $p$ for which the Fermat quotient $(3^{p-1}-1)/p$ is not congruent to $c$ modulo $p$ have lower relative density at least $1/104$ among the primes. In particular, there are infinitely many non-Wieferich primes to base $3$. The proof combines a finite-sum identity at a rational endpoint, interpolation of even and odd rational functions, and a count of integer tuples by the Chinese remainder theorem. A prime-by-prime assignment of denominator factors permits the use of primes at which some of the original rational functions have poles after reduction. The argument requires no determinants; apart from the prime number theorem for arithmetic progressions, the ingredients are elementary algebra and finite sums. We isolate the parts of the construction that extend to other denominators and boundary congruences.
+For each fixed rational number $c$, we prove that the primes $p$ for which the Fermat quotient $(3^{p-1}-1)/p$ is not congruent to $c$ modulo $p$ have lower relative density at least $1/96$ among the primes. In particular, there are infinitely many non-Wieferich primes to base $3$. The proof combines a finite-sum identity at a rational endpoint, interpolation of even and odd rational functions, and a count of integer tuples by the Chinese remainder theorem. A prime-by-prime assignment of denominator factors permits the use of primes at which some of the original rational functions have poles after reduction. The argument requires no determinants; apart from the prime number theorem for arithmetic progressions, the ingredients are elementary algebra and finite sums. We isolate the parts of the construction that extend to other denominators and boundary congruences.
 \end{abstract}
 \maketitle
 
@@ -38,7 +39,7 @@ For a prime $p\nmid a$, define the Fermat quotient
 \[
  q_p(a)=\frac{a^{p-1}-1}{p}\pmod p.
 \]
-A prime $p\nmid a$ is non-Wieferich to base $a$ if $q_p(a)\ne0$. The infinitude of such primes for an arbitrary fixed integer $a\ge2$ is a classical question; conditional results follow from the $abc$ conjecture, beginning with Silverman \cite{Silverman}. Motivated by Matsusaka's work on finite zeta values \cite{Matsusaka}, Bachmann's recent preprint \cite{Bachmann} proves the infinitude of non-Wieferich primes to base $2$ and of non-Wolstenholme primes. We consider base $3$, where two nonzero residue classes of poles can be separated while the integer poles are shared.
+A prime $p\nmid a$ is non-Wieferich to base $a$ if $q_p(a)\ne0$. The infinitude of such primes for an arbitrary fixed integer $a\ge2$ is a classical question; conditional results follow from the $abc$ conjecture, beginning with Silverman \cite{Silverman}. Motivated by Matsusaka's work on finite zeta values \cite{Matsusaka}, Bachmann's recent preprint \cite{Bachmann} proves the infinitude of non-Wieferich primes to base $2$ and of non-Wolstenholme primes. For avoidance of nonzero rational values, Matsusaka--Seki \cite[Theorem~8.1]{MatsusakaSeki} already prove that $q_p(a)\ne c$ for infinitely many primes when $a\ge2$ is fixed and $c\in\Q\setminus\{0\}$. Evans \cite[Theorem~1.2(i)]{Evans} extends this assertion to the primes $p\equiv1\pmod d$ for any fixed positive integer $d$. The point of the present result is the unconditional positive lower relative density for base $3$, including the value $c=0$, with an explicit bound. At base $3$ two nonzero residue classes of poles can be separated while the integer poles are shared.
 
 \begin{theorem}\label{thm:main}
 Let $c\in\Q$, and omit primes dividing $6$ or the denominator of $c$. Put
@@ -48,16 +49,16 @@ Let $c\in\Q$, and omit primes dividing $6$ or the denominator of $c$. Put
 Then
 \[
  \liminf_{x\to\infty}\frac{\#\{p\le x:p\in\EE_c\}}{\pi(x)}
- \ge \frac1{104}.
+ \ge \frac1{96}.
 \]
 In particular, for all sufficiently large $x$ (depending on $c$),
 \[
- \#\{p\le x:p\in\EE_c\}\ge\frac{x}{150\log x}.
+ \#\{p\le x:p\in\EE_c\}\ge\frac{x}{100\log x}.
 \]
 \end{theorem}
 
 \begin{corollary}\label{cor:powers}
-The same lower relative density holds for non-Wieferich primes to every base $3^k$, with $k\ge1$ fixed, and for the avoidance of any fixed rational value by $q_p(3^k)$.
+The same lower relative density holds for non-Wieferich primes to every base $3^k$, with a fixed integer $k\ge1$, and for the avoidance of any fixed rational value by $q_p(3^k)$.
 \end{corollary}
 \begin{proof}
 For primes not dividing $3k$, binomial expansion modulo $p^2$ gives $q_p(3^k)=kq_p(3)$ in $\F_p$. Apply Theorem~\ref{thm:main} with the value divided by $k$.
@@ -134,13 +135,13 @@ where the sum is zero for $u=0$. For any $j\in\Z$, write uniquely
 \[
  j=ku+r,\qquad |r|\le (k-1)/2,
 \]
-and define, for $s\ge1$,
+and define, for integers $s\ge1$,
 \begin{align*}
  D_j^{(s)}(z)&=\sum_{i=1}^{u}(z+i+r/k)^{-s},\\
  R_j^{(s)}(L)&=\sum_{i=1}^{L+u}(i+r/k)^{-s},\\
  J_r^{(s)}(L)&=\sum_{i=1}^{L}(i+r/k)^{-s}.
 \end{align*}
-For $R,J$ take $L\ge0$ and $L+u\ge0$. The dependence on $k$ is suppressed in this notation.
+For $R,J$ take an integer $L\ge0$ with $L+u\ge0$. The dependence on $k$ is suppressed in this notation.
 
 \begin{lemma}[Reflection and endpoint transport]\label{lem:transport}
 As identities of rational functions and finite sums,
@@ -148,7 +149,7 @@ As identities of rational functions and finite sums,
  D_{-j}^{(s)}(-1-z)&=(-1)^{s+1}D_j^{(s)}(z),\label{eq:reflection}\\
  D_j^{(s)}(L)&=R_j^{(s)}(L)-J_r^{(s)}(L).\label{eq:translate}
 \end{align}
-Let $p\equiv\pm1\pmod{2k}$, $h=\lfloor p/(2k)\rfloor$ and $z=-1/(2k)$. If the sums are defined and their denominators are prime to $p$, then
+Let $p\equiv\pm1\pmod{2k}$, $h=\lfloor p/(2k)\rfloor$ and $z=-1/(2k)$. Assume the sums at the indicated endpoints and at $h$ are defined, and that each individual summand used in the congruence (including $D_{\pm j}^{(s)}(h)$) has denominator prime to $p$. Then
 \begin{align}
  D_j^{(s)}(z)+(-1)^{s+1}D_{-j}^{(s)}(z)
  &-R_j^{(s)}(h)-(-1)^{s+1}R_{-j}^{(s)}(h)\notag\\
@@ -189,7 +190,7 @@ If $p=6h+1$, the index $3h+1$ is one more than $\lfloor p/2\rfloor$; if $p=6h+5$
 \end{proof}
 
 \section{Pole separation and rational moments}\label{sec:moments}
-Fix $m\ge2$ and put $L=2m$. From now through Section~\ref{sec:conclusion} take $k=3$ and $z=-1/6$. Define two sets of positive poles (in units of $1/3$):
+Fix an integer $m\ge2$ and put $L=2m$. From now through Section~\ref{sec:conclusion} take $k=3$ and $z=-1/6$. Define two sets of positive poles (in units of $1/3$):
 \begin{equation}\label{eq:poles}
  A=\{1\le a\le3m:a\equiv0,1\pmod3\},\qquad
  B=\{1\le b\le3m:b\equiv0,2\pmod3\}.
@@ -213,7 +214,7 @@ Let $\epsilon_j=\ind_{3\nmid j}$ and $\gamma=3+9c/2$. Define the finite-sum expr
  T_j(v)&=D_j^{(1)}(z)+D_{-j}^{(1)}(z)-R_j^{(1)}(v)-R_{-j}^{(1)}(v)+\gamma\epsilon_j,\\
  U_j(v)&=D_j^{(2)}(z)-D_{-j}^{(2)}(z)-R_j^{(2)}(v)+R_{-j}^{(2)}(v).
 \end{align*}
-For $v\ge m$ put
+For integers $v\ge m$ put
 \begin{equation}\label{eq:beta}
  \beta_{ab}(v)=\begin{cases}
  C_{ab}\bigl(T_a(v)-T_b(v)\bigr),&a\ne b,\\
@@ -274,11 +275,17 @@ For integrality it suffices to check every prime $p$, first with the fixed facto
 
 Suppose $p>3m$. Since $m\ge2$, $p^2>9m+6$. A first-order boundary term can therefore require at most one factor $p$. For $3\mid j$, the $R_{\pm j}(L)$ terms have integer-position denominators at most $3m$ after cancellation, and all the $D_{\pm j}$ denominators are bounded by $2j$. Thus $p\le2j$ covers every possible such denominator; the second-order terms for a shared pole are covered by assigning the factor to both sides.
 
-For $3\nmid j$, write $j=3u+r$, $r=\pm1$. The absolute denominators $6i+2r-1$ and their reflected counterparts in $D_{\pm j}$ are at most $2j$ and, apart from the possible denominator $1$ when the signed sum includes $i=0$, belong modulo $3$ to the classes $0$ and $j$. Thus a prime $p>3m$ dividing one of them must have $p\equiv j\pmod3$, and is covered by the second row of \eqref{eq:weights}. Indeed $2p>6m\ge2j$, so no multiple $2p$ can occur here. In $R_j(L)$ and $R_{-j}(L)$ the positive denominators before cancellation are in the classes $j$ and $-j$ modulo $3$, with upper bounds $6m+j$ and $6m-j$, respectively. A denominator divisible by $p$ must be $p$ or $2p$, since it is at most $9m<3p$. If $p\equiv j\pmod3$, the possibility $2p\le6m-j$ is impossible as $2p>6m$; hence $p\le6m+j$ covers every case. If $p\equiv-j\pmod3$, the two possibilities are precisely $p\le6m-j$ and $2p\le6m+j$. This proves the boundary-denominator rules.
+For $3\nmid j$, write $j=3u+r$, $r=\pm1$. By \eqref{eq:reflection}, the two lists of denominators (before cancellation and up to signs) can be written as
+\[
+ 6i+2r-1,\qquad 6i+2r-5,\qquad 1\le i\le u.
+\]
+Their absolute values are at most $2j$. For $r=1$ the two lists are respectively $1,0$ modulo $3$; for $r=-1$ they are respectively $0,2$ modulo $3$. The only possible negative denominator in these lists is $-1$, which contributes no prime factor. Thus, since $2p>6m\ge2j$, a prime $p>3m$ dividing a denominator must itself occur as a positive denominator, so $p\equiv j\pmod3$; it is covered by the second row of \eqref{eq:weights}. In $R_j(L)$ and $R_{-j}(L)$ the positive denominators before cancellation are in the classes $j$ and $-j$ modulo $3$, with upper bounds $6m+j$ and $6m-j$, respectively. A denominator divisible by $p$ must be $p$ or $2p$, since it is at most $9m<3p$. If $p\equiv j\pmod3$, the possibility $2p\le6m-j$ is impossible as $2p>6m$; hence $p\le6m+j$ covers every case. If $p\equiv-j\pmod3$, the two possibilities are precisely $p\le6m-j$ and $2p\le6m+j$. This proves the boundary-denominator rules.
 
 It remains to account for the coefficient $C_{ab}$ when $a\ne b$. Since $|b-a|<3m<p$ and $a+b\le6m<2p$, the only possible $p$ in its denominator arises from $a+b=p$. Because $p\ne3$ and the residue classes in \eqref{eq:poles} are complementary, exactly one of $a,b$ is then divisible by $3$. The other pole has residue $p$ modulo $3$ and receives a factor $p$ by the second row of \eqref{eq:weights}. The integer pole receives one by the extra condition in the first row: the opposite fractional pole is in class $2$ for a pole on side $A$, and in class $1$ for a pole on side $B$. Also $p=a+b\le3m+j$ for the integer pole $j$. Thus both sides contain $p$, sufficient for the possible denominator of $C_{ab}$ and the possible first-order boundary denominator. If $a+b\ne p$, no extra factor for $C_{ab}$ is required. Together with the diagonal case, this proves \eqref{eq:integer}.
 
-For the second assertion, $h\ge m$ and $n>\min(L,h)$, so $3n-j>0$. If $h\ge L$, then $3n+j\le3h+3m<p$ for both sets of poles. If $h<L$, then $3n-j< p$ and $3n+j\le6m+j\le9m<2p$. The only possible multiple of $p$ is $3n+j=p$, implying $p\equiv j\pmod3$ and $3\nmid j$. The second row of \eqref{eq:weights} gives the necessary factor $p$ to this very pole. This proves $p$-integrality of the scaled functions. Multiplying \eqref{eq:moment} by $d_ae_b$ and applying \eqref{eq:vanish} now proves \eqref{eq:scaled}, including primes that occur in the original denominators at $L$.
+The extra collision condition is genuinely needed for these choices: if $m=2$, $c=0$ and $(a,b)=(4,3)$, then $C_{4,3}=-24/7$ and $\beta_{4,3}(4)=34901/6370$, whose denominator has $7$-adic valuation $2$ and whose numerator is prime to $7$. The integer pole $b=3$ would receive no factor $7$ from $p\le2b$ alone; the additional condition on side $B$ supplies it.
+
+For the second assertion, $h\ge m$ and $n>\min(L,h)$, so $3n-j>0$. If $h\ge L$, then $3n+j\le3h+3m<p$ for both sets of poles. If $h<L$, then $3n-j< p$ and $3n+j\le6m+j\le9m<2p$. The only possible multiple of $p$ is $3n+j=p$, implying $p\equiv j\pmod3$ and $3\nmid j$. The second row of \eqref{eq:weights} gives the necessary factor $p$ to this very pole. For example, if $m=3$, $p=19$, $n=6$ and $a=1$, then $E_1(6)=-6/323$ is not $19$-integral, whereas $19E_1(6)\equiv3\pmod{19}$. The factors must be multiplied in $\Q$ before reduction. This proves $p$-integrality of the scaled functions. Multiplying \eqref{eq:moment} by $d_ae_b$ and applying \eqref{eq:vanish} now proves \eqref{eq:scaled}, including primes that occur in the original denominators at $L$.
 \end{proof}
 
 \begin{lemma}[Cost of the factors]\label{lem:cost}
@@ -308,7 +315,11 @@ For the fractional poles there is exactly one set whose class agrees with $p\pmo
 \]
 For $f$, count the matching poles with $j\ge p-6m$. For $b$, count the union of $j\le6m-p$ and $j\ge2p-6m$ within $[1,3m]$; it is the full interval for $3<t\le4$, is a union of two disjoint intervals for $4<t\le9/2$, and consists of the first interval alone for $9/2<t\le6$. Each residue class has one third of the integers in any interval, up to $O(1)$ uniformly in $p$ and $m$.
 
-The combined weights are independent of the residue of $p$ modulo $3$, apart from $O(1)$ errors. Partial summation and the prime number theorem therefore give the two costs, in units of $m^2$,
+The combined weights are independent of the residue of $p$ modulo $3$, apart from $O(1)$ errors. For any fixed piecewise continuous function $F$ on $[3,9]$, the prime number theorem gives
+\[
+ \frac1m\sum_{3m<p\le9m}F(p/m)\log p\longrightarrow\int_3^9 F(t)\,dt.
+\]
+Indeed the assertion for interval indicators follows from $\theta(ym)-\theta(xm)=(y-x)m+o(m)$ for fixed $3\le x<y\le9$, and upper and lower step-function approximations give the assertion for $F$. Thus the two costs, in units of $m^2$, are
 \begin{align*}
  \int_3^6\left(\frac{6-t}{3}+\frac{6-t}{6}\right)\,dt&=\frac94,\\
  \int_3^9(f(t)+b(t))\,dt
@@ -372,16 +383,20 @@ The two linear pieces contribute $9$ and $12$, respectively. Removing the primes
 \end{equation}
 whenever $\mathcal T_m$ is injective. The strict inequality $21>41/2$ is the key arithmetic margin.
 
-To remove the condition on $m$, let $x$ be large and set $\delta=1/13$. Consider primes $q\equiv1\pmod{24}$ in $((1-\delta)x,x]$. If they all belong to $\EE_c$, the prime number theorem in this progression \cite{Davenport} gives
+To remove the condition on $m$, call a prime $q$ an anchor if $q\equiv1\pmod{24}$, $q\nmid6g$, $q\ge49$ and $q_q(3)=c$. For every sufficiently large anchor $q=24m+1$, Lemma~\ref{lem:anchor} and \eqref{eq:theta} imply
 \[
- \theta_c(x)\ge\frac{\delta}{\varphi(24)}x+o(x)=\frac{x}{104}+o(x).
+ \theta_c(q)\ge \frac{q}{96}-o(q).
 \]
-Otherwise choose one such prime outside $\EE_c$; for large $x$ it does not divide $6g$. Write $q=24m+1$. Lemma~\ref{lem:anchor} supplies injectivity and \eqref{eq:theta} gives
-\[
- \theta_c(x)\ge\left(\frac14-o(1)\right)m
- \ge\frac{1-\delta}{96}x-o(x)=\frac{x}{104}-o(x).
-\]
-In either case $\liminf\theta_c(x)/x\ge1/104$. Since $\#\{p\le x:p\in\EE_c\}\ge\theta_c(x)/\log x$ and $\pi(x)\sim x/\log x$, this proves the theorem.
+If there are only finitely many anchors, all sufficiently large primes $q\equiv1\pmod{24}$ belong to $\EE_c$. The prime number theorem in this progression \cite{Davenport} gives $\liminf_{x\to\infty}\theta_c(x)/x\ge1/8$.
+
+Otherwise let $q=q(x)$ be the largest anchor not exceeding $x$. Then $q\to\infty$ as $x\to\infty$, and for sufficiently large $x$ every prime in $(q,x]$ congruent to $1$ modulo $24$ belongs to $\EE_c$. The contributions up to $q$ and on $(q,x]$ are disjoint. By the prime number theorem in the progression, applied at the two endpoints,
+\begin{align*}
+ \theta_c(x)&\ge\theta_c(q)+\sum_{\substack{q<p\le x\\p\equiv1\ (24)}}\log p\\
+ &\ge\frac{q}{96}+\frac{x-q}{8}-o(x)\\
+ &=\frac{x}{96}+\frac{11(x-q)}{96}-o(x)\\
+ &\ge\frac{x}{96}-o(x).
+\end{align*}
+Here the errors $o(q)$ are also $o(x)$ since $q\le x$ and $q\to\infty$; no uniform prime number theorem for short intervals is needed. Hence $\liminf\theta_c(x)/x\ge1/96$ in either case. Since $\#\{p\le x:p\in\EE_c\}\ge\theta_c(x)/\log x$ and $\pi(x)\sim x/\log x$, the theorem follows. All limits are taken with $c$ fixed; the estimates need not be uniform in $c$.
 \end{proof}
 
 \section{The general mechanism and its limitations}\label{sec:extension}
@@ -395,7 +410,36 @@ More generally, if a fixed rational relation on the first-order data is known un
 \subsection*{2. Local factors and counting}
 The method does not require a uniform denominator bound that is a unit at all primes in the counting interval. One can allocate factors separately to the functions on the two sides. If after scaling the boundary contribution vanishes modulo $p$ and the individual evaluations are $p$-integral, the output is determined by the list of nodal values, whether or not the scaling factors themselves vanish modulo $p$. The construction in Section~\ref{sec:denom} implements this by paying for boundary denominators and by covering both ends of possible collisions of poles. At an anchor prime, interpolation gives the requisite injectivity; clearing the simple poles reduces interpolation to a polynomial degree bound in $t^2$. All these principles are independent of the particular Fermat quotient.
 
-For clarity, the resulting sufficient criterion can be stated without any harmonic notation. Suppose rational data indexed by two families of size $N_m\sim\nu m$ admit integer factors as in Lemma~\ref{lem:count}, with injectivity for an unbounded sequence of parameters $m$. Suppose a target congruence forces its image modulo $p$ to be determined by at most $r_{m,p}$ node values. If the denominator cost is at most $(U+o(1))m^2$, the ordinary entries have size $\exp(o(m))$, and for a fixed range of primes the sum $\sum_p(N_m-r_{m,p})\log p$ is $(V+o(1))m^2$ with $V>U$, then the target congruence cannot hold at all sufficiently large primes in that range. If the relevant primes lie below $Am+B$ for fixed integers $A>0,B$ with $\gcd(A,B)=1$, and injectivity is guaranteed whenever an anchor prime $q=Am+B$ satisfies the target congruence, the same short-interval argument as in Section~\ref{sec:conclusion} gives positive lower relative density of primes avoiding it. Indeed the weighted loss from omitted primes is at most $N_m$ times their logarithmic prime sum, and the anchor progression has positive relative density by the prime number theorem for arithmetic progressions. Here $\nu=2$, $V=21$, and $U=41/2$.
+For clarity, the following criterion separates the arithmetic argument from the choice of rational functions.
+
+\begin{proposition}[Counting and anchor criterion]\label{prop:criterion}
+Let $\EE$ be a fixed set of primes. For each positive integer $m$, suppose there are rational data and positive integer factors as in Lemma~\ref{lem:count}, of size $N_m\sim\nu m$ with $\nu>0$. Denote the resulting integer map by $\mathcal T_m$. Suppose the unscaled entries are bounded in absolute value by $C_m\ge1$, where $\log C_m=o(m)$, and the total logarithmic cost of the factors is at most $(U+o(1))m^2$. Assume also that for each $m$ there is a finite prime set $\PP_m$ and integers $0\le r_{m,p}\le N_m$ such that
+\[
+ \sum_{p\in\PP_m}(N_m-r_{m,p})\log p=(V+o(1))m^2,\qquad V>U,
+\]
+and that for $p\in\PP_m\setminus\EE$ the image of $\mathcal T_m$ modulo $p$ has at most $p^{r_{m,p}}$ elements. Then, as $m\to\infty$ through parameters for which $\mathcal T_m$ is injective,
+\[
+ \sum_{p\in\PP_m\cap\EE}\log p\ge\left(\frac{V-U}{\nu}-o(1)\right)m.
+\]
+If in addition there are fixed integers $A_0>0,B_0$ with $\gcd(A_0,B_0)=1$ such that all primes in $\PP_m$ are at most $A_0m+B_0$, and for every sufficiently large $m$ with $q=A_0m+B_0$ prime and $q\notin\EE$ the map $\mathcal T_m$ is injective, then
+\[
+ \liminf_{x\to\infty}\frac{\#\{p\le x:p\in\EE\}}{\pi(x)}
+ \ge\min\left\{\frac{V-U}{\nu A_0},\frac1{\varphi(A_0)}\right\}>0.
+\]
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:count} to $\PP_m\setminus\EE$ when $\mathcal T_m$ is injective. Since $N_m\log(N_mC_m)=o(m^2)$, subtracting the resulting upper bound from the assumed total deficit yields
+\[
+ N_m\sum_{p\in\PP_m\cap\EE}\log p\ge (V-U-o(1))m^2.
+\]
+This is the first assertion. Under the extra assumptions, write $\theta_{\EE}(x)=\sum_{p\le x,\,p\in\EE}\log p$ and call sufficiently large primes $q\equiv B_0\pmod{A_0}$ outside $\EE$ anchors. At each such anchor, the first assertion gives $\theta_{\EE}(q)\ge ((V-U)/(\nu A_0)-o(1))q$. If there are finitely many anchors, the prime number theorem in the progression gives a lower bound $1/\varphi(A_0)$ for $\liminf\theta_{\EE}(x)/x$. Otherwise, for the largest anchor $q\le x$, the primes in that progression on $(q,x]$ all belong to $\EE$ once $x$ is large enough. Applying the prime number theorem at both endpoints gives
+\[
+ \theta_{\EE}(x)\ge \frac{V-U}{\nu A_0}q+\frac{x-q}{\varphi(A_0)}-o(x).
+\]
+The right side is bounded below by the stated minimum times $x$, up to $o(x)$. The conversion to relative prime density is the same as in the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+For the present construction $\nu=2$, $V=21$, $U=41/2$, $A_0=24$ and $B_0=1$, so the minimum equals $1/96$. A finite set of exceptional primes may be omitted from the construction or included in $\EE$ without affecting its lower relative density.
 
 \subsection*{3. What is needed for other bases}
 For a fixed integer $a\ge2$, the elementary product identity \eqref{eq:lerch} expresses $q_p(a)$ through interval harmonic sums at the fractions $j/a$. To use the criterion just described, one must first realize that relation in the boundary data of suitable rational function families (possibly with more than one endpoint). One must then verify interpolation and obtain a strictly positive difference between the congruence count and the local denominator cost. The density of the admissible residue classes of primes must also be included in that comparison: when $k>3$, the condition $p\equiv\pm1\pmod{2k}$ in Lemma~\ref{lem:transport} no longer covers all primes not dividing $2k$.
@@ -403,11 +447,13 @@ For a fixed integer $a\ge2$, the elementary product identity \eqref{eq:lerch} ex
 These are concrete constraints for an extension, not consequences of the base-three theorem. In particular, we make no claim here that the method already settles bases $5$, $7$, or an arbitrary base. Keeping the endpoint, pole families, and local allocation separate is intended to allow them to be changed without altering the counting argument.
 
 \section*{AI disclosure and verification status}
-This draft was developed with the assistance of ChatGPT (GPT-6.2), including the proof construction, rewriting, and exact rational-arithmetic checks for small parameters. The computational checks are not used as steps of the proof. The general argument and the bibliographic priority of the result have not been independently verified; the draft is intended for mathematical review before public release.
+This draft was developed with the assistance of ChatGPT (GPT-6.2), including the proof construction, rewriting, and exact rational-arithmetic checks for small parameters. The computational checks are not used as steps of the proof. The draft was revised in response to AI-assisted mathematical review, including the improved density bound and explicit checks on local denominators. The argument has not been machine-formalized or independently certified by a human expert; bibliographic priority remains to be established. The draft is intended for further mathematical review before public release.
 
 \begin{thebibliography}{9}
 \bibitem{Bachmann} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes}, preprint, 2026. \href{https://www.henrikbachmann.com/publications.html}{Author's publications}; \href{https://github.com/henrik3141/NonWolstenholmeWieferichLean}{Lean formalization}.
 \bibitem{Davenport} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{Evans} D. Evans, \emph{Irrationality of finite logarithms in a congruence-class ad\`ele ring}, preprint, \href{https://arxiv.org/abs/2607.27774}{arXiv:2607.27774}, 2026.
+\bibitem{MatsusakaSeki} T. Matsusaka and S. Seki, \emph{Some results on naive transcendence in the ring of integers modulo infinitely large primes}, J. Aust. Math. Soc., First View (2026), 1--21, \href{https://doi.org/10.1017/S1446788726101700}{doi:10.1017/S1446788726101700}; \href{https://arxiv.org/abs/2604.25566}{arXiv:2604.25566}.
 \bibitem{Matsusaka} T. Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}, \href{https://arxiv.org/abs/2611.36287}{arXiv:2611.36287}, 2026.
 \bibitem{Silverman} J. H. Silverman, \emph{Wieferich's criterion and the abc-conjecture}, J. Number Theory \textbf{30} (1988), 226--237. \href{https://doi.org/10.1016/0022-314X(88)90019-4}{doi:10.1016/0022-314X(88)90019-4}.
 \end{thebibliography}
