@@ -1,7 +1,8 @@
 # Non-Wieferich primes to base 5
 
-The infinitude of non-Wieferich primes to base 5 is the research goal. The notes prove intermediate results. The determinant height bound needed for infinitude remains open in these notes.
+The infinitude of non-Wieferich primes to base 5 is the research goal. The notes prove intermediate results. The numerator bounds that would imply infinitude remain open in these notes.
 
+- [A positive rational number detecting the Fermat quotient in all four residue classes](positive_scalar.md) · [Exact checks](verify_positive_scalar.py)
 - [Interval harmonic sums and poles with denominator five](base5_research_note.pdf)
 - [A common rational matrix for all four residue classes](base5_common_matrix.pdf) · [Japanese LaTeX source](base5_common_matrix.tex)
 - [Exact checks for the common matrix](verify_base5_common_matrix.py)
