@@ -1,22 +1,20 @@
-# A positive lower density of non-Wieferich primes to base three
+# A short proof of positive lower density for base-three non-Wieferich primes
 
-Revised draft, December 7, 2026.
+For each fixed rational target, the manuscript gives a lower relative density of at least **1/96** for primes at which the base-three Fermat quotient avoids that target. Taking the target to be zero gives the non-Wieferich case.
 
-The manuscript proves a lower relative density of at least **1/96** for primes at which the base-3 Fermat quotient differs from any fixed rational value, omitting primes dividing 6 or the denominator of that value. The case of value zero concerns non-Wieferich primes. This is a research draft developed with AI assistance; it has not been machine-formalized or independently certified by a human expert, and priority is not established.
+[Manuscript (PDF)](non_wieferich_base3.pdf) · [LaTeX source](non_wieferich_base3.tex)
 
-## Files
+Sections 1–3 contain the proof using the ordinary prime number theorem. Appendix A supplies an elementary derivation of that estimate by Selberg's convolution identity and partial summation. The variable endpoint works at every sufficiently large prime where the Fermat quotient equals the fixed target.
 
-- `non_wieferich_base3.tex` — revised LaTeX manuscript.
-- `non_wieferich_base3.pdf` — compiled PDF of the same source.
-- `verify_base3.py` — exact finite checks (standard library only, Python 3.8+).
-- `verification.log` — actual output of the revised verifier for 2 <= m <= 20.
-- `REVISION_NOTES.md` — response to the mathematical reviews.
+## Reproducing the files
 
-## Build and verify
+Run these commands in this directory with a standard pdfLaTeX installation and Python 3.8 or later.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error non_wieferich_base3.tex
-python3 verify_base3.py --max-m 20
+python3 -O verify_short.py
 ```
 
-The tests remain active under `python3 -O`. The verifier rejects `--max-m` below 2. It checks fixed rational inputs and a separately constructed CRT input for each m; the latter varies with m only to exercise the finite congruence tests. In the theorem, the rational value is fixed independently of m. The computational checks do not prove the asymptotic estimates or the theorem.
+The new verifier compares the reflected primitives with the earlier moment formulas, checks the lcm factors and their large-prime bounds, and verifies the modular products, ranks and moving endpoints. It uses exact arithmetic and imports the earlier verifier. The modular tests use an auxiliary CRT target for each size to exercise each test prime. The theorem fixes the target before taking a limit.
+
+The output is in [verification_short.log](verification_short.log). The files [verify_base3.py](verify_base3.py), [verification.log](verification.log) and [REVISION_NOTES.md](REVISION_NOTES.md) document the preceding manuscript version at commit `5156dd4`. This is an AI-assisted research draft. The finite checks are supplementary. Independent expert review and formal verification remain open.

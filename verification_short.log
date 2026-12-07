@@ -1,0 +1,4 @@
+m = 4..20, all four endpoints per m
+Exact entry comparisons and lcm checks: 182784
+Modular product and rank checks: 2752, including 425 nodal-pole cases
+Invertible square products: 71, endpoint offsets: [0, 1, 2, 3]
