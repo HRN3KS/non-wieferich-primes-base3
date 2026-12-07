@@ -1,0 +1,162 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\oddsidemargin}{-4pt}\setlength{\evensidemargin}{-4pt}\setlength{\textwidth}{461pt}
+\setlength{\topmargin}{-33pt}\setlength{\headheight}{0pt}\setlength{\headsep}{13pt}\setlength{\textheight}{691pt}\setlength{\footskip}{29pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.4pt}
+\font\jp="Noto Serif CJK JP" at 12pt\font\jtitle="Noto Serif CJK JP Bold" at 20pt
+\font\jheadf="Noto Sans CJK JP Bold" at 14.9pt\font\jbold="Noto Sans CJK JP Bold" at 11.6pt\font\jsmall="Noto Serif CJK JP" at 10.5pt
+\newcommand{\sect}[1]{\par\vspace{5pt}{\jheadf #1\par}\vspace{2pt}}\newcommand{\boldj}[1]{{\jbold #1}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\rank}{\operatorname{rank}}\newcommand{\num}{\operatorname{num}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\tw}{\widetilde W}\newcommand{\tp}{\widetilde P}\newcommand{\nrm}[1]{\left|#1\right|}
+\begin{document}\XeTeXlinebreaklocale "ja"\special{papersize=210mm,297mm}\raggedright\jp\baselineskip=19pt
+\abovedisplayskip=7pt plus 1pt\belowdisplayskip=6pt plus 1pt\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+{\jtitle 底 5 のフェルマー商を与える有理行列\par}
+{\jsmall 研究ノート　　2026 年 12 月 7 日\par}\vspace{5pt}
+素数 $p>5$ に対し $q_p(5)=(5^{p-1}-1)/p\pmod p$、$h=\lfloor p/5\rfloor$ とおく。底 5 の非 Wieferich 素数の無限性は未証明である。本稿では、四つの剰余類に共通する有理行列 $M$ と正則行列 $\Lambda$ を構成する。十分大きな $p$ では
+\[
+ \rank_{\F_p}\bigl(M-5q_p(5)\Lambda\bigr)\le |h-L|.
+\]
+ここで $L$ はあらかじめ選ぶ整数である。第 5 節では、無限性を導くために必要な行列式の大きさの評価を具体的に記す。
+\sect{1　長さ $\lfloor p/5\rfloor$ の調和和}
+$H_k=\sum_{j=1}^k1/j$ とする。Lerch の合同式 [1, Theorem 4] を法 5 の五つの区間に適用し、$j$ と $p-j$ を組にすると
+\[
+ -5q_p(5)=2\bigl(H_h+H_{\lfloor2p/5\rfloor}\bigr)\quad\text{in }\F_p.
+\]
+$p=5h+s$、$1\le s\le4$ とし、$\delta=\lfloor 2s/5\rfloor$ とおく。$H_{2h}$ の偶数項と奇数項を分ければ
+\[
+ -5q_p(5)\equiv\sum_{n=1}^h\left(\frac3n+\frac1{n-1/2}\right)+\frac{\delta}{h+1/2}\pmod p.
+\]
+従って $G(t)=3/t+1/(t-1/2)$、$z_s=-s/5$ とおくと、
+\[
+ \sum_{n=1}^h G(n)\equiv\gamma_s-5q_p(5),\qquad
+ (\gamma_1,\gamma_2,\gamma_3,\gamma_4)=(0,0,10,10/3).\tag{1}
+\]
+どの $p$ でも和の区間と有理関数は同じ規則で決まり、分母は $p$ と互いに素である。
+\par 半整数の極を対にした形も書ける。$1/(n-1/2)$ を $1/(n+1/2)$ と平均し、端点の差を計算すると
+\[
+ \boxed{\quad\sum_{n=1}^h\left(\frac3n+\frac{4n}{4n^2-1}\right)
+ \equiv -5q_p(5)+\begin{cases}2/3,&p\equiv\pm1\pmod5,\\4,&p\equiv\pm2\pmod5.\end{cases}\quad}\tag{2}
+\]
+以下では極が二つで済む (1) を使う。$\Delta P(t)=P(t)-P(t-1)$ と書く。
+\newpage
+\sect{2　二項係数で留数の比をそろえる}
+行列の次数を $N\ge1$、$d=2N-2$、$m=2N-1$ とする。$x_j=-j/2$ とし、
+\[
+ W(t)=\sum_{j=0}^{m}\frac{(2+(-1)^j)\binom mj}{t-x_j},\qquad
+ \lambda(U)=\sum_{j\ {\rm even}}\binom mj U(x_j)
+\]
+とおく。添字 $j$ は $0\le j\le m$ を動く。
+\par\boldj{補題 1.}　$U\in\Q[t]$、$\deg U\le d$ ならば
+\[
+ WU=\Delta P_U+\lambda(U)G\qquad(P_U\in\Q(t)).\tag{3}
+\]
+$P_U$ は $U$ に線形に選ぶことができ、$z_1,\ldots,z_4$ と非負整数のすべてで正則にできる。
+\par\boldj{証明.}　次数が $m$ に満たない多項式の $m$ 階差分は零なので
+\[
+ \sum_{j=0}^{m}(-1)^j\binom mj U(-j/2)=0.
+\]
+従って $WU$ の整数の極の留数の和は $3\lambda(U)$、半整数の極の留数の和は $\lambda(U)$ である。これは $\lambda(U)G$ の二つの留数に等しい。部分分数を整数だけ移す差は望遠和で書ける。具体的には、$j=2a$ のとき $S_j(t)=\sum_{k=1}^a1/(t+k)$、$j=2a+1$ のとき $S_j(t)=\sum_{k=0}^a1/(t+k+1/2)$ とすると、$\Delta S_j$ は $1/(t-x_j)$ からそれぞれ $1/t$, $1/(t-1/2)$ を引いたものである。これに留数を掛けて足せばよい。多項式部分には値が $t=0$ で零になる多項式原始関数を選ぶ。この構成が (3) を与える。$\square$
+\par $f_i(t)=\binom{-t}{i}$、$0\le i<N$ とし、$\Lambda_{ij}=\lambda(f_i f_j)$ とおく。行列 $V=(\binom{k}{i})_{0\le k,i<N}$ は対角成分が 1 の下三角行列で、
+\[
+ \Lambda=V^{\mathsf T}\diag\left(\binom m0,\binom m2,\ldots,\binom m{2N-2}\right)V,\qquad
+ \det\Lambda=\prod_{k=0}^{N-1}\binom{2N-1}{2k}.\tag{4}
+\]
+特に $\Lambda$ は正定値であり、$p>2N-1$ では法 $p$ でも正則である。$q_p(5)$ の係数行列が後の合同式 (6) で正則になることが分かる。
+\newpage
+\sect{3　四つの端点で同じ有理行列を得る}
+$p=5h+s$ では $h\equiv z_s\pmod p$ である。(3) をそのまま使うと端点の値 $P_U(z_s)$ が $s$ に依存する。$W$ に一つの多項式を加えて、この依存をすべての $U$ について同時に除く。
+\par\boldj{補題 2.}　$\deg U\le d$ の多項式の空間の上に四つの線形汎関数 $T_s$ を与える。次数 $4(d+1)-1$ 以下の $B\in\Q[t]$ で、
+\[
+ A_U(t)=\sum_{k=0}^{d}(-1)^k(\Delta^{d-k}B)(t-k)(\Delta^kU)(t)
+\]
+が $A_U(z_s)=T_s(U)$ を満たすものがただ一つある。また
+\[
+ \Delta A_U(t)=U(t)\Delta^{d+1}B(t).
+\]
+\par\boldj{証明.}　差分の積の公式を各項に使うと、中間の項は隣どうしで消え、最後の項には $\Delta^{d+1}U=0$ が掛かる。各 $s$ について $U\mapsto(\Delta^k U)(z_s)$、$0\le k\le d$ は双対空間の基底である。単項式に作用させると三角行列になり、その対角は $k!$ である。従って必要な値 $(\Delta^{d-k}B)(z_s-k)$ が順に定まる。これは $B(z_s-k),\ldots,B(z_s-d)$ の線形結合で、最初の係数は 1 である。$k=d,d-1,\ldots,0$ の順に $B(z_s-k)$ を復元する。四組の点 $z_s-k$ は相異なるから、多項式補間で $B$ はただ一つ定まる。$\square$
+\par $T_s(U)=-P_U(z_s)-\gamma_s\lambda(U)$ として補題 2 を用い、
+\[
+ \tw=W+\Delta^{d+1}B,\qquad \tp_U=P_U+A_U
+\]
+とおく。このとき
+\[
+ \tw U=\Delta\tp_U+\lambda(U)G,\qquad \tp_U(z_s)+\gamma_s\lambda(U)=0\quad(1\le s\le4).\tag{5}
+\]
+後に用いる自由度も残っている。$Z(t)=\prod_{s=1}^4\prod_{k=0}^d(t-z_s+k)$ とおくと、任意の $C\in\Z[t]$ について $B$ を $B+ZC$ で置き換えても、(5) はすべて成り立つ。
+\newpage
+\sect{4　素数ごとの階数と一つの素数での正則性}
+整数 $L\ge0$ に対し $M$ を次の有理数の行列とする。$U=f_i f_j$ として
+\[
+ M_{ij}=-\tp_U(L)-\lambda(U)\sum_{n=1}^L G(n),\qquad v(n)=(f_0(n),\ldots,f_{N-1}(n))^{\mathsf T} .
+\]
+\boldj{命題 3.}　$p>\max(12N+12,2L+2N+6)$ なら、四つの剰余類すべてで
+\[
+ M-5q_p(5)\Lambda\equiv\sum_{L<n\le h}\tw(n)v(n)v(n)^{\mathsf T}\pmod p.\tag{6}
+\]
+右辺は $h<L$ なら $h<n\le L$ 上の和の負号付きとする。
+\par\boldj{証明.}　この範囲で各項は $p$ で整である。補題 1 の和で $t=z_s$ としたときに現れる分母の素因数は $|5j-2s|$ 型の数に由来し、$10N+8$ 以下である。多項式の差分を戻す際は二項多項式基底を使えば、次数に 1 を加えた数の階乗に現れる素数しか要らない。補題 2 の補間点の差の分子は $5d+3$ 以下で、双対基底の分母には $d!$ があれば足りる。$t=L$ の単純分数の分母は $2L+2N+2$ 以下である。和の各 $n$ でも $0<2n+j<p$ が成り立つ。(5) を $L$ と $h$ の間で足し、$\tp_U(h)\equiv\tp_U(z_s)$ と (1) を使うと (6) が従う。$\square$
+\par (6) の右辺は高々 $|h-L|$ 個の階数 1 以下の行列の和である。従って $q_p(5)=0$ なら
+\[
+ v_p(\det M)\ge (N-|h-L|)_+ .\tag{7}
+\]
+これは $p$ で整な行列の基本変形から従う。$x_+=\max(x,0)$ とする。
+\par\boldj{正則性.}　素数 $\ell>30N+20$ に対して $H=\lfloor\ell/5\rfloor$, $L=H-N$ とする。$\ell$ が底 5 の Wieferich 素数なら、(5) の自由度を使い、$\ell\nmid\det M$ とできる。実際、$B$ に $D=ZC$ を加え、$r=0,\ldots,N-1$ の順に、新しい $\tw(H-r)$ が $1\pmod\ell$ になるようにする。$D(H),\ldots,D(H-d)$ は零である（法 $\ell$）。$(\Delta^{d+1}D)(H-r)$ で新たに指定する値は $D(H-r-d-1)$ だけで、その係数は $(-1)^{d+1}$ である。この $N$ 点で $Z$ は零にならない。同じ端点の既指定点の外にあり、異なる端点なら、合同になるためには $\ell$ が絶対値 $5(d+N)+3<\ell$ の非零整数を割る必要がある。従って $C$ の値を順に指定し、$\F_\ell$ 上で補間して整数係数に持ち上げればよい。(6) に残る $N$ 個のベクトルは相異なる点での多項式評価なので正則な行列をなし、$\det M\not\equiv0\pmod\ell$ となる。
+\newpage
+\sect{5　無限性までに必要な評価}
+すべての十分大きな素数が底 5 の Wieferich 素数であると仮定する。そのような素数 $\ell$ を大きくし、$N=\lfloor\ell/40\rfloor$、$L=\lfloor\ell/5\rfloor-N$ と選ぶ。従って $L/N\to7$ であり、前節により $\det M\ne0$ とできる。基底の選び方によらない有理数
+\[
+ R_N=\frac{\det M}{\det\Lambda}
+\]
+を考え、$\num R_N$ を既約分数にしたときの分子とする。(4) により、(7) に寄与する素数は $\det\Lambda$ と互いに素である。素数定理を重み付きの和に適用すれば
+\[
+ \sum_p (N-|\lfloor p/5\rfloor-L|)_+\log p=(5+o(1))N^2
+\]
+を得る。実際、$p/N$ に関する極限は $\int_{0}^{\infty}(1-|t/5-7|)_+\,dt=5$ で、重みが正となる範囲は命題 3 の条件を満たす。従って上の仮定から
+\[
+ \boxed{\quad\log|\num R_N|\ge(5+o(1))N^2.\quad}\tag{8}
+\]
+同じ非零行列について、ある固定した $\eta>0$ で上界 $(5-\eta)N^2$ を無限個の $N$ で示せば、仮定に矛盾する。その上界は未証明である。
+\par\boldj{厳密計算.}　補題 1 で述べた原始関数、補題 2 の次数 $4(d+1)-1$ 以下の補間多項式、$C=0$, $L=7N$ を用いた。行列は有理数上で計算し、次の表だけを小数に丸めた。
+\[
+ \begin{array}{c|rrrr}
+ N&2&3&4&6\\ \hline
+ N^{-2}\log|\num R_N|&33.32&37.72&38.64&40.64
+ \end{array}
+\]
+この計算では、無限性に必要な上界との差は大きい。有限個の値から漸近的な下界は結論できない。補間を有理関数に変えた場合も調べた。分母を $Z(t+1/10)$ に固定し、同じ補間値を持つ次数 $4(d+1)-1$ 以下の分子を選ぶ。$N=6$, $L=42$ では $N^{-2}\log|R_N|$ が $21.69$ から $2.47$ に下がるが、既約分母の増加により $N^{-2}\log|\num R_N|$ は $58.41$ に上がった。\par 式 (2) は $5<p\le10^4$ の全 $1226$ 素数と $20771,40487$ で検算した。式 (6) は $851$ 組の $(N,L,p)$ で行列の全成分を比較した。このうち $40$ 組は $|h-L|<N$ を満たした。正則性の構成も、$N=4$ で $\ell=20771,40487$ の両方について法 $\ell$ で直接確認した。
+\par\boldj{文献.}　[1] S. Seki, \textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}, Integers 24 (2024), A22.　[2] H. Bachmann, \textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}, 2026 年 12 月 6 日版。　[3] HRN3KS, \textit{Non-Wieferich primes to base 3}, GitHub の原稿（2026 年 12 月 7 日閲覧）。
+\newpage
+\sect{付記　前稿の行列式に含まれる 5 の冪}
+前稿「底 5 のフェルマー商と区間調和和」の整数・五分数の極を用いた $2m$ 次行列を $K$ とする。この節では $m\le L\le C m$ で $C$ は固定する。行の添字は $5u$ ($1\le u\le m$) と $5u+2$ ($0\le u<m$)、列の添字は $5v$ と $5v-2$ ($1\le v\le m$) とする。$j=5u+s$, $s=0,\pm2$、$z=-1/5$ とし
+\[
+ \begin{aligned}
+ S_j(t)&=\sum_{i=1}^u\left(\frac1{t+i+s/5}-\frac1{t+1-i-s/5}\right),\\
+ V_j&=S_j(z)-S_j(L)-\sum_{n=1}^L\left(\frac1{n+s/5}+\frac1{n-s/5}\right)+\tfrac52\mathbf1_{s\ne0}.
+ \end{aligned}
+\]
+非対角、すなわち添字 $a\ne b$ の成分は $K_{ab}=10a(V_a-V_b)/(b^2-a^2)$ とする。同じ整数指数 $a=b=5u$ の成分は $Q_u(z)-Q_u(L)$、ただし $Q_u(t)=\sum_{i=1}^u((t+i)^{-2}+(t+1-i)^{-2})$ である。
+\par\boldj{命題 4.}　この行列について $v_5(\det K)\ge\frac54m^2-O_C(m\log(m+2))$ が成り立つ（$v_5(0)=+\infty$）。
+\par\boldj{証明.}　$V(u)=V_{5u+2}$ を負の整数 $u$ にも符号付きの和で拡張すると $V(-v)=V_{5v-2}$ である。前進差分を $\delta f(u)=f(u+1)-f(u)$ とする。$\delta V(u)$ は $5/(c\pm5u)$ 型の四つの項の符号付きの和で、$5\nmid c$ である。その $k-1$ 階差分は分母が 5 の単元で、分子が $5^k(k-1)!$ で割れる。従って $k\ge1$ に対し
+\[
+ v_5\left(\frac{\delta^kV(0)}{k!}\right)\ge k-v_5(k).
+\]
+Newton 展開 $V(X)=\sum_{k\ge0}\delta^kV(0)\,X(X-1)\cdots(X-k+1)/k!$ は $\Z_5$ 上で収束する。非負整数上で元の値を与え、差分式と連続性により負の整数にも同じ値を与える。$X^i$ の係数の付値は $i-O(\log(i+2))$ 以上である。実際、$k\ge i$ の項だけが寄与し、下降階乗の係数は整数である。
+\par 二つとも分数指数の成分は
+\[
+ K_{5u+2,5v-2}=\frac{2(5u+2)}{5v-5u-4}\,\frac{V(u)-V(-v)}{u+v}.
+\]
+後の因子の $u^i v^j$ の係数は符号を除き $V(X)$ の $X^{i+j+1}$ の係数である。前の因子の同じ係数の付値は $i+j$ 以上である。従って積でも付値は $i+j-O(\log(i+j+2))$ 以上である。
+\newpage
+\sect{付記の証明の続き}
+一方だけが分数指数なら、その変数について同じ評価が成り立ち、右辺にはさらに $-O_C(\log(m+2))$ が付く。実際、$b^2-a^2$ は 5 の単元で、その逆数は分数指数の変数の次数 $i$ に対して係数が $5^i$ で割れる。整数指数の $V_j$ は絶対値 $O_C(m)$ の整数を分母とする分数の和だから付値は $-O_C(\log(m+2))$ 以上である。整数指数どうしの成分でも同じ付値下界が成り立つ。対角では分母が二乗になるだけである。
+\par 分数指数の $m$ 本の行を、先頭の行での $k$ 階前進差分（$0\le k<m$）に置き換える。列についても同じ操作を行う。いずれも対角成分 1 の三角変換である。整数 $u$ について $\delta^k u^i$ は $i<k$ のとき零、それ以外でも $k!$ の倍数となる。これは整数係数の単項式を下降階乗で展開すれば分かる。行の差分の階数が $k$、列の差分の階数が $l$ の成分の付値は、従って
+\[
+ k+v_5(k!)+l+v_5(l!)-O_C(\log(m+2))
+\]
+以上である。整数指数の側には $k=0$ または $l=0$ を使う。行列式の各項に適用して
+\[
+ v_5(\det K)\ge 2\sum_{k=0}^{m-1}\bigl(k+v_5(k!)\bigr)-O_C(m\log(m+2))
+             =\tfrac54m^2-O_C(m\log(m+2))
+\]
+を得る。最後の等式には $v_5(k!)=k/4+O(\log(k+2))$ を用いた。$\square$
+\par 例えば $L=m$ のとき、$m=12,24,32$ に対する行列式の厳密な付値はそれぞれ $132,526,1047$ である。命題 4 は五分数の極を持つ前稿の行列についての結果である。第 5 節の $R_N$ には別の行列を用いている。
+\end{document}
