@@ -86,3 +86,5 @@ $$
 一般化のもう一つの帰結として、恒等式 $q_p(a^d)=dq_p(a)$ により、ある底の無限性が証明されれば、その正整数冪のすべてにも移る。
 
 [厳密算術による検算](verify_symmetric_scalar.py) · [一般の整数底に対する行列法](common_matrix.md)
+
+[各剰余類で非 Wieferich 素数を既約分母から検出する表示](../base5/denominator.md)
