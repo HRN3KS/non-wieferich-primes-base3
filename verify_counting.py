@@ -54,9 +54,9 @@ def check_record(q):
                 value = -value
             residues[i] += modulus*((value-residues[i])*pow(modulus,-1,p)%p)
         modulus *= p
-        # Pointwise weight bound in the last section, including the endpoint rounding.
         weight = N-abs(hp-L)
-        check(weight <= min(Fraction(p,6),N) + 3, 'weight', q,p)
+        limiting_weight = 2*m-abs(Fraction(p,6)-2*m)
+        check(weight <= N and abs(weight-limiting_weight) <= 4, 'weight', q, p)
     check([P*k+r for k,r in zip(quotients,residues)] == Y, 'quotients and samples', q)
 
     nodes = list(range(L+1,h+1))
@@ -74,18 +74,57 @@ def check_record(q):
     return 2*m-L, len(primes)
 
 
+def check_denominators(max_m):
+    """Test the assignment of each prime power to the four ordinary lcm bounds."""
+    checks = 0
+    for m in range(4, max_m+1):
+        A = [j for j in range(1, 3*m+1) if j % 3 != 2]
+        B = [j for j in range(1, 3*m+1) if j % 3 != 1]
+        powers = []
+        for p in primerange(2, 9*m+1):
+            if p == 3:
+                continue
+            v = p
+            while v <= 9*m:
+                powers.append(v)
+                v *= p
+        for L in range(2*m-3, 2*m+1):
+            for i in range(1, m+1):
+                integer_A = factor(3*i, B, L)
+                integer_B = factor(3*i, A, L)
+                fractional_A = factor(3*i-2, B, L)
+                fractional_B = factor(3*i-1, A, L)
+                caps = (3*m+3*i, max(6*i, 2*m+i), 6*m+3*i,
+                        max(6*m-3*i+2, 3*m+3*i//2))
+                for v in powers:
+                    if v % 3 == 1:
+                        scales = (integer_B, integer_A, fractional_A, fractional_B)
+                    else:
+                        scales = (integer_A, integer_B, fractional_B, fractional_A)
+                    for scale, cap in zip(scales, caps):
+                        check(scale % v != 0 or v <= cap, 'prime-power cap', m, L, i, v, cap)
+                    checks += 1
+    return checks
+
+
 def main():
     anchors = [q for q in primerange(2,252) if (q//6+3)//4 >= 4]
     checks = [check_record(q) for q in anchors]
     offsets = sorted({offset for offset,_ in checks})
     check(offsets == [0,1,2,3], 'offset coverage')
-    area = 24-6 + Fraction(24*(12-6),6) - Fraction(12**2-6**2,12)
-    check(area == 33 and (21-Fraction(41,2))/area == Fraction(1,66), 'density arithmetic')
+    max_m = 48
+    groups = check_denominators(max_m)
+    cost = Fraction(39,2) + Fraction(2,5) + Fraction(1,4)
+    total_weight = (12-6)*Fraction(1+2,2) + (24-12)*Fraction(2+0,2)
+    margin = total_weight-cost
+    check(cost == Fraction(403,20) and margin == Fraction(17,20), 'counting margin')
+    check(margin/(2*(24-6)) == Fraction(17,720), 'density bound')
     print(f'Anchors from {anchors[0]} to {anchors[-1]}: {len(anchors)}')
     print(f'Prime/anchor sample checks: {sum(total for _,total in checks)}')
     print(f'Moving endpoint offsets: {offsets}')
     print('All integer measurements and input residues recovered.')
-    print('Weighted area: 33. Counting margin: 1/2. Lower-bound arithmetic: 1/66.')
+    print(f'Four-factor prime-power checks: {groups}, m = 4..{max_m}, all four endpoints.')
+    print('Total weight: 21. Denominator bound: 403/20. Margin: 17/20. Density bound: 17/720.')
 
 
 if __name__ == '__main__':

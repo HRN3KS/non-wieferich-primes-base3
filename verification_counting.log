@@ -2,4 +2,5 @@ Anchors from 79 to 251: 33
 Prime/anchor sample checks: 789
 Moving endpoint offsets: [0, 1, 2, 3]
 All integer measurements and input residues recovered.
-Weighted area: 33. Counting margin: 1/2. Lower-bound arithmetic: 1/66.
+Four-factor prime-power checks: 334332, m = 4..48, all four endpoints.
+Total weight: 21. Denominator bound: 403/20. Margin: 17/20. Density bound: 17/720.
