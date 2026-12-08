@@ -1833,8 +1833,8 @@ def check_word_counts():
                   "balanced words modulo the next power", p, k)
             modulus = n*p
             all_words = (pow(3, n, modulus)-pow(3, n//p, modulus)) % modulus
-            check(all_words % n == 0 and (all_words != 0) == (fermat(p) != 0),
-                  "all words", p, k)
+            check(all_words % n == 0 and all_words//n == 3*fermat(p) % p,
+                  "prime-power rotation classes", p, k)
             tower_cases += 1
     check((trinomials[11]-1)//121 == 212, "balanced count at 11")
 
@@ -1861,6 +1861,26 @@ def check_word_counts():
           (2*242 - 242**2)//11 % 1331 == 44, "third digits of band and Morita values")
     print("Trinomial and all-word towers at {} prime powers, paired binomial sums, "
           "both Smith factors at 11, and the opposite example at 205129 checked.".format(tower_cases))
+
+
+def check_rotation_classes():
+    """Count primitive ternary necklaces and monic irreducibles independently."""
+    for degree, total, balanced in ((5, 48, 10), (7, 312, 56)):
+        divisors = [coeffs + (1,) for d in range(1, degree//2+1)
+                    for coeffs in product(range(3), repeat=d)]
+        necklaces = weight_zero = irreducibles = 0
+        for coeffs in product(range(3), repeat=degree):
+            if all(coeffs < coeffs[j:]+coeffs[:j] for j in range(1, degree)):
+                necklaces += 1
+                if sum(coeffs) == degree:  # The letter weights are -1, 0, 1.
+                    weight_zero += 1
+            polynomial = coeffs + (1,)
+            if all(divide_by_monic(polynomial, factor, 3)[1] for factor in divisors):
+                irreducibles += 1
+        check((necklaces, weight_zero, irreducibles) == (total, balanced, total),
+              "primitive rotation classes and monic irreducibles", degree)
+    print("At lengths 5 and 7, primitive rotation counts match 48 and 312 irreducibles; "
+          "the weight-zero counts are 10 and 56.")
 
 
 def check_enlarged_quadratic():
@@ -2168,6 +2188,7 @@ if __name__ == "__main__":
     check_fractional_diagonal()
     check_quadratic_density()
     check_word_counts()
+    check_rotation_classes()
     check_enlarged_quadratic()
     check_second_bernoulli_digit()
     check_bernoulli_weight_interpolation()

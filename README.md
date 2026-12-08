@@ -20,6 +20,8 @@ The same grid gives rational upper and lower bounds for the ordinary logarithm o
 
 Sharing the fractional poles in both lists gives the Bernoulli value Bₚ₋₂(1/3). It differs from any fixed rational target at primes of lower relative natural density at least **(97 − 7√141)/160**, about **8.67475%**, and lower relative logarithmic density at least **1/8**. The two pole choices also have a combinatorial interpretation. The ordinary word count on three letters is 3ⁿ. The central coefficient of (1 + X + X²)ⁿ counts words with equally many positive and negative letters. Their differences from one prime-power length to the next are governed by the Fermat quotient and the Bernoulli value, respectively.
 
+Up to rotation, the words of least period pᵏ are counted by the same integer as the monic irreducible polynomials of degree pᵏ over the field of three elements. This count is congruent to 3qₚ(3) modulo p for every k ≥ 1. Restricting to words of weight zero gives the dimension of the weight-zero part of a free Lie algebra, whose first possible nonzero p-adic digit is determined by the Bernoulli value.
+
 Build the two self-contained sources from the repository root with pdfLaTeX and LuaLaTeX. The Japanese version uses LuaTeX-ja. The [finite verification program](papers/thirds/verify_thirds.py) uses the repository's original entry formulas and the Python standard library.
 
     latexmk -cd -pdf -interaction=nonstopmode -halt-on-error papers/thirds/thirds_en.tex

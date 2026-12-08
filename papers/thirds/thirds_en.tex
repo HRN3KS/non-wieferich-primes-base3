@@ -947,6 +947,17 @@ For the prime-power formula of Pan and Sun \cite[Cor.~1.1]{pansun}, take \(n=p^{
 For the last column, \((T_{11}-1)/11^2=212\). At the larger prime the recurrence
 \((n+1)T_{n+1}=(2n+1)T_n+3nT_{n-1}\), starting at \(T_0=T_1=1\), gives
 \((T_p-1)/p^3\equiv79027\bmod p\).
+\paragraph{What the two differences count up to rotation.}
+Put \(d=p^k\). Let \(A_k\) count the rotation classes of ternary words of least period \(d\), and let \(Z_k\) count those of weight zero. Every shorter-period word of length \(d\) is the \(p\)-fold repetition of a word of length \(d/p\). Repetition preserves the condition of weight zero. Every remaining class has \(d\) words. Thus the two congruences above give
+\[
+ A_k=\frac{3^d-3^{d/p}}{d}\equiv3q_p(3)\pmod p,\qquad
+ \frac{Z_k}{d}=\frac{T_d-T_{d/p}}{d^2}
+     \equiv\frac{\xi(p)^k}{6}B_{p-2}(1/3)\pmod p .
+\]
+For the first residue expand \((3^{p-1})^{p^{k-1}}\) modulo \(p^{k+1}\) and use \(3^{d/p}\equiv3\bmod p\). For example, at \(p=5,\ k=1\) there are \(48\) primitive rotation classes, including \(10\) of weight zero.
+
+The same \(A_k\) counts monic irreducible polynomials of degree \(d\) over \(\F_3\). Every element of \(\F_{3^d}\setminus\F_{3^{d/p}}\) has degree \(d\), and each Frobenius orbit supplies one such polynomial. For \(p>3\), being non-Wieferich to base three is equivalent to these polynomial counts being units modulo \(p\) for every \(k\). Both counts also have a common algebraic interpretation. The least rotation in each primitive class is a Lyndon word. Their standard bracketings preserve the letter weights and form a basis in degree \(d\) of the free Lie algebra on the three letters \cite[\S2]{lyndon}. In degree \(d\), its dimension is \(A_k\) and its weight-zero subspace has dimension \(Z_k\). The two choices of shared poles therefore read the first possible nonzero digit of these two dimensions.
+
 The occurrence of the same Bernoulli residue can already be seen at \(n=1\). In the identity of Pan and Sun \cite[Lem.~2.1]{pansun}, take \(x=\zeta_3\). The coefficient of \(Y^p\) in \((1+xY)^p(1+x^{-1}Y)^p=(1-Y+Y^2)^p\) is \((-1)^pT_p\). The two end terms sum to \(-1\). For \(0<k<p\) use \(\binom pk^2\equiv p^2/k^2\bmod p^3\), which gives
 \[
  \frac{T_p-1}{p^2}\equiv
@@ -1503,6 +1514,7 @@ The construction and earlier bounds are due to the project drafts cited below. P
 \bibitem{coleman} R. F. Coleman, \href{https://doi.org/10.1007/BF01399500}{Dilogarithms, regulators and \(p\)-adic \(L\)-functions}, \emph{Invent. Math.} \textbf{69} (1982), 171--208.
 \bibitem{pansun} H. Pan and Z.-W. Sun, \href{https://doi.org/10.3934/fcnt.2026012}{Supercongruences for central trinomial coefficients}, \emph{Front. Comb. Number Theory} \textbf{2} (2026), 55--62.
 \bibitem{sunseq} Z.-W. Sun, \href{https://oeis.org/A245089}{OEIS A245089}, the residues of \(B_{p-2}(1/3)\), comment of 13 December 2014.
+\bibitem{lyndon} G. Melan\c{c}on and C. Reutenauer, \href{https://doi.org/10.4153/CJM-1989-025-2}{Lyndon words, free algebras and shuffles}, \emph{Canad. J. Math.} \textbf{41} (1989), 577--591.
 \bibitem{maosun} G.-S. Mao and Z.-W. Sun, \href{https://arxiv.org/abs/1412.0523}{Two congruences involving harmonic numbers with applications}, \emph{Int. J. Number Theory} \textbf{12} (2016), 527--539.
 \bibitem{baker} A. Baker, \href{https://doi.org/10.1112/S0025579300003971}{Linear forms in the logarithms of algebraic numbers}, \emph{Mathematika} \textbf{13} (1966), 204--216.
 \bibitem{brumer} A. Brumer, \href{https://doi.org/10.1112/S0025579300003703}{On the units of algebraic number fields}, \emph{Mathematika} \textbf{14} (1967), 121--124.
