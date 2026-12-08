@@ -37,7 +37,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Why do the poles at thirds, an endpoint near \(p/6\), and a large matrix occur together in the base-three non-Wieferich construction? Evaluating the finite logarithm at a cube root of unity turns the norm identity \((1-\zeta_3)(1-\zeta_3^{-1})=3\) into a harmonic sum. Integer translation and reflection determine which pole products can be measured by this sum. Moving the pole index by one gives a second difference equation. In characteristic zero an isolated residue prevents rational summation and forces the measurement matrix to have kernel dimension at most one. Modulo \(p\) the isolated pole joins the integer orbit. The interval between the two endpoints gives an explicit primitive, and the Fermat quotient is the constant for which it interpolates both lists of data. Counting the resulting losses of rank against the denominators gives lower relative natural density greater than \(12.3015\%\) and lower relative logarithmic density at least \(16.3572\%\) for avoidance of every fixed rational target. The two real endpoint values are \(\log3\pm\pi/\sqrt3\). Morita's reflection formula identifies their \(p\)-adic counterparts, giving \(\log_p(3^{p-1})/p\) and all its digits. At level five the two coordinates give the logarithms of \(5\) and the golden ratio over the reals, and the Fermat and Fibonacci quotients modulo primes.
+Why do the poles at thirds, an endpoint near \(p/6\), and a large matrix occur together in the base-three non-Wieferich construction? Evaluating the finite logarithm at a cube root of unity turns the norm identity \((1-\zeta_3)(1-\zeta_3^{-1})=3\) into a harmonic sum. Integer translation and reflection determine which pole products can be measured by this sum. Moving the pole index by one gives a second difference equation. In characteristic zero an isolated residue prevents rational summation and forces the measurement matrix to have kernel dimension at most one. Modulo \(p\) the isolated pole joins the integer orbit. The interval between the two endpoints gives an explicit primitive, and the Fermat quotient is the constant for which it interpolates both lists of data. Counting the resulting losses of rank against the denominators gives lower relative natural density greater than \(12.3728\%\) and lower relative logarithmic density at least \(16.5069\%\) for avoidance of every fixed rational target. The two real endpoint values are \(\log3\pm\pi/\sqrt3\). Morita's reflection formula identifies their \(p\)-adic counterparts, giving \(\log_p(3^{p-1})/p\) and all its digits. At level five the two coordinates give the logarithms of \(5\) and the golden ratio over the reals, and the Fermat and Fibonacci quotients modulo primes.
 \end{abstract}
 
 \section{The question behind the matrix}
@@ -52,6 +52,9 @@ Fix \(c\in\Q\) and let \(\Et=\{p>3:p\nmid\den(c),\ q_p(3)\ne c\text{ in }\F_p\}\
 \end{align*}
 Every sufficiently large \((x,3x]\) contains at least \(x/(28\log x)\) primes of \(\Et\). Here \(\pi(x)\) counts all primes up to \(x\), and \(\den(c)\) is the positive reduced denominator. The choice \(c=0\) counts the non-Wieferich primes to base three.
 \end{theorem}
+For the original \(17/720\) bound it suffices to read Section~\ref{sec:shortarea}. Section~\ref{sec:onecut} uses the same construction with a different cut to prove all three conclusions, giving density bounds above \(12.3728\%\) and \(16.5069\%\), respectively.
+\Needspace{8\baselineskip}
+\subsection{A short proof of the original density bound}\label{sec:shortarea}
 Take the eight-dimensional matrix below with cut \(L=8\) and the single target \(c=2238\). Two different primes agree with that very same target. Only the integer points between \(L\) and \(h=\lfloor p/6\rfloor\) contribute to their matrices.
 \[
 \begin{array}{c|ccclc}
@@ -62,9 +65,159 @@ p&c\bmod p&q_p(3)& h&\text{sample points}&\text{rank}\\ \hline
 \]
 At \(43\) the matrix tests a polynomial of degree less than eight at just \(8^2=21\bmod43\). Its seven-dimensional kernel consists of the multiples of \(X-21\). At \(97\) eight distinct squares determine the polynomial, so the rational determinant is nonzero. Its numerator must therefore contain \(43^7\). A scalar congruence would guarantee one factor of \(43\). The matrix counts how many independent pieces of information each matching prime loses. If almost every prime matched, their required factors would exceed the size of this nonzero integer.
 
+\begin{proof}[Proof of the original \(17/720\) bound \cite{base}]
+Fix \(c\). Call \(p\) a match if \(q_p(3)=c\bmod p\), omitting the finitely many primes dividing \(6\den(c)\). We shall count how many factors of each matching prime a single rational determinant has to absorb.
+
+\smallskip\noindent\textbf{Why one determinant works for many primes.}
+The norm of \(1-\zeta_3\) is \(3\). Pairing \(k\) with \(p-k\) in its finite logarithm, then grouping in threes, gives \eqref{eq:F}. With \(h=\lfloor p/6\rfloor\) this reads
+
+\[
+ F(n)=\frac1{n+1/3}+\frac1{n-1/3}-\frac2n,\qquad
+ \sum_{n=1}^{h}F(n)\equiv 3+\tfrac92q_p(3)\pmod p .
+\]
+
+At scale \(m\), list the integer poles \(1,\ldots,m\) on both sides of a matrix. Put the poles \(i-2/3\) on the row side and \(i-1/3\) on the column side, for \(1\le i\le m\). Thus there are \(N=2m\) labels on each side. For a pole \(j/3\) use the difference of \(1/(t+j/3)\) and \(1/(t-j/3)\) in a row, and their sum in a column. No fractional pole is shared. Partial fractions \eqref{eq:primitive} give each row--column product the form \(\Delta P+\lambda F\), with \(\Delta P(t)=P(t)-P(t-1)\). Only the sum of \(F\) remains after telescoping. The two possible residues of \(h\) are \(z=-1/6\) and \(-1-z\), and \(P(z)=P(-1-z)\). We may therefore use the same entry at every prime,
+
+\[
+ K_L(c)_{ab}=P(z)-P(L)+\lambda\left(3+\tfrac92c-\sum_{k=1}^{L}F(k)\right).
+\]
+Here \(a,b\) are the labels of the two poles and \(P,\lambda\) belong to their product. Two properties of this matrix drive the proof.
+\begin{itemize}
+\item Over \(\Q\), at most one direction can lie in the kernel. A kernel vector gives a polynomial pair for rational interpolation, with values at fractional nodes and also first derivatives at integer nodes. For two pairs the cross product \(P_1Q_2-P_2Q_1\) has more zeros, counted with multiplicity, than its degree. Two independent pairs would therefore give a pair of lower degree. Testing its unit difference along the grid forces a rational identity (Theorem~\ref{thm:corankone}). This identity prescribes residue sum \(1\) on \(-1/6+\Z\), whereas the residues of a rational difference cancel in pairs on each translation orbit.
+\item At a matching \(p>6m\), \(K_h(c)\) is zero modulo \(p\). Moving the cut by one adds or subtracts the outer product of the row and column evaluations at that one integer. Thus \(K_L(c)\) is a matrix divisible by \(p\) plus a matrix of rank at most \(|h-L|\) over \(\Q_p\), by \eqref{eq:at-h}--\eqref{eq:transport}.
+\end{itemize}
+
+Fix an integer \(m\le L\le2m\). The first property lets us fix, before choosing any prime, a nonsingular square submatrix \(B\) of size \(n=N-d\), \(d\le1\). The entries are \(O_c(m)\) by \eqref{eq:primitives}, so the determinant expansion gives \(\log|\det B|\le C_c m\log(2m)\). The rank term has a kernel of dimension at least \(n-|h-L|\). Its intersection with \(\Z_p^n\) is a direct summand, so the second property forces divisibility in at least \((n-|h-L|)_+\) independent directions at a match. Here \(v_+=\max(v,0)\).
+
+\smallskip\noindent\textbf{Two equal areas.}
+Integral invertible changes of basis over \(\Z_p\) put \(B\) in diagonal form with entries \(p^{s_i}\). On each direction a positive \(s_i\) records divisibility and a negative \(s_i\) records a denominator. Both can occur at the same prime. Write \(P_p=\sum_i(s_i)_+\), \(H_p=\sum_i(-s_i)_+\). The prime factorization of \(\det B\) gives the exact identity
+
+\[
+ \sum_p P_p\log p=\log|\det B|+\sum_p H_p\log p .
+\]
+
+Take \(L=2m\) and put \(t=p/m\). On \(6<t<24\) a match costs at least \(m(2-|t/6-2|)-O(1)\) positive exponents. The possible denominators have an equally simple upper bound. Below \(3m\) each of the \(2m\) directions can cost at most two factors, apart from \(p\le\sqrt{9m+6}\), whose total cost is \(o(m^2)\). Between \(3m\) and \(6m\) a second factor needs a label \(3i\ge p-3m\) on one specified side. Above \(6m\) even a first factor needs \(j=p-3k\) at a sample \(k\le 2m\). These are the counts \eqref{eq:sm}--\eqref{eq:large}, valid also on every minor. The prime number theorem turns the two counts, weighted by \(\log p\) and divided by \(m^2\), into the following areas.
+\begin{align*}
+ \int_6^{24}(2-|t/6-2|)\dd t
+    &=9+12=21,\\
+ \int_0^3 4\dd t+\int_3^6(4-t/3)\dd t+\int_6^9(3-t/3)\dd t
+    &=12+\tfrac{15}{2}+\tfrac32=21 .
+\end{align*}
+The first line is what every prime matching would require. The second allows every row to use a double pole below \(3m\). A term of a determinant must also use distinct columns. For example, at \(m=4,\ p=11\) the row labels \(4,7\) both have square \(5\), which no column label has. A double pole requires equal row and column squares modulo \(p\), and some of those squares have no partner. For large \(m\) and \(m<p<3m\), folding the two lists by sign leaves \(\min(m,p-m,p/3)+O(1)\) labels unpaired on each side (Lemma~\ref{lem:arcs}). Writing \(D_p\) for this deficit, we still have \(\rank(p^2B\bmod p)\le N-D_p\) after deleting a row and a column. Thus \(H_p\le n+N-D_p\le4m-D_p\). Just this range reduces the second area by at least
+\[
+ \int_1^{3/2}(t-1)\dd t+\int_{3/2}^{3}\frac{t}{3}\dd t
+ =\tfrac18+\tfrac98=\tfrac54 .
+\]
+Thus at least \((5/4-o(1))m^2\) of the hypothetical demand must disappear. Each mismatch up to \(24m\) removes at most \(2m\log p\), and the real determinant contributes at most \(O_c(m\log(2m))=o(m^2)\). Taking \(m=\lfloor x/24\rfloor\), then using \(\pi(x)\sim x/\log x\), proves
+\[
+ \liminf_{x\to\infty}\frac{\#\{p\le x:p\in\Et\}}{\pi(x)}
+ \ \ge\ \frac{5/4}{2\cdot24}=\frac5{192}>\frac{17}{720}.
+\]
+\end{proof}
+
+\subsection{One fixed cut gives all three bounds}\label{sec:onecut}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Keep the matrix and determinant identity from Section~\ref{sec:shortarea}, and set \(u=7/4,\ L=\lfloor um\rfloor\). We can also extract divisibility below \(6m\), where some sample points meet poles. The part of the grid that still interpolates will give two estimates at once.
+
+\smallskip\noindent\textbf{Count the same directions twice.}
+We use one elementary dimension count. Suppose \(a\) rows and \(b\) columns of an \(n\)-square matrix give a rectangle equal to a matrix of rank at most \(r\) plus a matrix divisible by \(p\). Allow inputs on those \(b\) columns. Killing the rank-\(r\) part costs at most \(r\) conditions, and killing the other outputs costs at most \(n-a\). The remaining space gives at least \(a+b-n-r\) positive exponents. Its integral lattice has this many independent reductions because it is saturated (Lemma~\ref{lem:balance}). If the error is only integral, apply the same count to \(pB\). It now counts the exponents \(s_i\ge0\).
+
+For \(3m<p<6m\), remove the fractional pole indices \(j\equiv p\bmod3\) with \(j\ge p-3m\). The pole itself is \(j/3\). This removes every collision \(a+b=p\) of distinct row and column indices. The retained rectangle has sides \(N,\lfloor p/3\rfloor\). For \(h<k\le m\) move the sample \(k\) to \(k-p/6\), so it misses the integer poles. Telescoping on the two pieces of the interval, as in \eqref{eq:shift}, gives \(L-h\) outer products and an error divisible by \(p\) at a match. Changing the target adds an integral error on this same rectangle. Indeed, its diagonal is independent of \(c\), and off the diagonal the coefficient of \(c\) in \eqref{eq:primitive}--\eqref{eq:moment} has unit denominator because \(p\nmid(b-a)(b+a)\). Passing to \(B\) removes at most \(d\) rows and \(d\) columns. The dimension count therefore gives
+
+\[
+ k_p=(\lfloor p/3\rfloor+h-L-d)_+,\qquad
+ \begin{cases}
+  \#\{i:s_i>0\}\ge k_p & \text{at a match},\\
+  \#\{i:s_i\ge0\}\ge k_p & \text{at every target}.
+ \end{cases}
+\]
+
+At a match the first line forces divisibility. At every target the second line saves denominator factors.
+
+\smallskip\noindent\textbf{A positive area forces primes.}
+Put \(t=p/m\). Combining the two prime ranges gives \(P_p\ge mw(t)-O(1)\) at a match. The graph of \(w\) is the number of forced directions divided by \(m\). Between \(3\) and \(6\) it is \((t/2-u)_+\). Above \(6\) it is \((2-|t/6-u|)_+\). It vanishes outside the graph shown below.
+
+\begin{center}
+\begin{tikzpicture}[x=.43cm,y=.76cm, font=\small]
+ \fill[pine!12] (3.5,0)--(6,1.25)--(10.5,2)--(22.5,0)--cycle;
+ \draw[black!35,dashed] (6,0)--(6,1.25) (10.5,0)--(10.5,2);
+ \draw[->] (2.2,0)--(24,0) node[right] {\(t\)};
+ \draw[very thick,pine] (2.3,0)--(3.5,0)--(6,1.25)--(10.5,2)--(22.5,0)--(23.4,0);
+ \foreach \x/\lab in {3.5/{7/2},6/{6},10.5/{21/2},22.5/{45/2}}
+   \node[below] at (\x,0) {\(\lab\)};
+ \node[above] at (6,1.25) {\(5/4\)};
+ \node[above] at (10.5,2) {\(2\)};
+ \node at (12.8,.65) {\(\displaystyle W=\int w=\tfrac{167}{8}\)};
+\end{tikzpicture}
+\end{center}
+
+To bound the denominator in the same units, put \(G=3-\tfrac32\log3\). Three short counts suffice.
+
+\begin{itemize}
+\item For \(p\le3m\) the total cost is at most \((12-G+o(1))m^2\). For \(\sqrt{9m+6}<p\le3m\) a double pole requires equal row and column squares modulo \(p\). A determinant uses each row and column only once. If \(D_p\) labels remain unpaired, the cost is at most \(4m-D_p\) by \eqref{eq:sm}, also for a minor. Folding the two lists by sign gives \(D_p\) in \eqref{eq:arcs}. Proposition~\ref{prop:height} sums this saving for \(p\le3m\), including the estimate \(o(m^2)\) for \(p\le\sqrt{9m+6}\). This part of its proof uses only \(m\le L\le2m\).
+\item For \(3m<p<6m\) the exponents are at least \(-2\). A double pole needs an integer index \(3i\ge p-3m\) on one specified side, also on the diagonal, as in \eqref{eq:mid}. Thus \(\#\{i:s_i=-2\}\le(6m-p)/3+O(1)\). Now use the exact count \(H_p=n+\#\{i:s_i=-2\}-\#\{i:s_i\ge0\}\). The second use of the rectangle saves \(k_p\), giving \(H_p/m\le 4-t/3-(t/2-u)_++O(1/m)\).
+\item For \(p>6m\) only a sample with \(3k+j=p\) can have a pole. Each affected label occurs on one side and satisfies \(p-3L\le j\le3m,\ j\equiv p\bmod3\). Multiplying the corresponding rows or columns by \(p\) clears the singularities. Thus \(H_p/m\le(1+u-t/3)_++O(1/m)\), and \(H_p=0\) for \(p>3(L+m)\).
+\end{itemize}
+
+The ordinary prime number theorem replaces \(m^{-1}\sum_p f(p/m)\log p\) by \(\int f\), with error \(o(1)\), for each of these piecewise continuous weights. Integrating the middle and last bounds gives the two triangular terms below. Subtracting the total cost from \(W\) leaves
+
+\[
+ M=W-\left[(12-G)+\tfrac{15}{2}-(3-u)^2+\tfrac32(u-1)^2\right]
+   =\tfrac{163}{32}-\tfrac32\log3 .
+\]
+
+If every prime matched, the positive exponents would cost at least \((W-o(1))m^2\), while the negative exponents and the real determinant together allow only \((W-M+o(1))m^2\). Each mismatch removes at most the demand assigned to that prime. The determinant identity therefore gives
+
+\begin{equation}\label{eq:onecut}
+ \sum_{p\in\Et}w(p/m)\log p\ \ge\ (M-o(1))m .
+\end{equation}
+
+Already \(w\le2\) and \(w(t)=0\) for \(t>45/2\) give positive lower density. The following three ways of reading the same inequality give the stated bounds. It holds for real \(m\to\infty\) as well. Rounding \(m\) changes the sum by \(O(1)\), since \(w\) is Lipschitz and supported on a fixed interval. Write \(U(x)=\sum_{p\le x,\,p\in\Et}\log p\).
+
+\smallskip\noindent\textbf{An interval and a logarithmic density.}
+Set \(x=13m/2\). The area of \(w\) outside \((13/2,39/2]\) is \(71/24\). Even all primes there together carry at most \((71/24+o(1))m\) weight. What remains in \((x,3x]\) has weight at most two per unit of \(\log p\). Hence
+
+\[
+ \liminf_{x\to\infty}\frac{U(3x)-U(x)}{x}
+       \ge\frac{M-71/24}{13}>\frac1{28}.
+\]
+
+Dividing by \(\log(3x)\) gives the asserted eventual count. Next integrate \eqref{eq:onecut} against \(\dd m/m^2\) up to \(x/(45/2)\), starting at any fixed sufficiently large scale. Substitution \(t=p/m\) shows that each \(p\le x\) contributes at most \(W\log p/p\). Thus the lower limit of \(\sum_{p\le x,\,p\in\Et}(\log p)/p\), divided by \(\log x\), is at least \(M/W\). Partial summation with \(1/\log p\) gives the same lower bound for the relative logarithmic density, namely
+
+\[
+ \frac{M}{W}=\frac{163-48\log3}{668}>
+ \frac{629-189\log3}{2576}.
+\]
+
+\smallskip\noindent\textbf{Natural density by convexity.}
+Let \(A=7/2,\ C=21/2,\ Q=45/2\), the start, peak and end of the graph. Put \(J(y)=\sum_{p\in\Et}(y-p)_+\log p=\int_0^y U(v)\dd v\). Its slope \(U\) is increasing, so \(J\) is convex. The changes of slope of our graph give
+
+\[
+ 6w(t)=(Q-t)_+-2(C-t)_+-2(6-t)_++3(A-t)_+ .
+\]
+
+Write \(D(m)=J(Qm)-J(Cm)\). To compare the interval \([Cm,Qm]\) with smaller copies, choose \(r=C/Q=7/15,\ s=6/Q=4/15\). Then \(r+2s=1\) and \(C/3=A\), so the mean of \(Crm,Csm,Csm\) is \(Am\). Convexity gives \(J(Crm)+2J(Csm)\ge3J(Am)\). Multiplying the slope identity by \(m\log p\), summing and using \eqref{eq:onecut} now gives
+
+\[
+ D(m)\ \ge\ D(rm)+2D(sm)+6(M-o(1))m^2.
+\]
+
+Since \(0\le D(m)=O(m^2)\), its lower limit \(e=\liminf D(m)/m^2\) satisfies \(e\ge (r^2+2s^2)e+6M\). Here \(r^2+2s^2=9/25\), giving \(e\ge75M/8\). Each prime up to \(21m\) contributes at most \(12m\log p\) to \(D(m)\). The remaining primes lie under a triangle of area \((Q-21)^2/2=9/8\), so by the prime number theorem their total contribution is at most \((9/8+o(1))m^2\). Taking \(x=21m\), and using \(\pi(x)\sim x/\log x\), proves
+
+\[
+ \liminf_{x\to\infty}\frac{\#\{p\le x:p\in\Et\}}{\pi(x)}
+ \ \ge\ \liminf_{x\to\infty}\frac{U(x)}{x}
+ \ \ge\ \frac{25M-3}{672}
+ =0.1237288529\ldots>0.12301526 .
+\]
+
+The strict inequalities against the stated bounds already follow from \(1<\log3<11/10\).
+\end{proof}
+
+\subsection*{The three earlier proofs and the construction}
 The project's short proof \cite{short} gives \(1/96\) by determinant divisibility. The counting proof \cite{counting} retains where the primes occur and gives \(1/66\). The main manuscript \cite{base} refines the denominator count to reach \(17/720\). All three use the same poles and the same short interval.
 
-For a first reading of the proof, Sections~\ref{sec:period}--\ref{sec:index} and \ref{sec:height}--\ref{sec:density} answer four questions in order.
+Sections~\ref{sec:period}--\ref{sec:index} and \ref{sec:height}--\ref{sec:density} derive the ingredients of these proofs in detail. Four questions explain the choices in the construction.
 \begin{center}\small
 \begin{tabular}{@{}p{.24\linewidth}p{.69\linewidth}@{}}
 \toprule
@@ -75,7 +228,7 @@ What does the rank count? & At a matching prime with regular samples, each integ
 \bottomrule
 \end{tabular}
 \end{center}
-Appendices~\ref{sec:refined} and~\ref{sec:allscales} turn these losses of rank at several scales into the constants in Theorem~\ref{thm:main}.
+Appendices~\ref{sec:refined} and~\ref{sec:allscales} give an independent derivation of the stated constants by varying the cut and combining weighted inequalities. Section~\ref{sec:onecut} obtains all three conclusions at \(L=\lfloor7m/4\rfloor\).
 
 The same formulas have two further uses. Section~\ref{sec:realrank} compares ordinary and \(p\)-adic logarithms and gives rational upper and lower bounds for \(\log3\) with the prescribed modular readings. Appendix~\ref{sec:realproof} studies their matrix spectrum by real quadrature. Sections~\ref{sec:cyclo}--\ref{sec:paired} determine the circular numbers measured at odd levels. Changing the shared poles at level three instead gives a Bernoulli value. Section~\ref{sec:doublepole} relates this value to the central coefficients of \((1+X+X^2)^n\), and Appendix~\ref{sec:quadraticheight} counts its nonzero residues.
 

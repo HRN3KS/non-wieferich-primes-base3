@@ -674,6 +674,117 @@ def log3_bounds():
     return lower, lower+F(8, 3*73*2**73)  # positive tail bounded by a geometric series
 
 
+def check_one_cut_rectangles():
+    """Test the same rectangle at a matching and a nonmatching rational target."""
+    profiles = entries = 0
+    strict_cases = set()
+    for m in range(3, 9):
+        cut = 7*m//4
+        rows, cols = indices(m)
+        for p in primerange(3*m+1, 6*m):
+            ordinate = 3 + F(9, 2)*fermat(p)
+            match = [[entry(a, b, cut, ordinate) for b in cols] for a in rows]
+            other = [[entry(a, b, cut, ordinate + F(9, 4)) for b in cols] for a in rows]
+            retained = {j for j in rows + cols if j % 3 != p % 3 or j < p-3*m}
+            for i, a in enumerate(rows):
+                for j, b in enumerate(cols):
+                    if a in retained and b in retained:
+                        change = other[i][j] - match[i][j]
+                        check(change.denominator % p, "target change on retained rectangle", m, p, a, b)
+                        entries += 1
+
+            double_cover = sum(3*i >= p-3*m for i in range(1, m+1))
+            for is_match, matrix in ((True, match), (False, other)):
+                # Delete different row and column indices to also test nonprincipal cofactors.
+                cofactor = [row[1:] for row in matrix[:-1]]
+                for deleted, square in ((0, matrix), (1, cofactor)):
+                    if not rational_det(square):
+                        continue
+                    orders = smith_exponents(square, p)
+                    lower = max(0, p//3 + p//6 - cut - deleted)
+                    integral = sum(s >= 0 for s in orders)
+                    double = orders.count(-2)
+                    height = -sum(min(0, s) for s in orders)
+                    check(min(orders) >= -2 and double <= double_cover,
+                          "double-pole cover", m, p, deleted)
+                    check(integral >= lower and height == len(orders) + double - integral,
+                          "denominator saving from interpolation", m, p, deleted)
+                    if is_match:
+                        check(sum(s > 0 for s in orders) >= lower, "matching directions", m, p, deleted)
+                    if lower:
+                        strict_cases.add((p % 6, is_match, deleted))
+                    profiles += 1
+    check(strict_cases == set(product((1, 5), (True, False), (0, 1))), "unexercised one-cut cases")
+    print(f"Fixed cut 7m/4: {profiles} Smith profiles and {entries} integral target changes.")
+
+
+def check_one_cut_areas():
+    """Integrate the prime weight and the independent denominator bound with exact fractions."""
+    u = F(7, 4)
+    start, peak, end = 2*u, 6*u, 6*(u+2)
+    def pos(value):
+        return max(F(0), value)
+
+    def weight(t):
+        if t < 6:
+            return pos(t/2-u)
+        return pos(2-abs(t/6-u))
+
+    def area(f, knots):
+        return sum((b-a)*(f(a)+f(b))/2 for a, b in zip(knots, knots[1:]))
+
+    # The original theorem only needs the regular matches with L=2m and one collision band.
+    regular = area(lambda t: 2-abs(t/6-2), [F(6), F(12), F(24)])
+    coarse = 12 + area(lambda t: 4-t/3, [F(3), F(6)]) + area(lambda t: 3-t/3, [F(6), F(9)])
+    saving = area(lambda t: min(F(1), t-1, t/3), [F(1), F(3, 2), F(3)])
+    check(regular == coarse == 21 and saving == F(5, 4), "two equal areas")
+    check(saving/(2*24) == F(5, 192) > F(17, 720), "short proof of the original bound")
+    for m in range(3, 51):
+        for p in primerange(m+1, 3*m):
+            if p <= 3:
+                continue
+            left, right = (Counter((j*j) % p for j in side) for side in indices(m))
+            deficit = 2*m - sum((left & right).values())
+            check(abs(deficit-min(m, p-m, F(p, 3))) <= F(1, 3),
+                  "unpaired squares in the single collision band", m, p)
+    print("Original theorem: both areas equal 21; unpaired squares save 5/4 and give density >=5/192.")
+
+    breaks = [start, F(6), peak, end]
+    total = area(weight, breaks)
+    middle = area(lambda t: 4-t/3-pos(t/2-u), [F(3), start, F(6)])
+    last = area(lambda t: 1+u-t/3, [F(6), 3*(1+u)])
+    # Below 3m the cost is 9+(3/2)log(3), in units of m^2.
+    constant = total - 9 - middle - last
+    check((total, middle, last, constant) == (F(167, 8), F(95, 16), F(27, 32), F(163, 32)),
+          "integrated one-cut weight and height")
+    outside = area(weight, [start, F(6), F(13, 2)]) + area(weight, [F(39, 2), end])
+    check(outside == F(71, 24), "triple window complement")
+
+    r, s = peak/end, 6/end
+    check(r+2*s == 1 and peak/3 == start and r*r+2*s*s == F(9, 25), "convexity scales")
+    def interval(scale, t):
+        return pos(end*scale-t)-pos(peak*scale-t)
+
+    # Each difference is affine between the combined breakpoints, including the two tails.
+    for t in sorted(set(breaks + [F(0), peak*r, peak*s, end*r, end*s, end+1])):
+        hinges = pos(end-t)-2*pos(peak-t)-2*pos(6-t)+3*pos(start-t)
+        check(6*weight(t) == hinges, "slope identity", t)
+        check(interval(1, t)-interval(r, t)-2*interval(s, t) >= hinges,
+              "convexity for an individual prime", t)
+    tail = area(lambda t: end-t, [F(21), end])
+    check(tail == F(9, 8), "natural density tail")
+    log_lo, log_hi = log3_bounds()
+    margin = constant - F(3, 2)*log_hi
+    natural = (6*margin/(1-r*r-2*s*s)-tail)/((end-peak)*21)
+    check(natural == (25*margin-3)/672 and natural > F(1237288529, 10**10),
+          "one-cut lower relative natural density")
+    check(margin/total > F(1650697756, 10**10) > (629-189*log_lo)/2576,
+          "one-cut lower relative logarithmic density")
+    check((margin-outside)/13 > F(1, 28), "one-cut triple window")
+    print("Fixed cut 7m/4: exact areas and convexity give natural density >0.1237288529, "
+          "logarithmic density >0.1650697756 and the factor-three window.")
+
+
 def check_constants():
     """Integrate each affine piece by trapezoids. All arithmetic is rational."""
     def trapezoids(vertices):
@@ -2161,6 +2272,8 @@ def check_sharp_quadratic_cover():
 if __name__ == "__main__":
     check_collisions()
     check_smith()
+    check_one_cut_rectangles()
+    check_one_cut_areas()
     check_interpolation()
     check_index_slides()
     check_finite_primitives()
