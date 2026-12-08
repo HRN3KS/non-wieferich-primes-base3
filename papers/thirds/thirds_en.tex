@@ -1,0 +1,1522 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,needspace,tikz}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sop}{\mathcal S}
+\newcommand{\Et}{\mathcal E_c}
+\definecolor{pine}{RGB}{38,90,82}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{example}{Example}
+\title{Why thirds detect the Fermat quotient\\[3pt]
+\large Rational summation, interpolation and non-Wieferich primes}
+\date{9 December 2026}
+\hypersetup{pdftitle={Why thirds detect the Fermat quotient},pdfauthor={}}
+\author{}\newcommand{\areaLabel}{\ensuremath{\int w=21}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Why do the poles at thirds, an endpoint near \(p/6\), and a large matrix occur together in the base-three non-Wieferich construction? Evaluating the finite logarithm at a cube root of unity turns the norm identity \((1-\zeta_3)(1-\zeta_3^{-1})=3\) into a harmonic sum. Integer translation and reflection determine which pole products can be measured by this sum. Moving the pole index by one gives a second difference equation. In characteristic zero an isolated residue prevents rational summation and forces the measurement matrix to have kernel dimension at most one. Modulo \(p\) the isolated pole joins the integer orbit. The interval between the two endpoints gives an explicit primitive, and the Fermat quotient is the constant for which it interpolates both lists of data. Counting the resulting losses of rank against the denominators gives lower relative natural density greater than \(12.3015\%\) and lower relative logarithmic density at least \(16.3572\%\) for avoidance of every fixed rational target. The two real endpoint values are \(\log3\pm\pi/\sqrt3\). Morita's reflection formula identifies their \(p\)-adic counterparts, giving \(\log_p(3^{p-1})/p\) and all its digits. At level five the two coordinates give the logarithms of \(5\) and the golden ratio over the reals, and the Fermat and Fibonacci quotients modulo primes.
+\end{abstract}
+
+\section{The question behind the matrix}
+For a prime \(p\nmid a\), put \(q_p(a)=(a^{p-1}-1)/p\bmod p\). For instance \(3^5=2\cdot11^2+1\), so \(q_{11}(3)=0\). At the next prime, \(3^3=1+2\cdot13\) gives \(q_{13}(3)=8\). Can the first behaviour account for almost all primes? More generally, could almost every \(q_p(3)\) equal the reduction of the same rational number? A witness against a prescribed value is a prime where the equality fails. Our object is to force a positive proportion of witnesses.
+\begin{theorem}\label{thm:main}
+Fix \(c\in\Q\) and let \(\Et=\{p>3:p\nmid\den(c),\ q_p(3)\ne c\text{ in }\F_p\}\). Then
+\begin{align*}
+ \liminf_{x\to\infty}\frac{\#\{p\le x:p\in\Et\}}{\pi(x)}
+   &>0.12301526,\\
+ \liminf_{x\to\infty}\frac{1}{\log\log x}\sum_{\substack{p\le x\\p\in\Et}}\frac1p
+   &\ge\frac{629-189\log3}{2576}=0.16357231267\ldots .
+\end{align*}
+Every sufficiently large \((x,3x]\) contains at least \(x/(28\log x)\) primes of \(\Et\). Here \(\pi(x)\) counts all primes up to \(x\), and \(\den(c)\) is the positive reduced denominator. The choice \(c=0\) counts the non-Wieferich primes to base three.
+\end{theorem}
+Take the eight-dimensional matrix below with cut \(L=8\) and the single target \(c=2238\). Two different primes agree with that very same target. Only the integer points between \(L\) and \(h=\lfloor p/6\rfloor\) contribute to their matrices.
+\[
+\begin{array}{c|ccclc}
+p&c\bmod p&q_p(3)& h&\text{sample points}&\text{rank}\\ \hline
+43&2&2&7&8&1\\
+97&7&7&16&9,10,\ldots,16&8
+\end{array}
+\]
+At \(43\) the matrix tests a polynomial of degree less than eight at just \(8^2=21\bmod43\). Its seven-dimensional kernel consists of the multiples of \(X-21\). At \(97\) eight distinct squares determine the polynomial, so the rational determinant is nonzero. Its numerator must therefore contain \(43^7\). A scalar congruence would guarantee one factor of \(43\). The matrix counts how many independent pieces of information each matching prime loses. If almost every prime matched, their required factors would exceed the size of this nonzero integer.
+
+The project's short proof \cite{short} gives \(1/96\) by determinant divisibility. The counting proof \cite{counting} retains where the primes occur and gives \(1/66\). The main manuscript \cite{base} refines the denominator count to reach \(17/720\). All three use the same poles and the same short interval.
+
+For a first reading of the proof, Sections~\ref{sec:period}--\ref{sec:index} and \ref{sec:height}--\ref{sec:density} answer four questions in order.
+\begin{center}\small
+\begin{tabular}{@{}p{.24\linewidth}p{.69\linewidth}@{}}
+\toprule
+Why thirds? & The norm of \(1-\zeta_3\) is \(3\). Its two conjugates give equal finite logarithms, so one harmonic sum suffices.\\[2pt]
+Why stop at \(p/6\)? & Reflection first folds the residues at \(p/2\). Grouping the lower half in threes gives \(h=\lfloor p/6\rfloor\).\\[2pt]
+Why \(2m\) rows? & Among \(j/3,\ 1\le j\le3m\), the \(m\) integer poles can be shared. Each of the \(2m\) fractional poles is used once to avoid a second independent sum. The \(4m\) available slots fill two lists of length \(2m\).\\[2pt]
+What does the rank count? & At a matching prime with regular samples, each integer between the cuts supplies one outer product. Fewer samples leave more independent directions divisible by \(p\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendices~\ref{sec:refined} and~\ref{sec:allscales} turn these losses of rank at several scales into the constants in Theorem~\ref{thm:main}.
+
+The same formulas have two further uses. Section~\ref{sec:realrank} compares ordinary and \(p\)-adic logarithms and gives rational upper and lower bounds for \(\log3\) with the prescribed modular readings. Appendix~\ref{sec:realproof} studies their matrix spectrum by real quadrature. Sections~\ref{sec:cyclo}--\ref{sec:paired} determine the circular numbers measured at odd levels. Changing the shared poles at level three instead gives a Bernoulli value. Section~\ref{sec:doublepole} relates this value to the central coefficients of \((1+X+X^2)^n\), and Appendix~\ref{sec:quadraticheight} counts its nonzero residues.
+
+\section{A finite logarithm at a cube root of unity}\label{sec:period}
+Why does a sum ending near \(p/6\) know a power of \(3\) modulo \(p^2\)? The factor \(3\) is a norm, and the \(2\) in \(6\) comes from pairing the lower and upper halves of the residue system. We give the calculation because it explains the normalization of every subsequent matrix.
+
+Write \(\omega^2+\omega+1=0\), \(p>3\), \(s=p\bmod3\), and work modulo \(p\) in \(\Z[\omega]\). The finite logarithm \(U(X)\) satisfies
+\[
+ U(X)=\sum_{k=1}^{p-1}\frac{X^k}{k}
+ \equiv \frac{1-X^p-(1-X)^p}{p}\pmod p .
+\]
+This follows by expanding the binomial and using \(\binom{p-1}{k-1}\equiv(-1)^{k-1}\). Put \(\beta=1-\omega\) and \(\rho(\omega)=\omega^s\). Then \(v=U(\omega)/(1-\omega^s)\) is the negative of \((\beta^p/\rho(\beta)-1)/p\bmod p\). This last quotient is additive on products in its argument, by expanding \((1+pu)(1+pv)\) modulo \(p^2\). It vanishes on \(-\omega^j\). Since \(\bar\beta=-\omega^{-1}\beta\) and \(\beta\bar\beta=3\), the two conjugates have equal quotients and
+\begin{equation}\label{eq:cubicnorm}
+ v=-q_p(3)/2 .
+\end{equation}
+Every denominator here is a unit at \(p\), as the norm of \(1-\omega^s\) is \(3\).
+
+Put \(d=(p-1)/2\) and \(B=\sum_{k=1}^d\omega^k/k\). Pairing \(k\) with \(p-k\) and then pairing the even index \(2k\) with \(p-2k\) give two expressions for the same \(U\). Since \(\omega^2=\bar\omega\), the two half sums exchange places and give
+\[
+ U(\omega)=B-\omega^s\bar B,\qquad
+ 2U(\omega)=\bar B-\omega^s B,\qquad B+\bar B=3v .
+\]
+Let \(T_j=\sum_{1\le k\le d,\ k\equiv j\ (3)}1/k\). Because \(\omega^k+\omega^{-k}\) takes the values \(2,-1,-1\), we have \(T_1+T_2-2T_0=3q_p(3)/2\).
+
+For a pole index \(j\ge0\) define the odd and even functions
+\[
+ O_j(t)=\frac1{t+j/3}+\frac1{t-j/3},\qquad
+ E_j(t)=\frac1{t+j/3}-\frac1{t-j/3},\qquad F=O_1-O_0 .
+\]
+With \(h=\lfloor p/6\rfloor\), summing \(F(n)/3\) groups consecutive integers into the two nonzero classes and subtracts twice the zero class. If \(p=6h+1\), the group omits \(1\) and adds \(3h+1\) to the interval \([1,d]\). The correction is \(-1+1/(3h+1)=1\bmod p\). If \(p=6h+5\), the two omitted terms are \(1\) and \(3h+2\), giving \(-1-1/(3h+2)=1\bmod p\). Thus
+\begin{equation}\label{eq:F}
+ \sum_{n=1}^{\lfloor p/6\rfloor}F(n)\equiv 3+\tfrac92q_p(3)\pmod p .
+\end{equation}
+This recovers the Lerch-based harmonic identity of the base-three papers \cite{lerch,base}. The norm produced \(1/2\), folding the interval produced a factor \(3\), and clearing thirds produced the other \(3\).
+
+There is an ordinary real logarithm in the same kernel. Grouping consecutive triples gives the exact identity
+\begin{equation}\label{eq:real}
+ \sum_{n=1}^{k}F(n)=3(H_{3k+1}-1-H_k)
+ \ \longrightarrow\ 3\log3-3 .
+\end{equation}
+Here \(H_k=\sum_{j=1}^k1/j\). We shall encounter exactly this sum again when counting the pairs of coincident poles modulo small primes.
+The mean of the two real endpoint values has the same constant and logarithmic coefficient as the congruence. Write \(z=-1/6,\ z'=-1-z=-5/6\) and \(\psi=\Gamma'/\Gamma\). The continuation \(J(t)=3\{\psi(3t+2)-\psi(t+1)-1\}\) of the finite sum in \eqref{eq:real} satisfies
+\[
+ \frac{J(z)+J(z')}{2}=3+\tfrac92\log3 .
+\]
+Indeed \(\psi(3/2)=\psi(-1/2)=\psi(1/2)+2\), and the triplication formula gives \(\{\psi(1/6)+\psi(5/6)\}/2=\psi(1/2)-(3/2)\log3\) \cite{dlmf}. This identity and \eqref{eq:F} evaluate the same finite-sum expression using ordinary and finite logarithms, respectively.
+\paragraph{The entropy of three equally likely outcomes.}
+There is a second precise meaning of the pair \(\log3,q_p(3)\). Leinster's entropy modulo \(p\), developed from Kontsevich's finite logarithm, is \(U(x)\) on a binary distribution \((x,1-x)\) and \(q_p(a)\) on the uniform distribution with \(a\) outcomes \cite[Examples 3.4, 3.7 and \S7]{entropy}. On a positive rational probability vector \((r_i)\) the two entropies can be computed with the same coefficients. Put \(b_\ell=-\sum_i r_i v_\ell(r_i)\) for each prime \(\ell\). Away from the finitely many prime factors of the \(r_i\), one has
+\[
+ H_{\R}=-\sum_i r_i\log r_i=\sum_\ell b_\ell\log\ell,\qquad
+ H_p=\frac{1-\sum_i r_i^p}{p}\bmod p=\sum_\ell b_\ell q_p(\ell).
+\]
+For a rational \(p\)-unit use \(q_p(r)=(r^{p-1}-1)/p\bmod p\) as well. Then \(r_i^p\equiv r_i(1+p q_p(r_i))\bmod p^2\), and \(q_p\) is additive on products of \(p\)-units. Unique prime factorization makes the real logarithms of primes linearly independent over \(\Q\). Thus if \(H_{\R}=\kappa\log3\) with \(0\ne\kappa\in\Q\), the modular entropy equals \(\kappa q_p(3)\) at every sufficiently large prime. For example, splitting one of three equiprobable outcomes into three gives \((1/3,1/3,1/9,1/9,1/9)\), with \(\kappa=4/3\). All three bounds of Theorem~\ref{thm:main} therefore apply to the avoidance of any fixed rational entropy by this distribution, by applying the theorem to the target divided by \(\kappa\).
+\section{Which poles can be used twice?}\label{sec:orbits}
+Let \(\Delta P(t)=P(t)-P(t-1)\). For \(g_{x,k}(t)=(t-x)^{-k}\) one has \(\Delta g_{x,k}=g_{x,k}-g_{x+1,k}\). Thus an integer translation moves a pole of a fixed order without changing its class modulo rational differences. In each class \(C\) of pole locations modulo \(\Z\), add the partial-fraction coefficients of order \(k\). Call this sum \(d_{C,k}\). It vanishes on differences. Conversely, if all these sums vanish, move all terms of each order to one location in its class. They cancel there. The polynomial part has a polynomial primitive, by induction on degree. This proves the split-pole case of the discrete-residue criterion \cite[Prop.~2.5]{chen}. Necessity still holds if a proposed primitive has other poles, by doing the calculation over an algebraic closure.
+
+For a small example, try to sum \(1/t-1/(t+1/3)\). Over \(\Q\) its two poles lie in different translation classes, with coefficient sums \(1,-1\). Modulo seven, \(1/3=-2\). Now the two poles are two integer steps apart, and
+\[
+ \frac1t-\frac1{t+1/3}=\Delta\!\left(\frac1t+\frac1{t-1}\right)
+ \quad\text{in }\F_7(t).
+\]
+Section~\ref{sec:index} uses this same change of summability for the entire interpolation problem.
+
+The following classification gives a way to choose the poles before doing any summation. In its statement \(O_a,E_a\) use \(a/k\) in place of \(a/3\).
+\begin{proposition}\label{thm:graph}
+Fix \(k\ge1\) and a finite nonempty set of pairs of positive indices \((a,b)\). Make a graph whose vertices are the signed classes \(\{\pm a/k\}\) and \(\{\pm b/k\}\) in \(\Q/\Z\), and join the two vertices of every pair. Let \(v\) count vertices and \(b_0\) connected components. Let \(d\) count distinct signed classes containing a selected diagonal \(a=b\) with \(2a/k\notin\Z\). The span of the products \(E_a O_b\), taken modulo rational differences, has dimension \(v-b_0+d\).
+\end{proposition}
+\begin{proof}
+Write \(x=a/k,\ y=b/k\). Different locations and coincident locations give, respectively,
+\begin{equation}\label{eq:resolvent}
+ E_aO_b=\frac{2x}{y^2-x^2}(O_a-O_b)\quad(a\ne b),\qquad
+ E_aO_a=(t+x)^{-2}-(t-x)^{-2}.
+\end{equation}
+At order one each vertex supplies one nonzero vector, supported on its own class pair. Each edge gives a scalar multiple of the difference of its vertex vectors. On a component with \(s\) vertices these differences have dimension \(s-1\), as one sees by following paths from a fixed vertex. At order two a diagonal gives opposite coefficients on the two classes of \(x,-x\). They cancel exactly for \(2x\in\Z\). Different surviving signed classes give independent vectors at this order.
+\end{proof}
+For thirds there are precisely two vertices, \(0\) and \(\{\pm1/3\}\). To retain exactly the line spanned by the simple-pole obstruction \(F\), a fractional index can occur on only one side. To maximize the number of indices in an \(N\)-by-\(N\) rectangle, use every integer index twice and every fractional index once. In the range \(1\le j\le3m\) this gives \(2N\le 2m+2m=4m\). Equality uses all indices. Assigning one fractional residue class to each side gives the simple periodic choice
+\begin{equation}\label{eq:sets}
+ A=\{3i-2,3i:1\le i\le m\},\qquad
+ B=\{3i-1,3i:1\le i\le m\},\qquad N=2m
+\end{equation}
+of the base-three manuscripts. On the actual locations, before translations, the simple-pole differences form a connected graph on \(3m\) vertices, with an additional \(m\) independent double poles. Thus the \(4m^2\) products span a space of dimension \(4m-1\). After translation its image has dimension one. Sharing the pole at \(1/3\) would immediately create a second direction, the difference of double poles in \eqref{eq:resolvent}. Its ordinary sum measures \(L(2,\xi)\) for the odd character \(\xi\) modulo three. Section~\ref{sec:doublepole} identifies its finite value and the corresponding matrix.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm]
+\foreach \k/\name in {1/{\tfrac13},2/{\tfrac23},3/1,4/{\tfrac43},5/{\tfrac53},6/2}{
+ \node at (\k,0) {$\name$};
+ \draw[black!18] (\k,0.7)--(\k,3.4);
+}
+\node[left] at (.45,2.8){$A$};\node[left] at (.45,1.4){$B$};
+\foreach \k in {1,3,4,6} \fill[pine] (\k,2.8) circle (2.3pt);
+\foreach \k in {2,3,5,6} \draw[thick,pine,fill=white] (\k,1.4) circle (2.3pt);
+\end{tikzpicture}
+\end{center}
+
+For use at every prime we need an actual primitive. Write \(j=3u+r\) with \(r\in\{-1,0,1\}\), put \(\eta_j=\ind_{3\nmid j}\), and define
+\begin{align}
+ S_j(t)&=\sum_{i=1}^{u}\left(\frac1{t+i+r/3}-\frac1{t+1-i-r/3}\right),\nonumber\\
+ Q_{3u}(t)&=\sum_{i=1}^{u}\left(\frac1{(t+i)^2}+\frac1{(t+1-i)^2}\right).\label{eq:primitives}
+\end{align}
+Termwise subtraction gives \(\Delta S_j=O_j-O_0-\eta_jF\) and \(\Delta Q_{3u}=E_{3u}O_{3u}\). Put \(C_{ab}=6a/(b^2-a^2)\) off the diagonal. Then
+\begin{align}
+ E_aO_b&=\Delta P_{ab}+\Lambda_{ab}F,\label{eq:primitive}\\
+ (P_{ab},\Lambda_{ab})&=
+ \begin{cases}
+  (C_{ab}(S_a-S_b),\,C_{ab}(\eta_a-\eta_b)),&a\ne b,\\
+  (Q_a,0),&a=b .
+ \end{cases}\nonumber
+\end{align}
+The symmetry \(P(t)=P(-1-t)\) is forced. If \(f=\Delta P\) is odd and \(J(t)=-1-t\), then \(\Delta(P\circ J)(t)=-f(-t)=f(t)\). A periodic rational function is constant, and applying \(J\) twice gives \(P\circ J=P\). Equivalently the primitive is rational in \(t(t+1)\). For \(p=6h+1\) or \(6h+5\), the residue of \(h\) is \(z\) or \(z'\), and in either case \(h(h+1)\equiv-5/36\). This explains why one rational evaluation of every primitive serves both prime classes.
+\section{One matrix interpolates at many primes}\label{sec:matrix}
+Prescribe the value \(c\in\Q\), put \(\gamma_c=3+9c/2\), and fix an integer \(L\ge m\). For \(f=\Delta P+\lambda F\) with \(P\) regular at \(z,L\), set
+\begin{equation}\label{eq:moment}
+ \Sop_L^c(f)=P(z)-P(L)+\lambda\left(\gamma_c-\sum_{n=1}^L F(n)\right),
+ \qquad K_L(c)_{ab}=\Sop_L^c(E_aO_b).
+\end{equation}
+The discrete residue at the integer class determines \(\lambda\), and an additive constant in \(P\) cancels. Thus this is a linear functional. At \(h=\lfloor p/6\rfloor\), if \(p>6m\) is prime to \(\den(c)\), the denominators in \eqref{eq:primitives} are units at the two required endpoints. At \(z\) the integer denominators after clearing sixths have absolute value at most \(6m\). At \(h\) the positive denominators of the reciprocals after clearing thirds are bounded by \(3h+3m<p\). For the integer primitives, \(h+1-i\ge1\) since \(h\ge m\). Reflection and \eqref{eq:F} therefore give
+\begin{align}
+ K_h(c)&\equiv\tfrac92(c-q_p(3))\Lambda\pmod p,\label{eq:at-h}\\
+ K_L(c)-K_h(c)&=\sum_{L<n\le h}(E_a(n))_{a\in A}(O_b(n))_{b\in B}^{\mathsf T}.
+ \label{eq:transport}
+\end{align}
+The second equality is rational and follows from \(\Delta P=f-\lambda F\). An interval in decreasing order denotes the negative of the reversed sum. At a matching prime, meaning \(q_p(3)=c\), the first matrix in \eqref{eq:at-h} vanishes modulo \(p\).
+
+\subsection*{A divided difference with a known interpolant}
+Set \(x_j=j^2/9\) and \(g_j=S_j(z)-S_j(L)+\eta_j(\gamma_c-\sum_{n=1}^L F(n))\). Prescribe also the derivative datum \(g'_j=-K_L(c)_{jj}/(2j/3)\) at each common index. These values and first derivatives specify Hermite interpolation data at the \(x_j\). A polynomial interpolant exists over \(\Q\). Equation \eqref{eq:resolvent} says that the matrix obtained by dividing row \(a\) of \(K_L(c)\) by \(-2a/3\) is its Loewner matrix, that is, its matrix of divided differences
+\[
+ \mathcal L_{ab}=
+ \begin{cases}(g_a-g_b)/(x_a-x_b),&a\ne b,\\g'_a,&a=b,\end{cases}
+\]
+familiar in rational interpolation \cite{loewner}. At a matching prime where the unscaled sample fractions are regular, write \(I\) for the unsigned interval between \(L,h\) and \(\epsilon\) for its orientation. Up to the constant that sets the value at zero to zero, the data have the explicit rational interpolant
+\begin{equation}\label{eq:loewner}
+ R_I(X)=\epsilon\sum_{n\in I}\frac{2n}{n^2-X},\qquad
+ \mathcal L_{ab}\equiv
+ \epsilon\sum_{n\in I}\frac{2n}{(n^2-x_a)(n^2-x_b)} .
+\end{equation}
+Indeed \(g_j\equiv R_I(x_j)-R_I(0)\) by telescoping \(O_j-O_0\), and \eqref{eq:transport} gives \(g'_j\equiv R_I'(x_j)\) at a common index. Thus the poles \(n^2\) of an interpolant explain the rank bound. More generally, for distinct nodes \(s_i\), nonzero weights \(w_i\), and \(R(X)=\sum_{i=1}^r w_i/(s_i-X)\), its Loewner matrix factors as
+\[
+ C_A\diag(w_i)C_B^{\mathsf T},\qquad (C_J)_{ji}=(s_i-x_j)^{-1}.
+\]
+If \(r\le N\), both evaluation matrices have column rank \(r\), provided the \(x_j\) on each side are distinct and disjoint from the nodes. To see this, a linear combination of \(r\) fractions vanishing at \(r\) distinct arguments has a numerator of degree \(<r\) with \(r\) roots. Evaluating that numerator at the poles then kills every coefficient. One factor is injective and the other is surjective, so the rank is \emph{exactly} \(r\) over any field. For \(r=N\) the matrix is nonsingular. This is the interpolation step used in all three branches.
+
+\subsection*{Reading the quotient as an eigenvalue}
+A one-dimensional space of obstructions can act in every one of \(N\) directions. In fact, arrange the rows as fractional, integral and the columns as integral, fractional. Formula \eqref{eq:primitive} makes \(\Lambda\) block diagonal with two \(m\)-square Cauchy blocks, up to nonzero row factors. Thus \(\Lambda\) is invertible over \(\Q\) and modulo every \(p>6m\). With \(L=2m\) put
+\[
+ T_m=-\tfrac29\Lambda^{-1}K_{2m}(0).
+\]
+For \(m\ge2\) and \(9m<p<18m\), \eqref{eq:transport} at the prime's own target yields
+\begin{equation}\label{eq:eigen}
+ \dim_{\F_p}\ker(T_m-q_p(3)I_N)=2m-\left|\lfloor p/6\rfloor-2m\right|>m .
+\end{equation}
+The entries reduce here since \(n>m,\ 3n+3m<p\) at each node of the interval, and the node squares are distinct. Applying \eqref{eq:loewner} gives exact rank. Eigenspaces of different eigenvalues intersect trivially, so only one eigenvalue can have this multiplicity. For example, the same \(8\)-by-\(8\) rational matrix \(T_4\) gives eigenspaces of dimension seven at \(p=43,47\). Their eigenvalues are \(2,11\), respectively, also obtained directly from \(3^{p-1}\bmod p^2\). These examples use opposite endpoint classes.
+The smallest example also includes a genuine Wieferich prime. Use \(m=L=1\), rows \(1,3\), and columns \(2,3\) in their numerical order. Direct substitution in \eqref{eq:moment} gives
+\[
+ -\tfrac29\Lambda^{-1}K_1(0)
+   =\frac{11}{1620}\begin{pmatrix}288&-329\\-336&162\end{pmatrix},
+ \qquad \det K_1(0)=\frac{11^5}{1000}.
+\]
+The displayed operator reduces to \(6I\) at \(7\) and to zero at \(11\). The two primes have the same cut \(h=1\), and their quotients are \(6\) and \(0\). At \(11\) both directions disappear. The determinant records even more divisibility than these two directions guarantee.
+\subsection*{The same bilinear form in polynomial coordinates}
+There is also an explicit change of basis to the moment matrices in the determinant method. Put \(D_J(X)=\prod_{j\in J}(X-x_j)\) and \(U_j^J(X)=D_J(X)/(X-x_j)\). The \(U_j^J\) form a basis of polynomials of degree \(<N\), by evaluation at the \(x_j\). Define
+\[
+ \ell(P)=\Sop_L^c\!\left(\frac{2tP(t^2)}{D_A(t^2)D_B(t^2)}\right),
+ \qquad \mathcal L_{ab}=\ell(U_a^A U_b^B).
+\]
+Products of the two bases span the polynomials of degree \(\le2N-2\), which proves that \(\ell\) is defined there. In the monomial bases the very same form has the Hankel matrix \((\ell(X^{i+j}))_{0\le i,j<N}\). At a regular matching prime the functional is integration against the discrete measure with weight \(\epsilon\,2n/[D_A(n^2)D_B(n^2)]\) at each \(n^2\). This is the precise moment factorization shared with Matsusaka's finite zeta determinant and the companion Wall--Sun--Sun argument \cite{mats,wss}. In those proofs the arithmetic input is a finite zeta value or a Fibonacci quotient. Bachmann's even and odd simple fractions satisfy \(E_j(t)=3e_j(3t),\ O_j(t)=3o_j(3t)\) \cite{bach}. Here the choice of which fractions can be multiplied is determined by Proposition~\ref{thm:graph}.
+\subsection*{The kernel as a polynomial, and the coefficient as a projection}
+What information disappears at a matching prime? In the monomial coordinates above, an input is a polynomial \(V\) of degree \(<N\). When \(r=|I|\le N\) and the samples are regular and distinct as in \eqref{eq:loewner}, the kernel is exactly
+\begin{equation}\label{eq:ideal}
+ \left\{V:\deg V<N,\ \prod_{n\in I}(X-n^2)\mid V\right\}.
+\end{equation}
+Indeed polynomials of degree \(<N\) can prescribe arbitrary values at these \(r\) nodes, and each weight is nonzero. Pairing \(V\) against the polynomial that is one at a single node and zero at the others tests whether \(V\) vanishes there. At \(m=4,\ p=43\) our interval consists just of \(n=8\). The seven-dimensional eigenspace in \eqref{eq:eigen} consists, in polynomial coordinates, of all multiples of \(X-21\) of degree less than eight. This is also the kernel calculation underlying Prony's recovery of the support of a discrete measure from its moments \cite{prony}.
+
+There is a description over \(\Q\) that gives a rational reconstruction problem at every prime of good reduction. Write \(D=D_A D_B\) and let \(H_c\) be the unique polynomial of degree \(<2N\) with values \(g_j\) and the prescribed common-node slopes. For \(\deg P\le2N-2\), the Hankel functional above satisfies
+\begin{equation}\label{eq:reconstruct}
+ \ell(P)=\sum_{D(x)=0}\operatorname{Res}_{X=x}
+               \frac{H_c(X)P(X)}{D(X)}\dd X
+       =[X^{2N-1}]\big(H_cP\bmod D\big).
+\end{equation}
+The sum runs over distinct roots. Test the first equality on \(U_a^A U_b^B\). At two different roots the residues give \((g_a-g_b)/(x_a-x_b)\). A repeated root gives \(g'_a\). For the second equality, divide by \(D\) and inspect the coefficient of \(1/X\) at infinity. It follows that \(V\) is in the kernel precisely when \(H_c V\bmod D\) has degree \(<N\), with the zero remainder allowed. A remainder of degree \(j\ge N\) is detected by pairing against \(X^{2N-1-j}\). Thus a lost direction supplies a denominator \(V\) and a numerator of degree \(<N\) satisfying the usual rational Hermite interpolation congruence \cite{recon}.
+
+In this description the coefficient of the target has a particularly simple origin. Factor \(D=I_m^2 J_m\), where \(I_m=\prod_{i=1}^m(X-i^2)\) and \(J_m=\prod_{3\nmid j,\ 1\le j\le3m}(X-x_j)\). The degrees of \(I_m^2\) and \(J_m\) are both \(N\). The coefficient of \(9c/2\) in \(H_c\bmod D\) is the Chinese remainder projection \(e\) defined by \(e=0\bmod I_m^2,\ e=1\bmod J_m\). Indeed these are exactly the values \(\eta_j\), with zero slopes at the double nodes. The corresponding pairing in \eqref{eq:reconstruct} is therefore
+\[
+ (U,V)\longmapsto\sum_{J_m(y)=0}\frac{U(y)V(y)}{D'(y)}
+     =-\sum_{i=1}^{m}
+       \left(\frac{(X-i^2)^2}{D(X)}\,U(X)V(X)\right)'_{\!X=i^2}.
+\]
+The equality follows because \(UV/D=O(X^{-2})\) at infinity. The expression on the left samples \(N\) ordinary values. The one on the right uses a value and a derivative at each of \(m\) double points. Either description proves nondegeneracy. For the left, use interpolation at the roots of \(J_m\). For the right, the block acting on the value and derivative at \(i^2\) has determinant \(-W_i(i^2)^2\), where \(W_i=(X-i^2)^2/D\) is a unit there. This explains how the single obstruction \(F\) gives an invertible matrix \(\Lambda\) of arbitrary size.
+\section{The same difference equation in two characteristics}\label{sec:index}
+We first translated the variable of summation to put all integer translates of a pole in the same class. Now move the \emph{pole} by one unit and keep the endpoint fixed. The resulting difference equation explains both the independence in characteristic zero and the small rank at a matching prime.
+
+Write \(v=j/3\), \(w=v(v+1)\), and put
+\[
+ k_t(v)=\frac1{v-t}+\frac1{v+1+t}
+       =\frac{2v+1}{w-t(t+1)},\qquad \mathcal R(v)=k_z(v)-k_L(v).
+\]
+The two translations can be seen on one elementary square. Set \(o(t,v)=1/(t-v)+1/(t+v)\), so \(o(t,j/3)=O_j(t)\). Subtracting at the four corners gives the rational identity
+\begin{equation}\label{eq:square}
+ o(t,v+1)-o(t,v)=k_t(v)-k_{t-1}(v)
+\end{equation}
+Summing along the \(v\)-edges gives the primitive \(S_j(t)\) in \eqref{eq:primitives}. Summing instead along the \(t\)-edges gives the short interpolant \(R_I\) in \eqref{eq:loewner}. Common integer poles carry derivatives because two evaluations at the same pole merge into a derivative. This explains the two uses of discrete residues without having to guess either matrix.
+Let \(G(v)=H_c(v^2)\), with \(H_c\) as in \eqref{eq:reconstruct}. Moving \(j\) to \(j+3\) appends the last term in \eqref{eq:primitives}, giving \(S_{j+3}(t)-S_j(t)=k_t(j/3)\). The coefficient \(\eta_j\) stays constant. Hence the data satisfy
+\begin{equation}\label{eq:indexslide}
+ G(v+1)-G(v)=\mathcal R(v),\qquad
+ v\in\{-\tfrac13\}\cup\{j/3:1\le j\le3m-3\}.
+\end{equation}
+The extra edge from \(-1/3\) to \(2/3\) uses \(S_1=0\), \(S_2(t)=1/(t+2/3)-1/(t+1/3)\). It joins the two fractional lists. At \(v=i=1,\ldots,m-1\) the derivatives of the two sides agree as well. Indeed \(G'(i)=-K_{3i,3i}\), and \(Q_{3i+3}(t)-Q_{3i}(t)=(t+i+1)^{-2}+(t-i)^{-2}=-k_t'(i)\), where the derivative is in \(v\).
+\begin{theorem}\label{thm:corankone}
+For every \(m\ge1\), every integer \(L\ge m\) and every complex \(c\), the kernel of \(K_L(c)\) has dimension at most one.
+\end{theorem}
+\begin{proof}
+Each kernel vector supplies a pair \(P,Q\) of degrees \(<N\) satisfying \(H_c Q\equiv P\bmod D\), by \eqref{eq:reconstruct}. A nonzero pair has \(Q\ne0\). For two pairs, \(P_1Q_2-P_2Q_1\) is divisible by \(D\) and has degree \(<2N=\deg D\), so it vanishes. In particular the pairs of top coefficients \(([X^{N-1}]P_i,[X^{N-1}]Q_i)\) are dependent. Two independent kernel directions would therefore supply a nonzero pair with both degrees at most \(s=N-2\).
+
+Write \(X=(v+1)^2,\ Y=v^2,\ a=z(z+1),\ b=L(L+1)\). Test whether the proposed rational interpolant \(P(v^2)/Q(v^2)\) satisfies \eqref{eq:indexslide} by clearing denominators. The test polynomial is
+\begin{equation}\label{eq:testpoly}
+ Z(w)=(w-a)(w-b)\frac{P(X)Q(Y)-P(Y)Q(X)}{X-Y}
+                  -(a-b)Q(X)Q(Y).
+\end{equation}
+The divided difference is symmetric, of degree at most \(s-1\) in each variable, and is zero if \(s=0\). Since \(X+Y=2w+1,\ XY=w^2\), it is a polynomial in \(w\) of degree at most \(2s-2\). Thus \(\deg Z\le2s\). At each edge \eqref{eq:indexslide}, substitution of \(P\equiv H_cQ\bmod D\) gives \(Z(w)=0\). At each integer edge the zero is double, since the congruence holds to order two at both ends and the derivatives agree. This argument also covers a zero of \(Q\) at a node. The values of \(w\) are distinct, including the central value \(-2/9\), and \(2v+1\ne0\) there. The edge count with multiplicity is
+\[
+ (3m-3)+(m-1)+1=2N-3>2s .
+\]
+Consequently \(Z\) vanishes identically. The rational function \(r(v)=P(v^2)/Q(v^2)\) would satisfy \(r(v+1)-r(v)=k_z(v)-k_L(v)\) identically. On \(z+\Z\) the right side has exactly one pole, \(z=-1/6\), of residue one. The sum of the residues of a rational difference on this orbit is zero, by the translation argument of Section~\ref{sec:orbits}. This contradiction proves the theorem.
+\end{proof}
+The zero count applies to other interpolation grids. If the prescribed step is \((2v+1)B(w)/A(w)\) and a proposed fraction has numerator and denominator of degree at most \(s\) in \(v^2\), its test polynomial has degree at most \(\max(\deg A+2s-2,\deg B+2s)\). More regular edge conditions than this, counted with their derivative multiplicities at distinct \(w\), force an identity. A single nonzero sum of residues on a translation orbit rules it out. For thirds, the extra edge \(-1/3\to2/3\) supplies precisely the last condition.
+
+In characteristic \(p\) the same equation \emph{has} a rational solution. For definiteness take \(p>9m\), \(m\le L\le2m\), \(h=\lfloor p/6\rfloor\), \(r=|h-L|\le N\). Use the oriented sum
+\[
+ r_I(v)=\sum_{L<n\le h}\frac{2n}{n^2-v^2},\qquad
+ r_I(v+1)-r_I(v)=k_h(v)-k_L(v)=k_z(v)-k_L(v) \quad\text{in }\F_p(v).
+\]
+Indeed \(2n/(n^2-v^2)=1/(n-v)+1/(n+v)\). The two sums telescope to the endpoints, and \(h\equiv z\) or \(-1-z\bmod p\). The isolated pole of the characteristic-zero proof is now an integer translate of \(L\). The successive points on that orbit give exactly the poles of \(r_I\). For \(p=43,\ L=8\) the step is \(k_7-k_8\). Its primitive is the single fraction \(-16/(64-v^2)\), which accounts for the one sample in our opening example.
+
+Which target makes this primitive fit the data? Formula \eqref{eq:loewner} says that \(r_I(v)-r_I(0)\) has the correct values and integer slopes at \(c=q_p(3)\). Changing \(c\) adds \((9/2)(c-q_p(3))\eta_j\) to the values, keeping the slopes. Thus the Fermat quotient is the constant that makes the two lists of values fit a single short primitive.
+\begin{corollary}\label{cor:spectrum}
+In this range the kernel at \(q_p(3)\) has dimension \(N-r\). For every other target over \(\overline{\F}_p\) it has dimension at most one. In particular, when \(r\le N-2\), the quotient is the unique eigenvalue of \(-\tfrac29\Lambda^{-1}K_L(0)\) with geometric multiplicity at least two.
+\end{corollary}
+\begin{proof}
+At the match use \eqref{eq:ideal}. Otherwise, two kernel directions would again give a pair of degree at most \(N-2\) satisfying the index difference equation identically. The preceding edge count remains valid since \(p>9m\) and the \(w\)'s stay distinct. The reduced fraction differs from \(r_I(v)\) by an even rational function of period one. Put \(u=v^p-v\). Its degree-\(p\) map has all \(p\) translations as automorphisms, so the translation-invariant field is \(\overline{\F}_p(u)\). Reflection negates \(u\), hence the even periodic functions form \(\overline{\F}_p(u^2)\). Each nonconstant one has degree at least \(2p\) in \(v\) \cite{artin}. Here the difference has degree at most \(2(N-2+r)<2p\). It must be a constant. At an incorrect target, any such constant leaves either all \(N\) fractional values or all \(m\) integral values incorrect. The congruence \(H_cQ=P\bmod D\) requires \(Q\) to vanish at the former \(N\) simple nodes or to vanish twice at all the latter nodes, since the reduced fraction is regular there. Both require \(\deg Q\ge N\), a contradiction.
+\end{proof}
+
+
+This also identifies the shortest even rational solution. Every such primitive is \(r_I(v)+\Phi((v^p-v)^2)\) for a rational \(\Phi\). As a rational function of \(v^2\), \(r_I\) has degree \(r\), since its \(r\) poles are distinct and simple. A second solution of degree less than \(p-r\) differs from it by a constant, as their difference has degree less than \(p\). Thus for \(2r<p\) the length of the interval is exactly the least possible degree of a primitive.
+\section{The ordinary logarithm in the same data}\label{sec:realrank}
+At a regular matching prime, \(r\) points suffice. Over the reals, the same form has a pair of interlacing grids. The two grids give the actual archimedean values corresponding to the modular gluing constant. Averaging them produces rational approximations to \(\log3\), and each of the two grids accounts for half the limiting spectrum.
+Over the reals the pole-index equation also has a natural meromorphic solution. Let \(\psi=\Gamma'/\Gamma\), and put
+\[
+ P_t(v)=\psi(1+t+v)+\psi(1+t-v),\qquad
+ W_{t,L}(v)=P_t(v)-P_L(v)-P_t(0)+P_L(0).
+\]
+The digamma recurrence gives both \(P_t(v)-P_{t-1}(v)=o(t,v)\) and \(P_t(v+1)-P_t(v)=k_t(v)\). Thus \(P_t(v)\) is a common primitive for both sides of \eqref{eq:square}. For \(t=z,z'\), \(W_{t,L}\) therefore solves precisely the equation of Section~\ref{sec:index}. Starting at \(0\) on the integer list and at \(1/3\) on the fractional list reproduces the sums \(S_j(t)\) and differentiating at \(v=i\) gives \(-Q_{3i}(t)\). Thus both solutions give the prescribed integer values and slopes. Their fractional data agree with \(g_j\) for two different targets. To compute them put \(d_t=P_t(1/3)-P_t(0)\). Then \(\sum_{n=1}^L F(n)=d_L-d_0\), so agreement at \(j=1\) is exactly \(\gamma_c=d_t-d_0\). Reflection and triplication for \(\psi\) give \(d_0=3-3\log3\) and
+\[
+ \begin{split}
+ d_z&=\psi(7/6)+\psi(1/2)-2\psi(5/6)
+       =6+\tfrac32\log3-\tfrac32\sqrt3\pi,\\
+ d_{z'}&=6+\tfrac32\log3+\tfrac32\sqrt3\pi,\qquad
+ c_\pm=\log3\pm\pi/\sqrt3 .
+ \end{split}
+\]
+Thus \(z\) gives \(c_-\) and \(z'\) gives \(c_+\). The two solutions differ by a function of period one. More precisely reflection gives \((W_{z',L}-W_{z,L})/((9/2)(c_+-c_-))=8\sin^2(\pi v)/(3(4\sin^2(\pi v)-1))\). This is one on the two fractional classes and vanishes to order two at the integers. Its Hermite interpolant is exactly the Chinese remainder projection \(e\) of Section~\ref{sec:matrix}. The digamma partial fractions express the divided differences of \(W_{t,L}\) as the difference of the sample sums on \(n+L\) and \(n+t,\ n\ge1\). Indeed \(P_t(v)-P_t(0)=\sum_{n\ge1}(2/(n+t)-2(n+t)/((n+t)^2-v^2))\) \cite{digamma}. For \(f\) in the span of the products \(E_aO_b\), all three series converge absolutely since \(f(t)=O(t^{-3})\). By linearity in \(c\), with \(A_f=\sum_{k\ge0}f(k+1/6)\) and \(B_f=\sum_{k\ge0}f(k+5/6)\), we obtain the real sampling formula
+\begin{equation}\label{eq:two-grids}
+ \Sop_L^c(f)=\sum_{n>L}f(n)-\theta A_f-(1-\theta)B_f,\qquad
+ \theta=\frac12+\frac{\sqrt3}{2\pi}(c-\log3).
+\end{equation}
+\subsection*{At a fixed prime the two endpoints give one logarithm}
+A second reflection formula explains why the two real targets have only one finite counterpart. Fix \(p>3\) and write \(u_p(x)=1/x\) on \(\Z_p^\times\), \(u_p(x)=0\) on \(p\Z_p\). Morita's locally analytic gamma function has logarithmic derivative \(G=\Gamma_p'/\Gamma_p\) with
+\[
+ G(x+1)-G(x)=u_p(x),\qquad G(1-x)=G(x).
+\]
+Indeed \(\Gamma_p(x+1)/\Gamma_p(x)\) is \(-x\) on units and \(-1\) elsewhere, and \(\Gamma_p(x)\Gamma_p(1-x)\) is locally constant \cite{morita,liu}. The freedom in solving the difference equation has changed. A continuous one-periodic function on \(\Z_p\) is constant because the integers are dense. Hence its value at zero determines it everywhere. Over the reals the analogous periodic term supplied the cotangent and the two different targets. For a positive integer \(M\) prime to \(p\), put \(\lambda_p(M)=\log_p(M^{p-1})/p\). The multiplication formula in this normalization is
+\begin{equation}\label{eq:morita-multiplication}
+ \frac1M\sum_{j=0}^{M-1}G\big((x+j)/M\big)-G(x)=-\lambda_p(M).
+\end{equation}
+To prove it put \(A(x)=\prod_{j=0}^{M-1}\Gamma_p((x+j)/M)/\Gamma_p(x)\).
+Shifting \(x\) by one multiplies \(A\) by \(M^{-1}\) on units and by one elsewhere. In \(p^r\) consecutive shifts exactly \(\varphi(p^r)\) start on units. Hence \(\log_p(A(x+p^r)/A(x))/p^r=-\lambda_p(M)\) for every \(r\). The limit is \(A'(x)/A(x)\).
+
+Use \(G\) in place of \(\psi\) in \(P_t,W_{t,L},d_t\), writing \(P_t^{(p)},W_{t,L}^{(p)},d_t^{(p)}\). Reflection identifies \(P_z^{(p)}(v)=P_{z'}^{(p)}(v)\) for every \(v\in\Z_p\). Triplication at \(x=1\) and \(x=1/2\), followed by a unit step, gives
+\[
+ d_0^{(p)}=3-3\lambda_p(3),\qquad
+ d_z^{(p)}=d_{z'}^{(p)}=6+\tfrac32\lambda_p(3),\qquad
+ d_z^{(p)}-d_0^{(p)}=3+\tfrac92\lambda_p(3).
+\]
+Thus the single \(p\)-adic target is exactly \(\lambda_p(3)\). When all reciprocal steps are units, for instance when \(p>3(L+m)\), the same summation and differentiation used above give \(W_{z,L}^{(p)}(j/3)=g_j^{\lambda_p(3)}(L)\) at the original nodes with the prescribed slopes at the integers. This is an interpolation identity over \(\mathbb Q_p\).
+
+One can see all its digits using only rational sums. Set \(Q=p^r,\ h=\lfloor Q/6\rfloor\) and
+\(F_p^*(n)=u_p(n+1/3)+u_p(n-1/3)-2u_p(n)\). Then
+\begin{equation}\label{eq:padic-period}
+ \sum_{n=1}^h F_p^*(n)\equiv 3+\frac92\lambda_p(3)\pmod{p^r},
+ \qquad \lambda_p(3)\equiv\frac{3^{\varphi(p^r)}-1}{p^r}\pmod{p^r}.
+\end{equation}
+The sum is \(d_h^{(p)}-d_0^{(p)}\) by recurrence. A block of \(Q\) successive increments of \(G\) is zero modulo \(Q\), since opposite unit residues cancel. By continuity \(G(x+Qb)\equiv G(x)\bmod Q\) for all \(b\in\Z_p\). Now \(h\equiv z\) or \(z'\bmod Q\). The second congruence follows by expanding \(\exp(p^r\lambda_p(3))\). For \(p=11\) the first digit is zero, while the first two digits give \(\lambda_{11}(3)\equiv44\bmod121\) and the sum at \(h=20\) is \(80\bmod121\). Prime-power harmonic formulas for the Euler quotient are classical \cite{skula}. Here that quotient is recovered as the gluing constant of the two node lists. Formula \eqref{eq:morita-multiplication} is the order-zero multiplication formula of Asakura \cite[Thm.~2.9]{asakura}.
+\subsection*{One rational trace gives two logarithms}
+Let \(\mu_{m,L}\) be the trace of \(-\tfrac29\Lambda^{-1}K_L(0)\) divided by \(2m\). The diagonal choice \(a_m=\mu_{m,m}\) gives a rational sequence satisfying
+\begin{equation}\label{eq:two-logs}
+  a_m=\log3+\frac{\log m}{3m}+O(m^{-1}),\qquad
+  a_{\lfloor p/6\rfloor}\equiv q_p(3)\pmod p\quad(p\ge7\text{ prime}).
+\end{equation}
+For example \(a_1=55/36\) gives \(6\bmod7\) and \(0\bmod11\). To see the congruence for all primes, take \(m=L=h=\lfloor p/6\rfloor\). The sampling interval is empty. All denominators at the nodes are units since \(p>6m\), and the entire matrix is \(q_p(3)I\) after applying the invertible coefficient \(-\tfrac29\Lambda^{-1}\) to \(K_L(0)\). Its normalized trace gives the stated residue.
+
+For the real limit, write \(A=I_m^2,\ J=J_m,\ D=AJ\). In monomial coordinates the inverse of the coefficient pairing \(\Lambda\) from \eqref{eq:reconstruct} is the coefficient matrix of the B\'ezoutian
+\[
+ \frac{A(X)J(Y)-J(X)A(Y)}{Y-X}
+ =J(X)J(Y)\sum_{J(y)=0}\frac{A(y)}{J'(y)(X-y)(Y-y)} .
+\]
+Indeed the right side is the inverse pairing in the Lagrange basis, and partial fractions of \(A/J\) give the left. Its diagonal is \(B=AJ'-A'J\). Contracting with the Hankel matrix gives \(\Tr(\Lambda^{-1}K_L(c))=\ell(B)\) in the corresponding polynomial bases. Since \(B/D=J'/J-A'/A\), only simple poles survive, of residues \(1\) at fractional squares and \(-2\) at integer squares. Thus the trace can be computed from the values alone, giving
+\begin{equation}\label{eq:trace-values}
+ 9m(\mu_{m,L}-c)=\sum_{i=1}^m(2g_{3i}^{c}-g_{3i-2}^{c}-g_{3i-1}^{c}).
+\end{equation}
+At \(c=\log3\) the two endpoint potentials have equal weight. In their mean, reflection for \(\psi\) leaves, up to a constant,
+\[
+ h_L(v)=\psi(v+1/6)+\psi(v+5/6)-\psi(L+1+v)-\psi(L+1-v)
+\]
+and a cotangent term. The latter vanishes at integers and takes opposite values on the two thirds. Hence the right side of \eqref{eq:trace-values} at \(c=\log3\) is \(\sum_i(2h_L(i)-h_L(i-2/3)-h_L(i-1/3))>0\). Here \(h'_L>0\), since \(\psi'\) is positive decreasing on positive arguments. This sum integrates \(h'_L\) against a weight taking the values \(0,1,2\) on the successive thirds of each cell. Replacing it by its mean one costs \(O(1)\), because the total variation of \(h'_L\) is bounded uniformly for \(L\ge m\). Indeed the first two trigamma terms decrease from bounded values and \(\psi'(L+1-v)-\psi'(L+1+v)\) increases from zero to at most \(\psi'(1)\). Using \(\psi(x)=\log x+O(1/x)\) for \(x\ge1\) \cite{digamma}, we obtain uniformly for all integer \(L\ge m\)
+\[
+ 9m(\mu_{m,L}-\log3)
+   =2\log m+\log\frac{(L+1)^2}{(L+1)^2-m^2}+O(1).
+\]
+In particular each finite mean exceeds \(\log3\), and taking \(L=m\) proves \eqref{eq:two-logs}.
+\subsection*{Rational upper and lower bounds with the same residue}
+The same data give two rationals exponentially close to \(\log3\), each equal to the Fermat quotient at the primes of its cut. Take \(L\ge2,\ m=L,\ n=\lfloor L/2\rfloor,\ \epsilon=L-2n\). Use the data \(g_i^0\) at the \emph{target} \(c=0\), so that \(\gamma_0=3\) in the notation \(\gamma_c=3+9c/2\) of Section~\ref{sec:matrix}. For \(1\le s<3n\) put
+\[
+ W_s f=\sum_{j=-s}^s(-1)^j\binom{2s}{s+j}f(n+j/3),\qquad
+ B_{L,s}=3^{-s-1}\sum_{j=-s}^s(-1)^j\binom{2s}{s+j}g_{3n+j}^{0}.
+\]
+This is a centered difference on the actual thirds. It kills constants. On the fractional-node indicator \(\eta\) it has value \(-2\cdot3^{s-1}\), since \(\eta(j/3)=\tfrac23(1-\cos(2\pi j/3))\) and the cosine has multiplier \((2-2\cos(2\pi/3))^s=3^s\). Consequently \(W_s g^c=3^{s+1}(B_{L,s}-c)\), where \(g^c(i/3)=g_i^c\). At \(L=\lfloor p/6\rfloor\) the interval is empty, so \(g^{q_p(3)}\) vanishes at all these points modulo \(p\). Thus every \(B_{L,s}\) has residue \(q_p(3)\).
+
+At \(c=\log3\), symmetry about the integer \(n\) cancels the odd periodic cotangent part of the mean potential. It leaves \(W_s h_L\) from \eqref{eq:trace-values}. The integral for the digamma function, or its partial fractions integrated term by term, gives the signed error
+\begin{equation}\label{eq:binomial}
+ B_{L,s}-\log3=\frac{2(-1)^{s+1}}{3^s}
+ \int_0^1 \frac{t^{6n-2s}(1-t^2)^{2s}
+       \big[1+t^4-t^{5+6\epsilon}(1+t^{12n})\big]}{1-t^6}\dd t .
+\end{equation}
+For the calculation use the integral of \cite{gausspsi}, namely \(\psi(x)+\gamma=\int_0^\infty(e^{-u}-e^{-xu})/(1-e^{-u})\,\dd u\). The exponential \(e^{\pm ju/3}\) summed with the binomial weights gives \((-1)^s(2\sinh(u/6))^{2s}\). Substituting \(t=e^{-u/6}\) gives \eqref{eq:binomial}. The bracket is positive on \(0<t<1\). Bounding it by \(2\) and \(1-t^6\) below by \(1-t^2\) bounds the absolute error by \(2\cdot3^{-s}\operatorname{B}(3n-s+1/2,2s)\), where \(\operatorname{B}\) is the beta integral. At \(s=2n\) and \(2n-1\), Stirling's formula therefore gives
+\[
+ B_{L,2n}<\log3<B_{L,2n-1},\qquad
+ B_{L,2n-1}-B_{L,2n}
+ =O\!\left(n^{-1/2}\left(\frac{256}{28125}\right)^n\right).
+\]
+For \(L=2\) the bounds are \(271897/249480\) and \(8467/7560\). Both reduce to \(8\) at \(13\) and to \(10\) at \(17\). Thus the finite logarithm is visible even in scalar rational approximations to the ordinary logarithm built on the same pole grid.
+The factor \(3\) is also visible before doing the integral. After canceling \(1-t^2\), divide its integrand in \eqref{eq:binomial} by \(D_6(t)=1+t^2+t^4\), leaving a polynomial part and a proper fraction. Since \(t^6=1\) and \((1-t^2)^2=-3t^2\bmod D_6\), the proper fraction is
+\[
+ (-3)^s\left(\frac{2t+1}{2(t^2+t+1)}
+                   +\frac{2t-1}{6(t^2-t+1)}\right).
+\]
+These are logarithmic derivatives of \(\Phi_3(t)\) and \(\Phi_6(t)\). The polynomials take the values \(3,1\) at \(t=1\) and both take the value \(1\) at zero. Integrating gives \((-3)^s\log(3)/2\). The polynomial part integrates to a rational number. The same norm \(\Phi_3(1)=3\) that gave \eqref{eq:cubicnorm} has reappeared in the real integral.
+The alternating errors are also moments of a single positive measure. In \eqref{eq:binomial} set \(y=t^2\) and \(x=(1-y)^2/(3y)\). Let \(\mu\) be the pushforward under this map of
+\[
+ y^{3n-1/2}\frac{1+y^2-y^{5/2+3\epsilon}(1+y^{6n})}{1-y^3}\dd y,
+ \qquad 0<y<1 .
+\]
+Then \(E_s=(-1)^{s+1}(B_{L,s}-\log3)=\int x^s\dd\mu\). Write \(\dd\nu=x(1+x)\dd\mu\). Its moments \(\int x^j\dd\nu=E_{j+1}+E_{j+2}\) are the rational widths of consecutive bounds whenever both orders are defined, and its Stieltjes transform \(S(z)=\int(1+zx)^{-1}\dd\nu\) satisfies \(\log3=B_{L,1}-S(1)\). If \(2r\le3n-2\), the \(r\)-point Gaussian rule gives a rational function of \(z\) with numerator degree at most \(r-1\) and denominator degree \(r\). Its first \(2r\) moment coefficients agree with those of \(S\). Thus the very widths of the arithmetic brackets supply the data for an ordinary Padé approximant \cite{pade}.
+\subsection*{One rational value for a whole interval of primes}
+Formula \eqref{eq:trace-values} uses a linear combination of the node values \(g^c_{3v}(L)\) whose coefficients sum to zero. We can choose the coefficients so that moving the cut through an entire interval leaves the combination unchanged. Write \(Wf=\sum_v w_v f(v)\), \(W1=0\), and \(\eta(v)=\ind_{v\notin\Z}\). If \(W\eta\ne0\), set
+\[
+ T(s)=\sum_v\frac{w_v}{s-v^2},\qquad B=-\frac{2Wg^0(L)}{9W\eta}.
+\]
+One step of \eqref{eq:transport} changes \(Wg^c\) by \(-2nT(n^2)\) at \(n=L+1\). The common term \(2/n\) cancels. Thus zeros at \(n=L+1,\ldots,U\) make \(B\) independent of every cut in \([L,U]\). At \(h=\lfloor p/6\rfloor\) the endpoint identity behind \eqref{eq:at-h} gives \(g^{q_p(3)}_{3v}(h)=0\bmod p\) at regular nodes. Hence \(B\equiv q_p(3)\bmod p\) if \(L\le h\le U\), the weights are \(p\)-integral and \(W\eta\) is a unit.
+Take \(d=U-L\), a set \(V\) of \(d+1\) distinct nonnegative nodes, and one further node \(a\). Assume that none lies among \(L+1,\ldots,U\). Put \(J(X)=\prod_{v\in V}(X-v^2)\), \(D(X)=\prod_{L<n\le U}(X-n^2)\). Partial fractions give
+\begin{equation}\label{eq:scalar-band}
+ Wf=f(a)-\sum_{v\in V}\frac{J(a^2)D(v^2)}{D(a^2)(a^2-v^2)J'(v^2)}f(v),
+ \qquad T(s)=\frac{J(a^2)D(s)}{D(a^2)(s-a^2)J(s)} .
+\end{equation}
+Here \(T(s)=O(s^{-2})\) gives \(W1=0\). To see that this uses the fewest possible simple poles, observe that for \(r\) poles and \(W1=0\) the numerator has degree at most \(r-2\).
+For example take \(L=m,\ U=3m-1\), let \(V\) be all \(2m\) fractional thirds in \((0,m)\), and take any integer \(0\le a\le m\) (with \(g_0^c=0\)). Then \(W\eta=-1\). For \(p>6m\), differences between distinct node squares are units, since their factors after scaling are \(j-l,j+l\) of absolute value at most \(6m\), and \(0<n\pm a<4m\) on the band. Thus this one \(B\) gives \(q_p(3)\) at every prime \(6m<p<18m\). At \(m=1,a=0\) it is \(-2101/2430\), with residues \(6,0,8,10\) at \(7,11,13,17\). At \(11\), both \(B\) and the Morita limit give \(44\bmod121\). Their next digits separate them, with residues \(1254\) and \(44\) modulo \(1331\), respectively.
+The unit condition matters even if the final rational has a well-defined reduction. Suppose the support is contained in \(0\le3v\le3m\), \(L\ge m\), and \(6L<p\le3(U-m)\). At each fractional label \(j\), one of \((p-j)/3,(p+j)/3\) is an integer in \((L,U]\). Its square is \(x_j\bmod p\). For \(p\)-integral weights, multiply \(T\) by the monic product of its pole factors. Its numerator is divisible by every prescribed factor \(X-n^2\) over \(\Z_{(p)}\), hence vanishes at every fractional square modulo \(p\). The pole differences are units, so each fractional weight vanishes and \(W\eta=0\bmod p\). Thus at the minimal cut \(L=m\) a band extending by a fixed proportion beyond \(3m\) cannot retain a unit slope at all its primes.
+\paragraph{Exponential brackets.}
+Take integers \(A\ge1,\ d\ge2\), and now set \(V=\{A,\ldots,A+d\},\ L=A+d+2,\ U=L+d\). For \(e=0,1\), let \(B_e\) be the average of \eqref{eq:scalar-band}'s two readings at \(a=A+e+1/3,A+e+2/3\). Here \(W\eta=1\), the nodes are regular and \(3(U+a)<6L\) makes \(D(a^2)\) a unit at every band prime. Both averages therefore read its Fermat quotient. We claim \(B_0<\log3<B_1\).
+Indeed the cotangent terms accompanying \(h_L\) after \eqref{eq:trace-values} cancel in each average. The digamma series gives
+\[
+ Wh_L=\int_0^\infty \rho(y)T(-y)\,\dd y+\sum_{n>U}2nT(n^2),
+ \qquad
+ \rho(y)=\frac{\sinh(2\pi\sqrt y)}{\cosh(2\pi\sqrt y)-1/2}.
+\]
+The two left digammas contribute terms \(-1/(v+b)\) with \(b=k+1/6,k+5/6\), \(k\ge0\). Insert \(1/(v+b)=\pi^{-1}\int_0^\infty\sqrt y\,\dd y/((y+v^2)(y+b^2))\) and sum by the cotangent partial fractions. Centering ensures convergence. The two subtracted digammas give the integer tail. In \eqref{eq:scalar-band} the sign of \(J(a^2)/D(a^2)\) is \((-1)^e\), and the remaining quotient is positive both at \(s<0\) and at \(s>U^2\). Hence \(Wh_L\) has sign \((-1)^e\). The average of \(-2Wh_L/9\) is \(B_e-\log3\), proving the claim.
+To bound the error pair \(i=A+j\) with \(n=L+j\), \(1\le j\le d\), and put \(E_j=|1-a^2/i^2|/(1-a^2/n^2)\). On the negative axis use \((y+n^2)/(y+i^2)\le n^2/i^2\), and beyond \(U\) use \((t^2-n^2)/(t^2-i^2)\le1\). Since \(\rho\le2/\sqrt3\) and the positive tail is bounded by the integral of \(2t/(t^2-a^2)^2\) from \(U\), this gives
+\[
+ |Wh_L|\le |a^2-A^2|\left(\frac{2}{\sqrt3 A^2}+\frac1{U^2-a^2}\right)
+                  \prod_{j=1}^d E_j .
+\]
+If \(d\to\infty\) and \(A/d\to b>0\), then \(E_1=O_b(1)\) and \(E_j\le E_d\) for \(j\ge2\), since \(2a^2/[i(i^2-a^2)]\) decreases for \(i>a\). The limit of \(E_d\) is \((1-b^2/(b+1)^2)/(1-b^2/(b+2)^2)<1\). Thus the brackets close exponentially for every limiting ratio \(U/L=(b+2)/(b+1)+o(1)\) between one and two.
+One can retain the two individual readings as well. In \eqref{eq:trace-values}'s reflected data the cotangents at \(a=A+e+1/3,A+e+2/3\) are \(+\sqrt3\pi/2,-\sqrt3\pi/2\), respectively, and \(W\eta=1\). Thus each first reading bounds \(\log3-\pi/(3\sqrt3)\) from below at \(e=0\) and from above at \(e=1\). The second bounds \(\log3+\pi/(3\sqrt3)\) in the same way. Taking twice a lower bound and subtracting the other upper bound, or reversing them, gives exponential brackets for \(c_\pm\). The coefficients \(2,-1\) sum to one, so these bounds still have the common Fermat-quotient residue.
+For two distinct simultaneous lifts \(B,B'\), their least common denominator \(H\) satisfies \(H|B-B'|\ge\prod p\), the product over the primes in the band, since each divides the nonzero integer \(H(B-B')\). This constrains the common denominator even after both fractions are reduced. A scalar with unit slope gives one guaranteed factor of a matching prime. A determinant whose reduction has nullity \(r\) gives \(p^r\) by row reduction, the multiplicity used in the counting argument.
+The entire real spectrum also remembers the two grids. Fix \(\eps>0\) and let \(L\ge(1+\eps)m\). For large \(m\) the rational operator has \(2m\) distinct real eigenvalues, and for every fixed \(a>0\), \(m-O_{a,\eps}(\log^2(2m))\) of them lie within \(m^{-a}\) of each of \(c_\pm=\log3\pm\pi/\sqrt3\). Appendix~\ref{sec:realproof} derives this from interlacing and Gaussian quadrature. The first-moment identity \eqref{eq:trace-values} also holds when \(L=m\). The prime-counting proof uses the algebraic corank bound of Section~\ref{sec:index} and can be read independently of these real estimates.
+\section{What a rational determinant counts}\label{sec:height}
+The integer proofs clear denominators on the rows and columns. There is a useful way to run the same argument inside the rational matrix, even at a prime that divides some denominators. For a nonsingular \(N\)-square rational matrix \(K\), define
+\[
+ \mathcal D(K)=\operatorname{lcm}\{\den(\det K_{I,J}):|I|=|J|\},
+\]
+including the empty minor \(1\). At \(p\), write \(K=U\diag(p^{s_1},\ldots,p^{s_N})V\), where \(U,V\) and their inverses have \(p\)-integral entries. This is ordinary Gaussian elimination with a pivot of smallest valuation in each remaining block, followed by absorbing the unit factors. The integers \(s_i\) are the local Smith exponents. Put \(H_p=\sum_i(-s_i)_+\), \(P_p=\sum_i(s_i)_+\), where \(u_+=\max(u,0)\).
+\begin{lemma}\label{lem:balance}
+\begin{equation}\label{eq:balance}
+ v_p\mathcal D(K)=H_p,\qquad
+ \mathcal D(K^{-1})=|\det K|\mathcal D(K),\qquad
+ \sum_p P_p\log p=\log|\det K|+\sum_p H_p\log p .
+\end{equation}
+Suppose an \(a\)-row, \(b\)-column submatrix of \(K\) is the sum of a matrix in \(pM_{a,b}(\Z_p)\) and a matrix of rank at most \(r\) over \(\Q_p\). Then at least \((a+b-N-r)_+\) of the \(s_i\) are positive.
+\end{lemma}
+\begin{proof}
+Invertible integral basis changes preserve the fractional ideal generated by minors of each size, by the Cauchy--Binet formula and the inverse changes. In diagonal coordinates the smallest valuation of any minor, including the empty one, is \(-H_p\). The inverse has exponents \(-s_i\), and \(v_p(\det K)=P_p-H_p\). Multiplying over all primes proves \eqref{eq:balance}.
+
+For the last assertion, use inputs supported on the \(b\) retained columns. Kill the rank-\(r\) term and require the other \(N-a\) output coordinates to vanish over \(\Q_p\). At most \(r+N-a\) linear conditions have been imposed. A subspace of dimension \(d\) in \(\Q_p^N\) meets \(\Z_p^N\) in a direct summand of rank \(d\) (apply integral elimination, or use saturation). Its reduction gives \(d\) independent directions whose lifts satisfy \(Kx\in p\Z_p^N\). In Smith coordinates the space of such reductions has exactly \(\#\{i:s_i>0\}\) dimensions.
+\end{proof}
+For instance \(K=\diag(p,p^{-1})\) has determinant \(1\), while \(\mathcal D(K)=\mathcal D(K^{-1})=p\). The two one-by-one minors detect a zero and a pole in different directions at the same prime. If positive row and column factors \(d_a,e_b\) make \(d_aK_{ab}e_b\) integral, every minor denominator divides \(\prod_a d_a\prod_b e_b\). The local quantity \(H_p\) can be smaller.
+
+For an \emph{integral} matrix, reduction of rank \(r_p\) places the integer image in the preimage in \(\Z^N\) of the reduced image. This sublattice has index \(p^{N-r_p}\). For distinct primes these indices multiply by the Chinese remainder theorem. The image of \(K\) has index \(|\det K|\) in \(\Z^N\), so it must pay the product of indices. Counting images of growing integer boxes, as in \cite{counting,base,wss}, measures the same index by volume. This identifies the common arithmetic step in the counting and determinant branches.
+
+For the rest of the main argument take a large matching prime \(q\), and set
+\begin{equation}\label{eq:anchor}
+ h_q=\lfloor q/6\rfloor,\qquad m=\lceil h_q/4\rceil,\qquad
+ L=h_q-2m,\qquad K=K_L(c).
+\end{equation}
+Then \(L=2m+O(1),\ L\le2m,\ q=24m+O(1)\). At \(q\) the interval \((L,h_q]\) has exactly \(N=2m\) points, with \(0<3n-a\le3n+a<q\). The node squares and the pole squares on each side are distinct within their respective sets. Equation \eqref{eq:loewner} therefore proves \(\det K\ne0\bmod q\), hence nonsingularity over \(\Q\). For example, the single rational matrix with \(m=4,L=8,c=2238\) has rank one at \(43\) (the sole node is \(8\)) and rank eight at \(97\) (the nodes are \(9,\ldots,16\)). Indeed \(2238\) reduces to the respective quotients \(2,7\). Thus its nonzero determinant is divisible by \(43^7\) in \(\Z_{(43)}\). For every matching \(6m<p<q\), equations \eqref{eq:at-h} and \eqref{eq:transport} and Lemma~\ref{lem:balance} give
+\begin{equation}\label{eq:pos}
+ P_p\ \ge\ N-|\lfloor p/6\rfloor-L|.
+\end{equation}
+This holds even if an individual sample has a pole modulo \(p\), since the rank of the interval sum over \(\Q_p\) is all that the lemma requires. Finally, \(|K_{ab}|=O_c(m)\) follows from \eqref{eq:primitives}, since the reciprocals at \(z\) and \(L\) are bounded and \(|C_{ab}|\le6\). The determinant expansion gives \(\log|\det K|\le O_c(m\log m)\). Thus the real place adds only \(o(m^2)\) to the upper bound in \eqref{eq:balance}.
+\subsection*{What happens when a sample is a pole modulo \(p\)?}
+There is an exact answer throughout the original prime window. Take \(m\le L\le2m,\ p>6m,\ r=|\lfloor p/6\rfloor-L|\le N\), and suppose \(p\nmid\den(c)\) and \(K_L(c)\) is nonsingular. Let \(b=(L+m-\lfloor p/3\rfloor)_+\). For every target \(H_p=b\), and at a match
+\begin{equation}\label{eq:smith-window}
+ (\#\{s_i=-1\},\ \#\{s_i=0\},\ \#\{s_i>0\})=(b,r-b,N-r).
+\end{equation}
+For \(h\ge L\) every sample is regular. For \(h<L\), a singular sample has \(3n+j=p\), since \(3n\le 3L\le6m<p\). Precisely the integers \(p/3-m<n\le L\) qualify. Each affected \(j\) lies in the same fractional class, occurs on only one side, and occurs at only one node. Hence their number is \(b\).
+
+In the Cauchy factorization of the rational interval sum in \eqref{eq:transport}, before reducing as in \eqref{eq:loewner}, multiply each singular sample column by \(p\) on its affected side. That column now reduces to a nonzero multiple of a distinct coordinate vector. On the unused rows the remaining columns contain a Cauchy minor of full column rank, since the node squares are distinct on this interval. Both modified evaluation matrices thus have independent columns modulo \(p\). They extend to integral invertible basis matrices over \(\Z_p\). In these bases the interval sum has \(b\) diagonal entries of valuation \(-1\), \(r-b\) units, and \(N-r\) zeros. Adding the integral boundary matrix preserves the number of entries of valuation \(-1\), as is seen by reducing \(pK\). At a match the boundary lies in \(pM_N(\Z_p)\). Elimination of the polar block and then of the unit block leaves the rest divisible by \(p\), proving \eqref{eq:smith-window}.
+
+For example \(m=4,L=8,\ p=31,\ c=17=q_{31}(3)\) gives \(r=3,\ b=2\). The node \(n=8\) hits the fractional row \(j=7\), and \(n=7\) hits \(j=10\). Although some entries have denominators divisible by \(31\), five independent directions acquire a factor of \(31\). This is the separation that the ordinary valuation of the determinant alone cannot record.
+\subsection*{Interpolation at infinity when a sample meets a pole}
+The eigenspace test in Corollary~\ref{cor:spectrum} also works when a sample hits a pole. More generally let \(p>6m\), \(m\le L\le(p-1)/2\), and \(r=|h-L|\le N\). Let \(B(X)\) be the monic product of \(X-y\) over the \(b\) pole squares \(y=x_j\) hit by sample squares \(n^2\), and let \(n_0=N-b,\ D_g=D/B\). All such \(y\) are fractional. Indeed \(m<n\le(p-1)/2\) at a sample and \(n+i<p\) for \(1\le i\le m\). Each collision is simple because exactly one of \(3n\pm j\) equals \(p\). Pole squares within each list and the sample squares remain distinct.
+
+Lift \(B\) to the product at the exact rational pole squares. In the Hankel coordinates the \(b\) polar directions are the ordinary evaluations at these squares, with nonzero weights of valuation \(-1\). Complete them to coordinates by taking their common kernel \(B\cdot\{U:\deg U<n_0\}\). On the complementary \(b\) coordinates the polar block is \(p^{-1}\) times an integral invertible matrix. The mixed blocks are integral, by the residue formula \eqref{eq:reconstruct}. Eliminating them changes the restriction to the common kernel by a matrix divisible by \(p\). For \(c\in\F_p\) and an integral lift \(\tilde c\), put \(V_c=\{\bar x:x\in\Z_p^N,\ K_L(\tilde c)x\in p\Z_p^N\}\). The slope is integral, so this space is independent of the lift. Its dimension equals the nullity modulo \(p\) of the integral pairing restricted to \(BU,BV\). For targets in \(\overline{\F}_p\) extend that reduced pencil by scalars. These changes are unimodular at \(p\), since the original pole squares are distinct and their row factors are units. A zero Smith diagonal is allowed throughout.
+
+There is a direct interpretation of this restriction. On the good nodes of \(D_g\) let \(H_g\) interpolate the regular data of \(R_I(X)-R_I(0)+(9/2)(c-q_p(3))\eta_j\), with the prescribed integer derivatives. Its representatives are regular by transport. Then \(\dim V_c\) is the dimension of the space of pairs
+\begin{equation}\label{eq:projective}
+ \deg P,\deg Q<N,\qquad B\mid Q,\qquad P\equiv H_gQ\pmod{D_g}.
+\end{equation}
+Indeed set \(Q=BU\) and test against \(BV\) in \eqref{eq:reconstruct}. The residues at the collided simple nodes vanish. At the other nodes one factor \(B\) cancels in the denominator, leaving \([X^{N+n_0-1}](H_g QV\bmod D_g)\). This vanishes for all \(\deg V<n_0\) precisely if the remainder \(P=H_gQ\bmod D_g\) has degree \(<N\). Thus a missing ordinate is the projective interpolation condition \(Q(y)=0\), with \(P(y)\) free.
+
+The proof of Theorem~\ref{thm:corankone} now applies to \eqref{eq:projective}. The cross product of two pairs also vanishes modulo \(B\), hence modulo \(D\). For the resulting lower-degree pair, an edge with two good ends gives a zero of \eqref{eq:testpoly} as before. At two bad ends both values of \(Q\) vanish. At exactly one bad end the step \(r_I(v+1)-r_I(v)\) has a pole, so \((w-a)(w-b')=0\), where \(b'=L(L+1)\), and \(Q(X)Q(Y)=0\) as well. All the integer edges have two good ends. Distinct edge labels \(j,k\) give distinct \(w\) since \(0<j+k+3<p\), and \(2j+3\ne0\bmod p\). We again obtain \(P/Q=R_I+C\), by the invariant-function degree bound. At an incorrect target, a discrepancy on a good node forces the same zero of \(Q\) as in Corollary~\ref{cor:spectrum}. Every bad fractional node already supplies its zero. Hence \(\dim V_c\le1\). At a match put \(C_I=\prod_{n\in I}(X-n^2),\ A_I=C_I(R_I-R_I(0))\). These are coprime. Then \(C_IP-A_IQ\) vanishes modulo \(D_g\) and at each root of \(B\). Its degree is \(<N+r\le2N\), so it is zero and the possible \(Q\)'s are exactly \(C_IU\) with \(\deg U<N-r\). This gives \(\dim V_{q_p(3)}=N-r\).
+
+The slope of the restricted pencil is invertible, by \eqref{eq:reconstruct} applied at the \(n_0\) remaining fractional nodes with weights \((9/2)B(y)^2/D'(y)\). Thus even at a pole the reduced problem is an ordinary eigenspace problem of size \(n_0\). In particular, with \(L=2m,\ m\ge2\), the quotient is the sole target with at least two positive directions for \(6m<p<24m-6\). The \(31\)-adic example above lies in this range. If \(r<N\), the known vector \(C_I/B\) in the restricted coordinates already determines the quotient by its eigenvector equation. At \(r=N\) the restricted \(n_0\)-dimensional pencil has zero nullity at the match, including when \(n_0=0\). The anchor in \eqref{eq:anchor} has \(b=0\), so the original matrix there is invertible modulo the anchor prime.
+Equivalently let \(T\) be the finite operator obtained by multiplying the constant term of the reduced pencil by the negative inverse of its slope, and let \(\chi_T,\mu_T\) be its characteristic and minimal polynomials. When \(r\le N-2\) the monic quotient \(g=\chi_T/\mu_T\) is \((X-q_p(3))^e\) for some \(1\le e<p\), since its roots are exactly the eigenvalues with at least two Jordan blocks. Thus \(q_p(3)=-[X^{e-1}]g/e\). An incorrect eigenvalue can still occur twice in the characteristic polynomial. For \(m=L=1\) the monic polynomial of the pencil is \(c^2-55c/18-161051/54675\). It reduces at \(19\) to \((c-1)^2\) with a single eigenvector direction, whereas \(q_{19}(3)=18\).
+\section{Counting coincident squares}\label{sec:collision}
+The height calculation has a simple geometric input. An entry can have two factors of a large prime in its denominator only when a row and a column have coinciding pole squares. Different rows must use different columns in a determinant term. We count which coincidences can be used at the same time.
+\begin{lemma}\label{lem:arcs}
+For an integer \(v>1\) coprime to three, let \(r=m\bmod v,\ s=3^{-1}\bmod v\), using representatives \(0\le r,s<v\). Among all bijections \(A\to B\), the maximum number of matched pairs with \(a\equiv\pm b\bmod v\) is \(N-D_v\), where
+\begin{equation}\label{eq:arcs}
+ D_v=\min(r,v-r,s,v-s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a signed class \(J=\{x,-x\}\) write \(n_A(J),n_B(J)\) for its multiplicities. Exactly \(\min(n_A,n_B)\) pairs can be matched inside \(J\). Pair the remaining rows and columns arbitrarily. Thus \(D_v=\frac12\sum_J|n_A(J)-n_B(J)|\). The common indices \(3i\) cancel. Multiplication by \(s\) puts the two other lists on the arcs \(s+[0,m)\) and \(2s+[0,m)\) in \(\Z/v\Z\). Whole turns cancel. The remaining arcs have length \(r\).
+
+Write \(f=\ind_{[0,r)}-\ind_{[-r,0)}\) on the circle of residues. Reflection of \(2s+[0,r)\) gives \(s+[-r,0)\), since \(3s=1\bmod v\). Reflection of \(s+[0,r)\) gives \(2s+[-r,0)\). Counting both signs at each residue therefore gives
+\[
+ 4D_v=\sum_{x\bmod v}|f(x-s)-f(x-2s)|.
+\]
+This also counts a fixed point of reflection correctly, since its multiplicity is doubled there. The positive and negative supports of \(f\) are arcs of length \(b=\min(r,v-r)\). The symmetric difference of such an arc and its translate by \(s\) has size \(2\min(b,s,v-s)\) because the overlap is what remains after shifting the shorter way round the circle. For numbers in \(\{-1,0,1\}\), absolute distance is the sum of the distances between the two positive indicators and the two negative indicators. Applying the arc count twice proves \eqref{eq:arcs}.
+\end{proof}
+For \(m=4,\ p=11\), the square \(5\bmod11\) has two row indices \(4,7\) and no column index. The square \(1\) has three rows and one column. Together these leave four rows unmatched, and every other square has at least as many columns as rows. Formula \eqref{eq:arcs} gives \(D_{11}=\min(4,7,4,7)=4\). The restriction is visible before evaluating a single entry.
+
+\begin{proposition}\label{prop:height}
+For the matrix in \eqref{eq:anchor}, with \(c\) fixed, one has
+\[
+ \log\mathcal D(K)\le(21-G+o(1))m^2,\qquad
+ G=3-\tfrac32\log3 .
+\]
+\end{proposition}
+\begin{proof}
+In \eqref{eq:primitives} all individual reciprocals at \(z,L\), and those in \(\sum F(n)\), have reduced denominators \(\le X=9m+6\) before squaring. Also \(C_{ab}=3\{1/(b-a)-1/(b+a)\}\). Hence for \(p\le\sqrt X\) every entry has valuation at least \(-2\lfloor\log_p X\rfloor-v_p(\den(\gamma_c))\). The total contribution of these primes is \(O_c(m^{3/2}\log m)=o(m^2)\). From now on the fixed denominator is a unit and every listed integer is divisible by at most one power of \(p\).
+
+\emph{Small primes, \(\sqrt X<p\le3m\).}
+Every \(s_i\ge-2\), and exactly \(\rank(p^2K\bmod p)\) of them equal \(-2\). Off the diagonal, an order-two pole requires \(p\mid b-a\) or \(p\mid b+a\), by \eqref{eq:primitive}. On the diagonal the two indices already coincide. The reduction of \(p^2K\) thus splits into blocks by pole square, of respective sizes \(n_A(J)\)-by-\(n_B(J)\). Their ranks sum to at most \(N-D_p\). Consequently
+\begin{equation}\label{eq:sm}
+ H_p\le N+\rank(p^2K\bmod p)\le 2N-D_p .
+\end{equation}
+\emph{Middle primes, \(3m<p\le6m\).}
+A collision of distinct indices can occur only at \(a+b=p\). It uses one multiple of three \(j\ge p-3m\) and one fractional index congruent to \(p\bmod3\). All these multiples of three are on the same side of the rectangle, opposite that fractional class. A double pole on the diagonal \(j=3i\) at \(z\) requires \(p\le2j\), by the two denominators \(6k-1,6k-5\) in \eqref{eq:primitives}. Thus \(j\ge p/2\ge p-3m\). At \(L\) the integer denominators are at most \(L+m\le3m\). All possible order-two entries are therefore covered by at most \((6m-p)/3+O(1)\) rows or columns. This gives
+\begin{equation}\label{eq:mid}
+ H_p\le N+(6m-p)/3+O(1).
+\end{equation}
+\emph{Large primes, \(p>6m\).}
+The matrix \(K_h(c)\) is integral for every target. If \(h\ge L\) all terms in \eqref{eq:transport} are integral. For \(h<L\), the only possible pole of a sample is \(3n+j=p\), since \(0<3n-j< p\) and \(3n+j\le9m<2p\). The affected \(j\)'s belong to just one side and satisfy \(p-3L\le j\le3m\), \(j\equiv p\bmod3\). Thus \(pK\) modulo \(p\) is supported on that many rows or columns, and all exponents are at least \(-1\). We have
+\begin{equation}\label{eq:large}
+ H_p\le (9m-p)/3+O(1)\quad (6m<p\le9m),\qquad H_p=0\quad(p>9m).
+\end{equation}
+
+By the ordinary prime number theorem, \(\theta(tm)/m\to t\) for fixed \(t>0\), where \(\theta(y)=\sum_{p\le y}\log p\). Continuous or piecewise continuous weights on a fixed compact interval can thus be summed by integration, using step functions. In units of \(m^2\), the three upper bounds before the subtraction in \eqref{eq:sm} cost
+\[
+ \int_0^3 4\dd t+\int_3^6(4-t/3)\dd t+
+ \int_6^9(3-t/3)\dd t=12+\tfrac{15}{2}+\tfrac32=21 .
+\]
+Let \(\|x\|\) denote distance to the nearest integer. Set \(g(u)=3\min(\|u/3\|,1/3)\). This is the continuous function of period three with pieces \(u,1,3-u\) on \([0,1],[1,2],[2,3]\). As \(\min(s,p-s)=p/3+O(1)\), we obtain from \eqref{eq:arcs} \(D_p=(p/3)g(3m/p)+O(1)\). The weight divided by \(m\) tends uniformly to zero as \(p/m\downarrow0\). The saving in units of \(m^2\) is therefore
+\[
+ G=\int_0^3 \frac{t}{3}g(3/t)\dd t
+   =3\int_1^\infty\frac{g(u)}{u^3}\dd u
+   =\frac32+\frac32\int_1^\infty\frac{g'(u)}{u^2}\dd u .
+\]
+The constant and sloping pieces give the absolutely convergent series
+\[
+ \int_1^\infty\frac{g'(u)}{u^2}\dd u
+ =\sum_{k=1}^\infty\left(\frac2{3k}-\frac1{3k-1}-\frac1{3k+1}\right)
+ =-\frac13\sum_{k=1}^\infty F(k)=1-\log3
+\]
+by \eqref{eq:real}. The same three residue classes that produced the finite logarithm now determine the denominator saving.
+\end{proof}
+
+\section{From lost directions to primes}\label{sec:density}
+The choice \(L\sim2m\) puts the interval length \(|\lfloor p/6\rfloor-L|\) close to zero when \(p\sim12m\). This is where a matching prime imposes the most divisibility. At \(q\sim24m\) the same interval is just long enough to prove independence. Between these scales the number of directions lost by a match traces two straight lines.
+\begin{center}
+\begin{tikzpicture}[x=2.8mm,y=8mm]
+\draw[->] (5.8,0)--(5.8,2.35) node[above] {\(w\)};
+\fill[pine!12] (6,0)--(6,1)--(12,2)--(24,0)--cycle;
+\draw[->] (3.8,0)--(26,0) node[right] {$p/m$};
+\draw[thick,pine] (6,1)--(12,2)--(24,0);
+\draw[dashed,black!45] (6,0)--(6,1) (12,0)--(12,2);
+\foreach \x in {6,12,24} \node[below] at (\x,0) {\(\x\)};
+\node[above] at (12,2) {\(2\)};
+\node at (13,0.75) {\areaLabel};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[x=7mm,y=8mm]
+\draw[->] (-.2,0)--(5.7,0) node[right] {$u$};
+\draw[thick,pine] (0,0)--(1,1)--(2,1)--(3,0)--(4,1)--(5,1)--(5.55,.45);
+\foreach \x in {0,1,2,3,4,5} \node[below] at (\x,0) {\(\x\)};
+\node[above] at (1.5,1) {\(g\)};
+\end{tikzpicture}
+\end{center}
+The original short proof already works with the left picture alone \cite{short}. Its integer determinant has logarithm at most \((41/2+o(1))m^2\). If every prime in the window matched, the required prime powers would have logarithm \((21+o(1))m^2\). The missing \(m^2/2\) must come from mismatches. Each can remove at most \(2m\log q\), so there are at least \((1-o(1))m/(4\log q)\) by \(q\sim24m\). This is the historical \(1/96\). The right picture measures how much smaller the denominator cost can be.
+
+The left-hand height is the number of lost directions divided by \(m\). Its area is the total supply of divisibility if all primes matched. The right-hand function counts the loss of possible coincidences in the denominator. Equations \eqref{eq:balance} and \eqref{eq:pos}, together with Proposition~\ref{prop:height}, give
+\[
+ \sum_{\substack{6m<p<q\\p\in\Et}}
+ \left(N-|\lfloor p/6\rfloor-L|\right)\log p
+ \ \ge\ (G-o(1))m^2 .
+\]
+Indeed the sum over all primes in the window, divided by \(m^2\), tends to \(\int_6^{24}(2-|t/6-2|)\dd t=21\), whereas the matching part is at most \(21-G+o(1)\) in these units. The floor in the weight costs \(O(1)\) per prime before multiplication by \(\log p\), and the endpoint displacement costs \(O(m\log m)\).
+
+Put \(U(x)=\sum_{p\le x,\ p\in\Et}\log p\), \(\delta=\liminf U(x)/x\). If there are finitely many matching primes, the relative density is one. Otherwise take matching primes \(q\to\infty\) realizing \(U(q)/q\to\delta\). This is possible since \(\theta(x)\sim x\) and the ratio \(U(x)/\theta(x)\) increases weakly between successive matching primes outside a fixed finite set. On the window, \(N-|\lfloor p/6\rfloor-L|\le\min(p/6,2m)+O(1)\). The right side without \(O(1)\) counts an initial layer of thickness \(m\) plus layers of thickness \(\dd t/6\) for \(6m\le t\le12m,\ t\le p\). Hence
+\begin{align*}
+ (G-o(1))m^2 &\le m\{U(q)-U(6m)\}
+       +\tfrac16\int_{6m}^{12m}\{U(q)-U(t)\}\dd t+O(m)\\
+ &\le (33\delta+o(1))m^2 .
+\end{align*}
+The second line uses \(U(t)\ge(\delta-o(1))t\) throughout the interval and \(18+\frac16\int_6^{12}(24-t)\dd t=33\). Since \(\#\{p\le x:p\in\Et\}\ge U(x)/\log x\) and \(\pi(x)\sim x/\log x\), the lower relative density is at least
+\begin{equation}\label{eq:firstbound}
+ G/33=(2-\log3)/22>1/25 .
+\end{equation}
+Even the single range \(3m/2<p<3m\), where \(g(3m/p)=1\), pays \(9/8\) of the saving and gives the lower bound \(3/88\) on its own. Thus positive density already comes from an interval where the matching problem has constant shape.
+
+There are two distinct integer lattices in this argument. Translating a pole by an integer groups residues in \(\Q/\Z\) and leaves one harmonic coordinate. Reducing the labels \(a,b\) modulo a prime groups matrix entries by squares in \(\F_p\) and limits how often a denominator can repeat in a minor. Their exact link here is that both computations use the signed classes of the same thirds. Equations \eqref{eq:real} and \eqref{eq:arcs} identify the occurrence of \(\log3\) in the second count.
+\subsection*{The same choice of dimension in the base-two proof}
+One can transfer the choice of the anchor back to Bachmann's even-grid proof \cite[Lemmas~1--4]{bach}. Tuma's rational-target shift gives \(1/72\) in his progression argument \cite[Prop.~16]{tuma}. In the even-grid formulation the same shift, with the matrix size chosen after the anchor, gives \(1/54\) for every rational target of \(q_p(2)\).
+
+In Bachmann's notation the nodes are \(S_p=2\Z\cap(p/3,p/2)\) and the pole locations are the integers \(1,\ldots,2m\). Write \(K_m\) for his Wieferich matrix (2.2), \(\chi_a=\ind_{2\nmid a}\), \(C_{ab}=2a/(b^2-a^2)\). Subtract \(2cC_{ab}(\chi_a-\chi_b)\) off the diagonal, keeping the diagonal. His Lemma~1(ii) evaluates the odd-minus-even reciprocal sum as \(-q_p(2)\). In Lemma~2 its coefficient is \(2C_{ab}(\chi_a-\chi_b)\), so at each match \(p>6m\) the translated matrix reduces to the sum of the outer products of his even and odd fractions over \(S_p\).
+
+For any large matching \(q\) take \(N=|S_q|,\ m=\lceil N/2\rceil\), and retain the first \(N\) indices. The two sample matrices at \(q\) are square Cauchy matrices up to unit factors, with \(a<t<q/2\) for all poles \(a\) and samples \(t\). Thus one obtains a nonsingular matrix at every such \(q\), including odd \(N\). Multiply by the fixed denominator of \(c\) and use the row and column scales in Bachmann's Lemma~4. They clear the correction because \(C_{ab}=1/(b-a)-1/(b+a)\), and they are units for \(p>6m\). His scale-product bound and the entry bound \(O_c(m)\) give \(\log|\det A|\le(13+o(1))m^2\) for the resulting integral square matrix \(A\). The available deficit has coefficient \(\int_6^{24}(2-t/12)\dd t=27/2\), since \(|S_p|=p/12+O(1)\) and \(q=24m+O(1)\). Mismatches supply the difference \(1/2\). Their individual weights are at most \(3m/2+O(1)\). Along the lower-limit sequence their logarithmic mass in \((6m,q)\) is at most \((18\delta+o(1))m\) as above, now with \(\delta\) for base two. Hence \(1/2\le27\delta\). The sample count determines the dimension at both bases. Appendix~\ref{sec:base2} uses the real signs of the two parity blocks to obtain independence on every scale and the stronger bound \(57/400\).
+\section{What the same poles measure at another level}\label{sec:cyclo}
+The dimension in Proposition~\ref{thm:graph} counts formal obstructions to summation. At prime level these coordinates have an arithmetic meaning. In the complete simple-pole family at level \(\ell\), identify the residue at \(j/\ell\) with the basis element \(X^j\) of \(\Q[X]/(X^\ell-1)\). Differences of signed pairs span its inversion-invariant subspace of augmentation zero (evaluation at \(1\) is zero). At a primitive \(\ell\)-th root of unity, evaluation identifies this subspace with \(\Q(\zeta_\ell)^+\), the real cyclotomic field. Indeed the kernel consists of multiples of \(1+X+\cdots+X^{\ell-1}\). Its augmentation is nonzero, and both spaces have dimension \((\ell-1)/2\). In particular \(O_1-O_0\) at level three maps to \(\omega+\omega^{-1}-2=-3\). We now compute the finite sums attached to these very pairs.
+
+Let \(\ell,p\) be distinct odd primes, \(R=\F_p[x]/(\Phi_\ell(x))\), and \(R^+=R^{x\mapsto x^{-1}}\). We also use \(x\) for the image of the variable. Lift to \(\Z_{(p)}[\zeta_\ell]\) when working modulo \(p^2\), and set \(\rho(\zeta_\ell)=\zeta_\ell^p\). For a unit \(\alpha\) put
+\[
+ \partial_p(\alpha)=\frac{\alpha^p/\rho(\alpha)-1}{p}\pmod p,\qquad
+ V=\frac{U(x)}{1-x^p}=-\partial_p(1-\zeta_\ell).
+\]
+The quotient exists by Frobenius reduction. As in Section~\ref{sec:period}, it takes products to sums and kills roots of unity of the form \(\pm\zeta_\ell^j\). The factors \(1-x^j\) for \(\ell\nmid j\) are units, since their product over all nonzero classes is \(\ell\). Conjugate pairs give the same quotient, so \(V\in R^+\). Taking the norm of \(1-\zeta_\ell\) yields
+\begin{equation}\label{eq:norm}
+ q_p(\ell)=-2\Tr_{R^+/\F_p} V .
+\end{equation}
+Here the trace is the sum over signed nonzero classes, also when \(R\) is a product of fields.
+
+\begin{theorem}[From a half interval to a cyclotomic logarithm]\label{thm:fold}
+Put \(k=(\ell-1)/2,\ d=(p-1)/2\), and
+\[
+ T_j=\sum_{\substack{1\le n\le d\\ n\equiv j\ (\ell)}}\frac1n,\quad
+ b_j=T_j+T_{-j}-2T_0,\quad S=\sum_{j=1}^k b_j(x^j+x^{-j}).
+\]
+Let \(y=x^{1/2}\), with the exponent read modulo \(\ell\), put \(D=y^p+y^{-p}\), and let \(\sigma(x)=y\). Then
+\begin{equation}\label{eq:fold}
+ S=B_p(V),\qquad B_p(W)=(2+D)W-2D\,\sigma(W).
+\end{equation}
+If \(e\) is the least positive integer with \(2^e\equiv\epsilon\pmod\ell\), \(\epsilon\in\{1,-1\}\), then \(\det(B_p|_{R^+})=(1-\epsilon2^e)^{k/e}\) in \(\F_p\). For every \(p\nmid 1-\epsilon2^e\) the \(k\) coordinates \(b_j\) thus recover \(V\).
+\end{theorem}
+\begin{proof}
+Write \(H(X)=\sum_{n=1}^dX^n/n,\ a=y^p\). Pairing the lower and upper halves, then pairing even and odd indices, gives
+\[
+ H(x)-a^2H(x^{-1})=(1-a^2)V,\qquad
+ H(x)-aH(x^{-1})=2(1-a)\sigma V .
+\]
+Solving gives \(H(x)=(1+a)V-2a\sigma V\). Adding its conjugate proves \eqref{eq:fold}, since \(1+\sum_{j=1}^k(x^j+x^{-j})=0\) identifies \(H(x)+H(x^{-1})\) with \(S\). This is the half-interval form of finite-logarithm inversion \cite{finite}.
+
+Over a splitting field the coordinates of \(R^+\) are signed nonzero residues modulo \(\ell\). Halving permutes them in cycles of length \(e\). On each cycle the determinant of the diagonal multiplication by \(2+D\) minus the cyclic shift weighted by \(2D\) is the product of the diagonal weights minus the product of the shift weights. Now \(D=(a^2-a^{-2})/(a-a^{-1})\), and \(2+D=(\sigma D)^2\). The first identity telescopes along a doubling cycle to \(\prod D=\epsilon\). For \(\epsilon=-1\) the last numerator is the negative of the first denominator. Thus \(\prod(2+D)=1\), and every cycle contributes \(1-\epsilon2^e\), including cycles of length one.
+\end{proof}
+
+To see that this theorem is using the original pole functions, put \(d=\ell h+t,\ 0\le t<\ell\). For \(p>\ell,\ 1\le j\le k\), set \(L_j=\sum_{n=1}^h\{(n+j/\ell)^{-1}+(n-j/\ell)^{-1}-2/n\}\). Listing the two progressions gives
+\begin{equation}\label{eq:edge}
+ L_j/\ell=b_j-\frac1j+
+ \frac{\ind_{t<j}}{\ell h+j}-
+ \frac{\ind_{t\ge\ell-j}}{\ell(h+1)-j}\quad\text{in }\F_p .
+\end{equation}
+A term with zero indicator is omitted. The positive progression skips its initial \(j\) and can overshoot \(d\) by one term. The negative progression can fall one term short. At level three \(R^+\) has dimension one and \(B_p=3I\), which explains the scalar congruence \eqref{eq:F}.
+
+\subsection*{At level five the other coordinate is the Fibonacci quotient}
+Take \(\ell=5\), write \(\chi=(5/p)\) for the Legendre symbol, put \(w=1+2(x+x^{-1})\), so \(w^2=5\), and let \(f_p=F_{p-\chi}/p\bmod p\), where \(F_0=0,F_1=1\) are the Fibonacci numbers with their usual recurrence. Then for \(p>5\)
+\begin{equation}\label{eq:fib}
+ 4V=-q_p(5)+\chi w f_p .
+\end{equation}
+To verify this, use the same letters for the cyclotomic lifts. Let \(\tau\) be the automorphism induced by \(x\mapsto x^2\), which sends \(w\) to \(-w\). For \(\phi=(1+w)/2\) the companion proof of Williams's congruence uses the unit identity \(1+\zeta_5=-\zeta_5^3\phi\) \cite[App.~A]{wss}. Hence \(V-\tau V=\partial_p(1+\zeta_5)=\partial_p(\phi)=u\), while \(V+\tau V=-q_p(5)/2\) by \eqref{eq:norm}. Frobenius sends \(w\) to \(\chi w\). The conjugate of \(\phi\) is \(-\phi^{-1}\), so \(\phi^{p-\chi}\equiv\chi(1+pu)\bmod p^2\). The exponent is even. Subtracting the reciprocal and dividing by \(w\), Binet's formula gives \(F_{p-\chi}\equiv 2\chi pu/w\bmod p^2\), proving \eqref{eq:fib} and the asserted divisibility by \(p\).
+
+For a scalar version of the result write \(q=q_p(5)\). In the basis \(1,w\) of \(R^+\), \(\sigma=\tau\), \(D=-(1+\chi w)/2\), and \eqref{eq:fold} has matrix \(\frac12\left(\begin{smallmatrix}5&-15\chi\\ \chi&1\end{smallmatrix}\right)\). Since \(S=b_1(-1+w)/2+b_2(-1-w)/2\), comparison of its two coefficients gives
+\begin{equation}\label{eq:five}
+ q=\frac{b_1+b_2}{5}-3\chi(b_1-b_2),\qquad
+ f_p=\frac{b_1+b_2}{5}+\chi(b_1-b_2).
+\end{equation}
+Here \eqref{eq:edge} gives \(b_1=L_1/5-\chi,\ b_2=L_2/5-(5-4\chi)/6\), by substituting \(p\bmod10=1,3,7,9\). At \(p=20771\), direct powering modulo \(p^2\) gives \(q_p(5)=0\), whereas Fibonacci doubling gives \(f_p=17434\) and \((b_1,b_2)=(14097,20124)\bmod p\). This exhibits the extra direction at an actual base-five Wieferich prime. The trace-free coordinate vanishes precisely for a Wall--Sun--Sun prime. Williams's interval formula \(\sum_{p/5<n<2p/5}1/n=(5/2)f_p\bmod p\) identifies this same coordinate in the companion proof \cite{williams,dobson,wss}.
+
+The project also constructs a different matrix at arbitrary integer base by arranging the discrete residues to be proportional in advance \cite{general}. Its arithmetic height bound remains open in that construction. The isomorphism above specifies what the unchanged paired poles measure at prime level. Appendix~\ref{sec:elim} eliminates the second coordinate, giving one nonzero integer for all matching primes in an interval. A sufficient height bound to deduce positive density for the base-five quotient alone remains open.
+\subsection*{Why only level three has a universal scalar formula}
+The fold above has a simple change of variables. For \(a=x^{p/2}\), put \(J=(1-x^p)/(1+x^p)\). Multiplying by \(J\) takes functions fixed by inversion to functions changing sign under inversion. The terms \(1\pm x^p\) are units. Since \(\sigma(J)/J=(1+a^2)/(1+a)^2=D/(2+D)\),
+\begin{equation}\label{eq:odd}
+ B_p(W)=\frac{2+D}{J}(1-2\sigma)(JW).
+\end{equation}
+On the sign-changing functions, \(e\) halvings multiply by \(\epsilon\). This explains the sign in the determinant and gives the inverse by a finite geometric series whenever \(1-\epsilon2^e\) is a unit.
+
+Can the trace in \eqref{eq:norm} always be extracted by one fixed linear combination of the measured half sums, allowing its normalization to depend on the prime class? The answer for arbitrary input data is exact.
+\begin{proposition}\label{prop:rigid}
+Let \(M>1\) be odd, put \(E=\Q(\zeta_M)^+\), and take \(G=(\Z/M)^\times/\{\pm1\}\). On this primitive factor form \(B_s\) by \eqref{eq:fold} for each \(s\in G\), using \(D_s=\zeta_M^{s/2}+\zeta_M^{-s/2}\). A nonzero rational linear functional \(L:E\to\Q\) for which \(L\circ B_s\) is proportional to \(\Tr_{E/\Q}\) for every \(s\) exists precisely for \(M=3\).
+\end{proposition}
+\begin{proof}
+The case \(M=3\) has \(B_s=3I\). Otherwise \(k=\varphi(M)/2\ge2\). Summing the primitive roots gives \(\sum_sD_s=\mu(M)\), where \(\mu\) is the Möbius function, by inclusion and exclusion over the divisors of \(M\). Thus \(\sum_sB_s=(2k+\mu(M))I-2\mu(M)\sigma\). This is invertible since \(\sigma\) has finite order and \(2k+\mu(M)>2|\mu(M)|\). Composing with the trace gives \((2k-\mu(M))\Tr\). Summing the assumed equations forces \(L\) to be a multiple of the trace. By the nondegenerate trace pairing, \(\Tr\circ B_s\) is proportional to the trace only if \(2+D_s-2\sigma^{-1}(D_s)\in\Q\). The operator \(1-2\sigma^{-1}\) is invertible and preserves the rational line in both directions. It follows that \(D_s\in\Q\), whereas \(D_s\) generates \(E\) of degree \(k>1\).
+\end{proof}
+This proposition concerns identities of linear maps on the full space of inputs. At five, equation~\eqref{eq:five} exhibits the two different norm functionals, and \eqref{eq:fib} identifies the arithmetic data that distinguish them.
+\subsection*{The multiplicative group whose logarithms we measured}
+The dimensions at three and five can be read before taking any finite sums. For odd \(M>1\) let \(C_M\) be the multiplicative group generated by all \(1-\alpha\), \(\alpha^M=1,\ \alpha\ne1\), modulo roots of unity. Write \([u]\) for its elements in additive notation. Bass's rational rank theorem gives
+\[
+ \rank C_M=\frac{\varphi(M)}2-1+\omega(M),
+\]
+where \(\omega(M)\) is the number of distinct prime factors. Its unit directions account for the first \(\varphi(M)/2-1\) dimensions. Each prime \(q\mid M\) supplies another through \(\prod_{a=1}^{q-1}(1-\zeta_q^a)=q\). Inversion and the fiber products \(\prod_{\beta^q=\alpha}(1-\beta)=1-\alpha\) for \(\alpha\ne1\) generate the rational relations among these symbols. This rational form follows from the character statement of Bass and the corrected integral presentation of Conrad \cite{bass,conrad}. In particular the identity fiber retains the rational prime, whose finite logarithm is the Fermat quotient. The half-interval map \eqref{eq:fold} measures the specific additive homomorphism \(-\partial_p\) on this group.
+
+At three we have \((1-\zeta_3)^2=-3\zeta_3\), so \(2[1-\zeta_3]=[3]\) and the ordinary unit rank is zero. At five let \(x_1=1-\zeta_5,\ x_2=1-\zeta_5^2,\ \phi=(1+\sqrt5)/2\), fixing the complex root \(\zeta_5=e^{2\pi i/5}\). The two independent directions found by the half sums are the explicit generators
+\[
+ 2([x_1]+[x_2])=[5],\qquad [x_2]-[x_1]=[\phi].
+\]
+The first follows by pairing conjugates in the norm, the second from \(x_2/x_1=1+\zeta_5=-\zeta_5^3\phi\). The valuation at five detects the first direction. The second is a unit of infinite order. Equation~\eqref{eq:fib} computes the logarithm of this very unit using the Fibonacci sequence. At a particular prime the map can kill a generator, as the cubic calculation at \(11\) illustrates. Thus the group rank counts the available global directions, while the congruence computes their actual values at each prime.
+\subsection*{Passing between odd levels}
+For odd \(M\ge3\), \(p\nmid2M\), the ring of functions on the nonidentity \(M\)-th roots is \(\F_p[X]/(1+X+\cdots+X^{M-1})\). The Chinese remainder theorem splits it into the factors of exact order \(d\mid M,\ d>1\). On the real factor a function takes the same value at a root and its inverse. The two half-interval identities proving \eqref{eq:fold}, and the change of variables \eqref{eq:odd}, hold on each factor. Let \(e_d\) be the order of doubling up to sign and \(2^{e_d}\equiv\epsilon_d\bmod d\). On the real factor \(R_d^+\) of dimension \(\varphi(d)/2\) this gives
+\[
+ \det(B_p|_{R_d^+})=(1-\epsilon_d2^{e_d})^{\varphi(d)/(2e_d)},
+ \qquad -2\Tr_{R_d^+/\F_p}V_d=q_p(\Phi_d(1)).
+\]
+Indeed \(2+D=(1+a)(1+a^{-1})\) has absolute real norm one since \(1+a=(1-a^2)/(1-a)\) and squaring permutes the primitive roots. Equation \eqref{eq:odd} then reduces the determinant to that of a signed permutation in cycles. The trace formula follows by taking the norm of \(1-\zeta_d\). Here \(\Phi_d(1)=r\) for \(d\) a power of a prime \(r\), and \(1\) for every other \(d>1\), by induction in \(\prod_{d\mid M,d>1}\Phi_d(1)=M\).
+
+For example, if \(3\mid M\), evaluate the measured sum \(S=\sum_{j=1}^{(M-1)/2}b_j(M)(X^j+X^{-j})\) at a primitive cube root. The value is \(3V_3\), so directly
+\[
+ q_p(3)=\frac23\left(\sum_{3\nmid j}b_j(M)-2\sum_{3\mid j}b_j(M)\right)
+ \qquad(1\le j\le(M-1)/2).
+\]
+For any fixed rational vector, the primes where this vector of half sums differs from it satisfy all three bounds of Theorem~\ref{thm:main}. Apply Theorem~\ref{thm:main} to the indicated rational linear combination.
+
+The factors of different orders are related as well. For compatible primitive roots \(\zeta_{15}^3=\zeta_5\), the product of \(1-z\) over all \(z^3=\zeta_5\) is \(1-\zeta_5\). One of those three roots is \(\zeta_5^2\), of order five. Removing that root and applying \(-\partial_p\) to the product gives
+\[
+ \Tr_{15/5}^{+} V_{15}=(1-\tau_2)V_5=\tfrac12\chi w f_p ,
+ \qquad \Tr_{15}^{+}(w V_{15})=5\chi f_p \quad(p\nmid30).
+\]
+Here \(\tau_2\) sends \(\zeta_5\) to \(\zeta_5^2\) and negates \(w\), and the superscript denotes traces of the real factors. The two primitive lifts of a chosen fifth root give the relative real trace because inverse roots have equal logarithms. Thus the primitive fifteenth-level logarithm has zero absolute trace but its relative trace to level five recovers precisely the Fibonacci quotient from the companion proof.
+\subsection*{Reading several offsets from the same interpolation problem}
+The cyclotomic calculation identifies the measurements. The pole-index equation tells us how a matrix recognizes their values. Take \(M=2k+1\ge3,\ L\ge m\). For \(1\le j\le Mm\) write \(j=Mu+r_j,\ |r_j|\le k,\ a(j)=|r_j|,\ x_j=(j/M)^2\). Use the integer nodes twice and the other nodes once. Each of the \(k+1\) classes now accounts for \(2m\) conditions, giving \(2N\) in all, \(N=(k+1)m\). In \eqref{eq:primitives} replace \(r/3\) by \(r_j/M\), and write \(Q_i(t)\) for the double-pole sum with upper index \(i\). Put \(O_a(t)=1/(t+a/M)+1/(t-a/M)\), \(F_a=O_a-O_0\). For a regular nonintegral endpoint \(z\) and class offsets \(\gamma_0=0,\gamma_1,\ldots,\gamma_k\), prescribe
+\begin{equation}\label{eq:odddata}
+ \begin{split}
+ H(x_j)&=S_j(z)-S_j(L)+\gamma_{a(j)}-\sum_{n=1}^L F_{a(j)}(n),\\
+ H'(i^2)&=-\big(Q_i(z)-Q_i(L)\big)/(2i) \qquad(1\le i\le m).
+ \end{split}
+\end{equation}
+Let \(D\) be the monic node polynomial with these multiplicities. Distribute the fractional nodes equally between the two axes, keeping the integral nodes on both. The resulting Loewner matrix represents \eqref{eq:reconstruct} in two bases, so its kernel dimension \(d\) is independent of this split. We claim that
+\[
+ \dim_{\mathbb C}\ker K\le D_0:=\lfloor (k+2)/2\rfloor.
+\]
+Indeed all pairs \(HQ\equiv P\bmod D,\ \deg P,\deg Q<N\) have zero cross products. If \(d>0\) write their reduced ratio \(U/V\) and put \(E=D/\gcd(D,HV-U)\). All solutions are polynomial multiples of \(E(U,V)\), whose maximum degree is therefore \(N-d\). In \eqref{eq:testpoly} use this pair. There are \(M(m-1)\) positive edges, \(m-1\) extra integer derivative conditions and \(k\) central edges \(-a/M\to1-a/M\), giving \(2N-k-2\) zeros. For \(d>D_0\) this exceeds the degree \(2(N-d)\). A rational primitive of \(k_z-k_L\) would result. Its right side has residue sum \(1\) or \(2\) on \(z+\Z\), which proves the claim.
+
+For a prime \(p>\max(2Mm,M(L+m+1))\) put \(h=\lfloor p/(2M)\rfloor,\ r=|h-L|\le N\), and let \(z=-s/(2M)\) where \(p\equiv\pm s\bmod 2M,\ 0<s<M\). The nodes and edge evaluations are regular here. The arithmetic offsets are \(\gamma_a^*=\sum_{n=1}^h F_a(n)\), with the half-sum corrections in \eqref{eq:edge}. To understand wrong targets as well, write \(e_a=\gamma_a-\gamma_a^*\) including \(e_0=0\). Let \(b\) be the maximum number of classes on which \(e_a\) takes the same value. Then, even over \(\overline{\F}_p\),
+\begin{equation}\label{eq:locator}
+ \lambda=2mb-N-r,\qquad
+ \begin{cases}
+  d=\lambda,&\lambda\ge0,\\
+  d\le\min(D_0,-\lambda),&\lambda<0 .
+ \end{cases}
+\end{equation}
+To prove this, telescope \eqref{eq:square}. The values in \eqref{eq:odddata} become \(R_I(x_j)-R_I(0)+e_{a(j)}\) with the correct integral derivatives. Write \(R_I-R_I(0)+e=A_e/T\) in reduced form, with \(\deg T=r\). An error different from \(e\) forces every solution of this ratio to contain the full factor of \(D\) at that node, including its multiplicity. Thus the smallest such pair is \((A_e,T)\) times the product of incompatible node factors. This is the error-locator polynomial of rational interpolation, with a double factor for an incorrect integer value \cite{gao}. For a largest compatible group, it gives exactly \(\lambda\) dimensions when \(\lambda>0\), and collinearity exhausts the kernel. If \(\lambda\le0,\ d>0\), the polynomial \(TP-A_eQ\) for the minimal pair vanishes on the compatible group to total order \(2mb\). Its degree is at most \(N-d+r\). Hence \(d>-\lambda\) would force the same ratio and contradict its degree cost. Finally \(d>D_0\) forces the step identity exactly as over \(\mathbb C\). The edge coordinates are distinct because \(p>2Mm\), and the even periodic difference from \(R_I\) has degree at most \(N-d+r<p\) in \(v^2\). It must be constant by Corollary~\ref{cor:spectrum}'s argument. Some compatible group must then have positive \(\lambda\). This proves \eqref{eq:locator}.
+
+At level five, let \((u,v)\) be the two true half sums and \((x,y)\) a trial pair. The three errors are \(0,5(x-u),5(y-v)\). If \(m-r>2\), the entire locus \(d>2\) consists of the three lines \(x=u,\ y=v,\ x-y=u-v\). Their common point has kernel dimension \(3m-r\). Every other point on them has dimension \(m-r\). The two quotients in \eqref{eq:five} can thus be read from the unique intersection.
+
+There is also a one-variable recovery at every odd level. Retain just the integer class and one signed pair \(\pm a\), split between the two sides. They give a \(2m\)-square pencil in the unknown \(T=\gamma_a\). The same edge count now has \(4m-3\) zeros, so if \(r\le2m-2\), only the true \(\gamma_a^*\) has corank at least two. Its slope is invertible by the two-class interpolation argument of Section~\ref{sec:matrix}. The monic gcd of its cofactors therefore equals \((T-\gamma_a^*)^e\), \(1\le e\le2m-1<p\). The negative of its second coefficient divided by \(e\) recovers \(\gamma_a^*\). For all primes \(p>8M\) these conditions hold with \(m=\lfloor p/(4M)\rfloor,\ L=2m\).
+\section{Ordinary and finite logarithms of the same circular numbers}\label{sec:paired}
+At five, what ordinary real quantity corresponds to the Fibonacci quotient? The answer is the logarithm of the same golden-ratio unit used in \eqref{eq:fib}. We show this by constructing rational numbers that give both values. The construction works on every odd level.
+
+Fix \(M\ge3\) odd and an odd \(1\le s<M\) coprime to \(M\). Write \(z=-s/(2M),\ z'=-1-z\). In \eqref{eq:odddata} set every class offset to zero, and denote the resulting values by \(g_j^\circ\). For \(L\ge4\) put \(b=\lfloor L/2\rfloor,\ k_0=\lfloor L/4\rfloor\). Let \(I f\) be the polynomial of degree \(\le2k_0\) whose values at \(b-k_0,\ldots,b+k_0\) are \(f(i)=g_{Mi}^\circ\). We predict a pair of fractional values from these integer values. For \(1\le a\le(M-1)/2,\ \delta=a/M\), set
+\begin{equation}\label{eq:pairedapprox}
+ \begin{split}
+ A_{a,L}&=\tfrac12\big(If(b+\delta)+If(b-\delta)-g_{Mb+a}^\circ-g_{Mb-a}^\circ\big),\\
+ b_{a,L}&=A_{a,L}/M-\epsilon_{a,s},\qquad
+ \epsilon_{a,s}=-1/a+\frac{2\ind_{2a>s}}{2a-s},\\
+ S_L(X)&=\sum_{a=1}^{(M-1)/2} b_{a,L}(X^a+X^{-a}).
+ \end{split}
+\end{equation}
+All coefficients are rational. Work on the nonidentity \(M\)-th roots, with inversion-invariant functions, and let \(B_s\) be the operator in \eqref{eq:fold} with \(D_s=x^{s/2}+x^{-s/2}\), the halves taken modulo \(M\). The rational element \(Y_L=B_s^{-1}S_L\) then has the following two evaluations below.
+\begin{equation}\label{eq:pairedlogs}
+ \begin{aligned}
+ Y_L(x)&\longrightarrow-\log|1-x|&& (x\in\mu_M(\mathbb C),\ x\ne1),\\
+ Y_{\lfloor p/(2M)\rfloor}(x)&=-\partial_p(1-x)&&
+    (p\equiv\pm s\bmod 2M,\ x\in\mu_M(\overline{\F}_p),\ x\ne1).
+ \end{aligned}
+\end{equation}
+The first convergence is exponential in \(L\). The second equality holds for \(L\ge4\) and primes at which \(B_s\) is invertible. The determinant formula for every factor of exact order in Section~\ref{sec:cyclo} specifies the finitely many exceptions. In particular the negative doubled trace on the factor of order \(d\mid M,\ d>1\) converges to \(\log\Phi_d(1)\) and gives \(q_p(\Phi_d(1))\) at these primes.
+
+For the finite equality, at \(L=\lfloor p/(2M)\rfloor\) the endpoint is \(z\) or \(z'\) modulo \(p\). All integer data in \eqref{eq:pairedapprox} vanish. Each fractional datum gives \(-\sum_{n\le L}F_a(n)\). The interpolation denominators are units, since the node differences have absolute value at most \(2k_0<p\). Formula \eqref{eq:edge} yields precisely \(\epsilon_{a,s}\) on both prime classes. Thus \(S_L=B_sV_p\) by the finite folding identity.
+
+For the real limit put \(d_t(a)=P_t(\delta)-P_t(0)\) and \(\Gamma_a=(d_z(a)+d_{z'}(a))/2-d_0(a)\). As in Section~\ref{sec:realrank}, the mean of the two normalized endpoint potentials equals \(g_j^\circ+\Gamma_{a(j)}\) on the grid. Reflection leaves a constant, the smooth function
+\[
+ h_L(v)=\psi(v+1+z)+\psi(v-z)-\psi(L+1+v)-\psi(L+1-v)
+\]
+and an odd, one-periodic cotangent term. The latter cancels in the symmetric pair \(b\pm\delta\). Hence \(A_{a,L}-\Gamma_a\) is the mean interpolation error \(Ih_L-h_L\) at these two points. On the interpolation interval every digamma argument is at least \(b-k_0\ge k_0\). For \(j=2k_0+1\) the partial fractions give \(|\psi^{(j)}(x)|/j!\le x^{-j-1}(1+x/j)\). The nodal product at \(b\pm\delta\) has absolute value at most \(\delta(k_0!)^2\). The Lagrange remainder and Stirling's formula now bound the error by \(O_M(e^{-2k_0}/k_0)\).
+
+To identify the limit, put \(\ell(x)=\log|1-x|\), \(u=s/(2M)\), and \(\Psi(v)=(\psi(v)+\psi(1-v))/2\). Reflection gives
+\[
+ \Gamma_a=\Psi(u+\delta)+\Psi(u-\delta)-2\Psi(u)
+          -2\Psi(\delta)+2\psi(1)-1/\delta .
+\]
+If \(u-\delta<0\), shifting its argument by one contributes \(-1/(u-\delta)\). Together with \(-1/\delta\) this gives \(M\epsilon_{a,s}\), exactly the finite endpoint correction. Gauss's digamma formula on the complex \(d\)-th roots \(\mu_d\) reads \(\Psi(j/d)-\psi(1)=-\log d+\sum_{y\in\mu_d\setminus\{1\}}y^j\ell(y)\) for \(0<j<d\) \cite{gausspsi}. Apply it at \(2M\) and at \(M\), using \(\sum_{x\in\mu_M\setminus\{1\}}\ell(x)=\log M\). Write \(J_a(x)=x^a+x^{-a}-2,\ b_a^\infty=\Gamma_a/M-\epsilon_{a,s}\). This gives
+\[
+ M b_a^\infty=
+ \sum_{v\in\mu_{2M}\setminus\{1\}} J_a(v^2)v^s\ell(v)
+ -\sum_{x\in\mu_M\setminus\{1\}}J_a(x)\ell(x).
+\]
+The term \(v=-1\) is zero. Pair the two roots \(y,-y\) over \(x=y^2\), with \(y\in\mu_M\). Since \(s\) is odd and \((1-y)(1+y)=1-x\), their contribution uses \(\ell(y)-\ell(-y)=2\ell(y)-\ell(x)\). Pairing \(x\) with its inverse now gives \(Mb_a^\infty=\sum_{x\ne1}(x^a-1)B_s(-\ell)(x)\). Finite Fourier inversion on \(\mu_M\) proves \(\sum_a b_a^\infty(x^a+x^{-a})=B_s(-\ell)(x)\), as required by \eqref{eq:pairedlogs}.
+
+At \(M=5\) put \(\phi=(1+\sqrt5)/2\). The two conjugate absolute values of \(1-\zeta_5\) have product \(\sqrt5\) and ratio \(\phi\). In the notation of \eqref{eq:fib} this gives \(4V_\infty=-\log5+w(2\log\phi/\sqrt5)\). Put \(b_1=b_{1,L},\ b_2=b_{2,L}\). Applying the same inverse as in \eqref{eq:five} gives the rational pair
+\[
+ (Q_L,C_L)=\left(\frac{b_1+b_2}{5}-3\chi(b_1-b_2),\
+                   \chi\frac{b_1+b_2}{5}+(b_1-b_2)\right).
+\]
+For the fixed branch \(s\), put \(\chi=(s/5)\). The pair tends to \((\log5,2\log\phi/\sqrt5)\). At every prime with \(\lfloor p/10\rfloor=L\) and \(p\equiv\pm s\bmod10\) it reduces to \((q_p(5),\chi F_{p-\chi}/p)\). For \(s=3,L=4\) the pair is \((166153562262299,44470277911403)/103145394924000\). It gives \((42,4)\) at \(43\) and \((46,31)\) at \(47\). The two logarithms explain precisely what the two fifth-level pole classes are measuring.
+\subsection*{The same folding reads every \(p\)-adic digit}
+Fix an odd prime \(p\nmid M\) and a nonidentity \(M\)-th root of unity \(x\) in an unramified extension of \(\mathbb Q_p\). The roots of unity are lifted with their orders preserved. The following integral logarithm has first digit \(-\partial_p(1-x)\):
+\begin{equation}\label{eq:padic-fold}
+ \mathcal L_p(x)=-\frac1p\log_p\frac{(1-x)^p}{1-x^p}
+ \equiv \frac{1}{1-x^N}\sum_{\substack{1\le j<N\\p\nmid j}}\frac{x^j}{j}
+ \pmod{p^r}\qquad(p^r\mid N,\ (N,M)=1).
+\end{equation}
+Here \(N\) is a positive integer. In formal power series,
+\(-\log(1-X)+p^{-1}\log(1-X^p)=\sum_{p\nmid n,\ n\ge1}X^n/n\).
+Grouping exponents modulo \(N\) gives the right side modulo \(p^r\). To justify evaluation at \(x\), write \((1-X)^p/(1-X^p)=1+pH(X)/(1-X^p)\) with \(H\in\Z[X]\). Modulo \(p^r\) the logarithm divided by \(p\) is a finite rational sum since \(j-1-v_p(j)\to\infty\). Clearing polynomial denominators proves an identity modulo \(p^r\) that specializes at \(x\), because \(1-x^p,1-x^N\) are units. For \(N=p^r\) the same congruence follows by integrating \(u_p\) against Coleman's measure \cite[Prop.~2.1]{besser}. Inversion fixes \(\mathcal L_p\), as \(p\) is odd.
+
+For odd \(N\), form the half sums defining \(S\) in Theorem~\ref{thm:fold} using the cutoff \((N-1)/2\) and \(u_p\) in place of the reciprocal. The pairings \(j,N-j\) and \(2j,N-2j\) preserve the set of units. The same two equations in its proof, with \(y^N\) in place of \(y^p\), yield \(S\equiv B_N(\mathcal L_p)\bmod p^r\). Thus \(p\) determines the Frobenius in the logarithm and the endpoint \(N\) determines the fold.
+
+There is also an exact formula for the limiting half sums. Keep the positive representative \(1\le s<M\) fixed as above. In the notation of \eqref{eq:pairedapprox} take \(\delta=a/M,\ z=-s/(2M)\) and put \(d_t^{(p)}(a)=P_t^{(p)}(\delta)-P_t^{(p)}(0)\). Then
+\begin{equation}\label{eq:morita-fold}
+ \begin{split}
+ \epsilon^{(p)}_{a,s}&=-u_p(a)+\ind_{2a>s}u_p(a-s/2),\\
+ B_s(\mathcal L_p)(x)&=\sum_{a=1}^{(M-1)/2}(x^a+x^{-a})
+ \left(\frac{d_z^{(p)}(a)-d_0^{(p)}(a)}{M}-\epsilon^{(p)}_{a,s}\right).
+ \end{split}
+\end{equation}
+Choose \(N=p^rt_r\equiv s\bmod2M\) with \(1\le t_r\le2M\). Then \(L_r=(N-s)/(2M)\to z\) in \(\Z_p\). The recurrence for \(G\) sums the three sieved progressions through \(L_r\) to \(d_{L_r}^{(p)}(a)-d_0^{(p)}(a)\). In \eqref{eq:edge} the positive progression skips \(a\) and overshoots exactly when \(2a>s\), while the negative progression is complete. Its correction is \(-u_p(a)+\ind_{2a>s}u_p(ML_r+a)\). Taking the limit gives \eqref{eq:morita-fold}. For \(p>2M\) this is the same rational endpoint correction as over the reals. For every \(p\nmid 2M\) the rational determinant of \(B_s\) is nonzero on each factor of exact order. Inverting it over \(\mathbb Q_p\) therefore recovers \(\mathcal L_p\) from the limits, including when the reduction of \(B_s\) is singular. For \(p\nmid D\), Asakura expresses the centered values \(G(j/D)-G(0)\), \(0\le j<D\), as the finite Fourier transform of these circular logarithms \cite[Thm.~2.7]{asakura}.
+
+At level five the coordinate pair over \(\mathbb Q_p\) is
+\(\big(\lambda_p(5),\,2(p-\chi)\log_p(\phi)/(p w)\big)\), where \(w^2=5,\ \phi=(1+w)/2,\ \chi=(5/p)\). Indeed Frobenius takes \(\phi\) to \(\phi\) or \(-\phi^{-1}\) according to \(\chi\). Apply the logarithm to the norm and unit identities in \eqref{eq:fib}. Writing \(C_p=2(p-\chi)\log_p(\phi)/(pw)\), Binet's formula gives \(\chi F_{(p-\chi)p^{r-1}}/p^r=2\sinh(p^rw C_p/2)/(p^rw)\equiv C_p\bmod p^r\). Indeed \(\phi^{p-\chi}=\chi\exp(pw C_p/2)\). Thus both coordinates have integer quotient readouts to every precision. At the base-five Wieferich prime \(p=20771\) the pair is \((0,17434)\bmod p\) and \((481p,308861433)\bmod p^2\). The ordinary, finite, and \(p\)-adic formulas thus use the same two circular numbers and the same linear map from the half sums.
+Two cuts even preserve the specified precision at every prime. If \(M>3\), put \(s=1,\ t=M-2\). For each \(b=s,t\) choose an endpoint \(N_b=p^r t_b\equiv b\bmod 2M\), and let \(S_b\) be its raw half sum. Both satisfy \(S_b=2\mathcal L_p+D_b(\mathcal L_p-2\sigma\mathcal L_p)\bmod p^r\). Eliminating their common second term gives
+\[
+ \mathcal L_p(x)\equiv\frac{D_s S_t-D_t S_s}{2(D_s-D_t)}(x)
+ \pmod{p^r}\qquad(\operatorname{ord}(x)>3).
+\]
+Indeed \(D_s-D_t=-y^{-2}(y-1)(y^3-1)\) for \(y=x^{1/2}\), a unit because reduction preserves the order. At order three, one cut gives \(\mathcal L_p(x)\equiv S_s(x)/3\bmod p^r\). At \(M=29,p=113\), either cut alone has rank \(13\) on the \(14\)-dimensional space modulo \(p\), and their joint rank is \(14\).
+\subsection*{The extra coordinate at five is a Dirichlet \(L\)-value}
+A character separates the different logarithms measured by the same interval. Let \(\chi\) be a nontrivial primitive even Dirichlet character of conductor \(f\mid M\), and fix a primitive \(f\)-th root \(\zeta\), with compatible complex and \(p\)-adic embeddings. For functions of these roots put
+\[
+ \mathcal P_\chi(Y)=
+ \frac{\sum_{a\in(\Z/f)^\times}\chi^{-1}(a)Y(\zeta^a)}
+      {\tau(\chi^{-1})},\qquad
+ \tau(\chi^{-1})=\sum_{a\in(\Z/f)^\times}\chi^{-1}(a)\zeta^a .
+\]
+For \(Y_\infty(x)=-\log|1-x|\) and \(\mathcal L_p\) from \eqref{eq:padic-fold} one has exactly
+\begin{equation}\label{eq:dirichlet-coordinates}
+ \mathcal P_\chi(Y_\infty)=L(1,\chi),\qquad
+ \mathcal P_\chi(\mathcal L_p)=L_p(1,\chi).
+\end{equation}
+For the first equality expand \(-\log|1-r\zeta^a|\) for \(0<r<1\). Evenness combines the two exponential terms in its cosine series. The Gauss sum at \(n\) is \(\chi(n)\tau(\chi^{-1})\), and letting \(r\) increase to one gives the Dirichlet series. For the second equality the term \(\log_p(1-\zeta^{pa})/p\) contributes the factor \(\chi(p)/p\) by changing the index \(pa\) to \(a\). The resulting expression is precisely Leopoldt's formula for the Kubota--Leopoldt \(p\)-adic \(L\)-function at one \cite{shiratani}. In particular the coordinate \(C_L\) at five tends to \(L(1,\chi_5)\), and its finite value is the first digit of \(L_p(1,\chi_5)\), with \(\chi_5(a)=(a/5)\). Equations \eqref{eq:pairedlogs} and \eqref{eq:morita-fold} exhibit the rational interval data and their higher-precision counterparts that compute these values. At three there is no nontrivial even character, so only the norm direction survives.
+\paragraph{How many independent values remain at a fixed prime?}
+For the corrected half-sum coefficients in \eqref{eq:morita-fold}, the dimension of their span over the algebraic numbers is exactly \(d=\varphi(M)/2-1+\omega(M)\). The real coefficients \(b_a^\infty\) have the same dimension and, for the same \(s\), the same algebraic linear relations. Here algebraic coefficients are identified using the chosen embeddings.
+Indeed, let \(v_x=[1-x]\) in the group \(C_M\) tensored with \(\overline{\Q}\). At the real place \(\log|g|=0\) implies that \(g\) is torsion, since \(g/\bar g\) is a root of unity for every product of generators. At \(p\) each generator is a local unit. A common power puts it in \(1+p\mathcal O\), where the logarithm is injective. A multiplicative basis therefore has rationally independent logarithms in either completion. Baker's theorem and its \(p\)-adic analogue of Brumer give independence over algebraic numbers \cite{baker,brumer}. In formal symbols, the two coefficient vectors are obtained from \((-v_x)_x\) and \((-(I-\rho_p/p)v_x)_x\) by the same invertible folding and Fourier coordinate maps. The finite-order automorphism \(\rho_p\colon v_x\mapsto v_{x^p}\) acts on symbols with algebraic coefficients fixed, so \(I-\rho_p/p\) acts invertibly on their span. This proves the assertion. One can choose as coordinates the logarithms of \(q\mid M\), \(q\) prime, and the values in \eqref{eq:dirichlet-coordinates} for every nontrivial even character modulo \(M\) at its primitive conductor. The former detect the valuations. The latter are nonzero in distinct character spaces by Dirichlet's nonvanishing theorem.
+
+At three this gives a useful distinction between the ranks over \(\mathbb Q_p\) and \(\mathbb F_p\). The number \(\lambda_p(3)\) is transcendental by Mahler's \(p\)-adic exponential theorem \cite{mahler}, since \(p\lambda_p(3)\ne0\) exponentiates to \(3^{p-1}\). The rational polynomial \(\det K_L(c)\) has degree \(2m\) because its leading matrix is invertible. Hence \(K_L(\lambda_p(3))\) has full rank in characteristic zero at every scale. At \(p=11,\ m=L=1\), substituting the second digit \(\lambda_{11}(3)\equiv44\bmod121\) gives
+\[
+ K_1(\lambda_{11}(3))\equiv11
+ \begin{pmatrix}4&-1\\-1&-1\end{pmatrix}\pmod{121},
+ \qquad \det\begin{pmatrix}4&-1\\-1&-1\end{pmatrix}=-5 .
+\]
+Both Smith factors have valuation exactly one. The matrix has rank two over \(\mathbb Q_{11}\), and rank zero over \(\mathbb F_{11}\).
+\section{What a repeated fractional pole measures}\label{sec:doublepole}
+Return to the choice in \eqref{eq:sets}. If \(1/3\) is used on both sides, the extra class in Proposition~\ref{thm:graph} has a familiar arithmetic value. Put \(J(t)=E_1(t)O_1(t)=(t+1/3)^{-2}-(t-1/3)^{-2}\), and let \(\xi\) be the nontrivial character modulo three. Reading the progressions \(3n+1,3n-1\) gives the ordinary and finite identities
+\begin{equation}\label{eq:excluded}
+ \sum_{n\ge1}J(n)=9\big(L(2,\xi)-1\big),\qquad
+ \sum_{n=1}^{\lfloor p/6\rfloor}J(n)\equiv
+ 27-\tfrac32 B_{p-2}(1/3)\pmod p\quad(p>3).
+\end{equation}
+Write \(B_k(X)\) for the Bernoulli polynomial. Group the inverse squares by residue class, setting
+\[
+ S_i=\sum_{\substack{1\le n<p\\ n\equiv i\bmod3}}n^{-2}.
+\]
+Then \(S_0=H_{\lfloor p/3\rfloor}^{(2)}/9\), where \(H_k^{(2)}=\sum_{j=1}^k j^{-2}\). Reflection gives \(S_i=S_{p-i}\), and \(\sum_iS_i=0\bmod p\). At a primitive cube root \(x\), these two relations give
+\[
+ V_2(x):=\frac{\sum_{n=1}^{p-1}x^n/n^2}{1-x^p}
+   =(x-x^{-1})\,\xi(p)S_0
+ \quad\text{in characteristic }p .
+\]
+Let \(H(X)=\sum_{n\le(p-1)/2,\ n\ge1}X^n/n^2,\ y=x^{1/2},\ a=y^p\).
+Pairing \(n,p-n\) gives \(H(x)+a^2H(x^{-1})=(1-a^2)V_2(x)\), and pairing \(2n,p-2n\) gives \(H(x)+aH(x^{-1})=4(1-a)V_2(y)\). Since \(y=x^{-1}\) and \(V_2(y)=-V_2(x)\), these imply \(H(x)-H(x^{-1})=-3V_2(x)\). The cutoff correction from \(\sum_{n\le(p-1)/2}\xi(n)/n^2\) to \(\sum_{n\le\lfloor p/6\rfloor}J(n)/9\) is \(-1+4=3\) in both prime classes. Finally Faulhaber's formula gives \(H_{\lfloor p/3\rfloor}^{(2)}=\xi(p)B_{p-2}(1/3)/2\bmod p\), by reflection of the odd polynomial \(B_{p-2}\) about \(1/2\). The denominator is prime to \(p\), as its degree is \(p-2\). This proves \eqref{eq:excluded}.
+One can isolate this extra value by a change in the pole lists alone. Use the same \(2m\) fractional indices \(1\le j<3m,\ 3\nmid j\) for both rows and columns. Every off-diagonal product has \(\eta_a=\eta_b=1\), hence is a rational difference. On the diagonal write \(j=3u+r,\ r=\pm1\). Subtracting \(rJ\) gives the difference of
+\(\sum_{i=1}^u((t+i+r/3)^{-2}+(t+1-i-r/3)^{-2})\). Thus the coefficient of \(J\) is the invertible diagonal matrix \(D=\diag(r)\). Define \(K_L^{(2)}(b)\) by \eqref{eq:moment} with \(F,\gamma_c\) replaced by \(J,27-3b/2\). The same reflection and Cauchy factorization apply, with unit denominators in the range of \eqref{eq:eigen}. For \(m\ge2,\ L=2m,\ 9m<p<18m\), the rational matrix \((2/3)D^{-1}K_{2m}^{(2)}(0)\) has the unique eigenvalue of geometric multiplicity greater than \(m\)
+\[
+ b=B_{p-2}(1/3)\pmod p,\qquad
+ \dim\ker K_{2m}^{(2)}(b)=2m-|\lfloor p/6\rfloor-2m|.
+\]
+For \(m=4\) the two pole choices give eigenvalues \(2\) and \(6\) at \(43\), and \(11\) and \(3\) at \(47\), each of geometric multiplicity seven. The cubic norm and the odd character thus correspond to two different ways to share poles on exactly the same grid.
+\paragraph{The complementary matrix in characteristic zero.}\label{sec:quadraticrank}
+The characteristic-zero kernel of \(K_L^{(2)}(b)\) again has dimension at most one, for all \(m\ge1,\ L\ge m\). To see this, its off-diagonal divided differences give the values \(g_j=S_j(z)-S_j(L)\) up to one common constant. All \(2m\) fractional nodes now have first derivatives. Write \(G(v)=H(v^2)\) for their Hermite interpolant, so \(G'(j/3)=-K_{jj}^{(2)}\). At each of the \(2m-2\) positive unit edges the added slope term in \(rJ\) is constant along the edge. Differencing the displayed primitive of the diagonal gives \(-k_t'(v)\), so \eqref{eq:indexslide} holds also to first order. On the central edge \(-1/3\) to \(2/3\), evenness reverses the slope at \(1/3\), exactly compensating the change of \(r\) from \(+1\) to \(-1\). The primitive at \(j=2\) is \(-k_t'(-1/3)\), and at \(j=1\) it is zero. Two independent kernel vectors would therefore force the polynomial \eqref{eq:testpoly}, of degree at most \(4m-4\), to have \(4m-2\) zeros with multiplicity. This again forces a rational primitive, excluded by the nonzero discrete residue in Theorem~\ref{thm:corankone}. Appendix~\ref{sec:quadraticheight} uses this rank statement to count primes for the second pole choice as well.
+The two pole choices also explain the change of weight from one to two. For odd \(p\nmid M\), \(d\ge1\), define \(V_{p,d}\) on nonidentity \(M\)-th roots by integrating \(u_p^d\) against Coleman's measure \(\mu_x\), whose value on \(j+p^r\Z_p,\ 0\le j<p^r\), is \(x^j/(1-x^{p^r})\) \cite[Prop.~2.1]{besser}. Thus \(V_{p,1}=\mathcal L_p\). Reduction modulo \(p^r\) replaces the integral by the finite sum of these ball values times \(u_p(j)^d\). Pairing \(j,p^r-j\) gives \(V_{p,d}(x^{-1})=(-1)^{d+1}V_{p,d}(x)\). With \(H_d(X)=\sum_{j=1}^{(p^r-1)/2}u_p(j)^dX^j\), the two pairings used above yield at once
+\[
+ H_d(x)-(-1)^dH_d(x^{-1})
+ \equiv(2+D_{p^r})V_{p,d}(x)-2^dD_{p^r}(\sigma V_{p,d})(x)\pmod{p^r}.
+\]
+Coleman's formula identifies \(\mathcal P_\chi(V_{p,d})=L_p(d,\chi\omega_T^{1-d})\) for a nontrivial primitive character with \(\chi(-1)=(-1)^{d+1}\), where \(\omega_T\) is the Teichmüller character \cite[\S VI]{coleman}. The odd character \(\xi\) occurs at \(d=2\). At level three the normalized projection is \(2V_{p,2}(x)/(x-x^{-1})\). In the square-pole sum, replace each reciprocal by \(u_p\) before squaring and denote the resulting function by \(J_p^*\). The cubic calculation in \eqref{eq:excluded}, now with the cutoff \(p^r\), gives
+\[
+ \sum_{n=1}^{\lfloor p^r/6\rfloor}J_p^*(n)
+ \equiv 27-\frac{27}{2}L_p(2,\xi\omega_T^{-1})\pmod{p^r}\qquad(p>3).
+\]
+The endpoint correction is still \(-1+4=3\bmod p^r\), and the fold is multiplication by \(1-4=-3\) on the odd component. In particular \(9L_p(2,\xi\omega_T^{-1})\) lifts the Bernoulli residue in \eqref{eq:excluded} through every digit. An integer overlap permitted the norm logarithm alone. A fractional overlap has selected the next weight and the opposite parity.
+There is also a way to read the \(r\)-th digit using \(r\) ordinary Bernoulli values. On \(\Z_p^\times\), the polynomial \((1-a^{p-1})^r\) is divisible by \(p^r\). Multiplying its binomial expansion by \(a^{-2}\) expresses the inverse square as a combination of positive powers modulo \(p^r\). Write \(n_j=j(p-1)-1\). For any odd \(n>1\), the projected moment of order \(n-1\) on all of \(\Z_p\) is
+\[
+ M_n=-\frac{2\cdot 3^{n-1}}{n} B_n(1/3).
+\]
+Indeed its exponential generating function is \((e^t-e^{2t})/(1-e^{3t})\), obtained by taking the normalized difference of \(1/(1-xe^t)\) at the two cube roots. The measure gives \(1/(1-xe^t)\) by summing a geometric progression on residue classes modulo \(p^s\) and letting \(s\to\infty\). The generating function of the Bernoulli polynomials then gives \(M_n\). Removing \(p\Z_p\) multiplies this moment by \(1-\xi(p)p^{n-1}\), because \(a\mapsto pa\) sends the measure parameter \(x\) to \(x^p\). Integrating the binomial identity gives the finite interpolation formula
+\[
+ W_p=9L_p(2,\xi\omega_T^{-1})
+ \equiv 9\sum_{j=1}^{r}(-1)^{j-1}\binom rj
+       (1-\xi(p)p^{n_j-1})M_{n_j}\pmod{p^r}.
+\]
+The moments with the displayed Euler factor are \(p\)-integral because they integrate integer-valued functions. At the first digit only \(B_{p-2}(1/3)\) occurs. The second digit also uses \(B_{2p-3}(1/3)\).
+\paragraph{All words and balanced words on three letters.}
+Give the letters \(-1,0,1\) their indicated weights. There are \(3^n\) words of length \(n\), and precisely \(T_n=[X^n](1+X+X^2)^n\) have weight zero. The same cubic cyclotomic polynomial gives \(3\) by evaluation at one and \(T_n\) by taking a coefficient. Both quantities now have an exact interpretation in the pole construction. For each \(p>3\) and every \(k\ge1\),
+\[
+ \begin{aligned}
+ v_p(3^{p^k}-3^{p^{k-1}})=k
+     &\ \Longleftrightarrow\ q_p(3)\ne0,\\
+ v_p(T_{p^k}-T_{p^{k-1}})=2k
+     &\ \Longleftrightarrow\ B_{p-2}(1/3)\ne0\bmod p .
+ \end{aligned}
+\]
+The first equivalence follows by expanding the \(p^{k-1}\)-st power of \(3^{p-1}\). For the second, Pan and Sun proved for every positive integer \(n\) the supercongruence \cite[Thm.~1.1]{pansun}
+\[
+ \frac{T_{pn}-T_n}{(pn)^2}\equiv
+ \frac{T_{n-1}}6\,\xi(p) B_{p-2}(1/3)\pmod p .
+\]
+For the prime-power formula of Pan and Sun \cite[Cor.~1.1]{pansun}, take \(n=p^{k-1}\) and write \(T_n\) as the constant term of \((X^{-1}+1+X)^n\). Frobenius gives \(T_{pu+j}\equiv T_uT_j\bmod p\) for \(0\le j<p\), since the second factor has exponents strictly between \(-p\) and \(p\). Also \(T_{p-1}\equiv[X^{p-1}](1-X)/(1-X^3)=\xi(p)\). Hence \(T_{p^{k-1}-1}\equiv\xi(p)^{k-1}\), and the displayed quotient at \(n=p^{k-1}\) reduces to \(\xi(p)^k B_{p-2}(1/3)/6\). Theorem~\ref{thm:main} gives a lower relative natural density greater than \(0.12301526\) for exact divisibility in the first line at every \(k\) simultaneously. For the second line, Theorem~\ref{thm:quadraticheight} and \eqref{eq:quadraticsharp} give lower relative natural density at least \((97-7\sqrt{141})/160\). The two exceptions can be seen separately at actual primes. Sun recorded the Bernoulli zero at \(205129\) in 2014 \cite{sunseq}.
+\[
+ \begin{array}{r|rr|cc}
+ p & q_p(3) & B_{p-2}(1/3)\bmod p
+   &v_p(3^p-3)&v_p(T_p-1)\\ \hline
+ 11&0&4&2&2\\
+ 205129&85644&0&1&3
+ \end{array}
+\]
+For the last column, \((T_{11}-1)/11^2=212\). At the larger prime the recurrence
+\((n+1)T_{n+1}=(2n+1)T_n+3nT_{n-1}\), starting at \(T_0=T_1=1\), gives
+\((T_p-1)/p^3\equiv79027\bmod p\).
+The occurrence of the same Bernoulli residue can already be seen at \(n=1\). In the identity of Pan and Sun \cite[Lem.~2.1]{pansun}, take \(x=\zeta_3\). The coefficient of \(Y^p\) in \((1+xY)^p(1+x^{-1}Y)^p=(1-Y+Y^2)^p\) is \((-1)^pT_p\). The two end terms sum to \(-1\). For \(0<k<p\) use \(\binom pk^2\equiv p^2/k^2\bmod p^3\), which gives
+\[
+ \frac{T_p-1}{p^2}\equiv
+ -x^{-p}\sum_{k=1}^{p-1}\frac{x^{2k}}{k^2}
+ \equiv \frac{\xi(p)}6 B_{p-2}(1/3)\pmod p .
+\]
+The middle sum is precisely the finite dilogarithm used in \eqref{eq:excluded}, evaluated at the conjugate cube root. The normalized expression is \(3S_0=H_{\lfloor p/3\rfloor}^{(2)}/3\). A second comparison is given by the central binomial sums of Mao and Sun \cite[introduction and Thm.~1.1]{maosun}. With \(H_k=\sum_{j=1}^k1/j\), inserting one factor \(1/k\) changes the value measured by the original pole lists into the value measured by the complementary lists.
+\[
+ \sum_{k=1}^{p-1}\binom{2k}{k}H_k\equiv-\xi(p)q_p(3),\qquad
+ \sum_{k=1}^{p-1}\binom{2k}{k}\frac{H_k}{k}
+   \equiv\frac{\xi(p)}3B_{p-2}(1/3)\pmod p .
+\]
+
+\paragraph{The next digit at Sun's prime.}
+At \(p=205129\) the first digit of the Bernoulli polynomial vanishes, as does the first digit of its Coleman lift \(W_p=9L_p(2,\xi\omega_T^{-1})\). Their residues to two digits are
+\[
+ B_{p-2}(1/3)\equiv11413p,\qquad W_p\equiv144604p\pmod{p^2}.
+\]
+Here is a short certificate for the polynomial value. Put \(h=(p-1)/3,\ n=p-2,\ S(t)=\sum_{a=1}^t a^{n-1}\).
+The points \(-h\) and \(2h+1\) are congruent to \(1/3\bmod p\), and their weighted average with coefficients \(2/3,1/3\) is \(1/3\). Taylor expansion to first order, reflection of the odd Bernoulli polynomial, and its difference equation give
+\[
+ B_n(1/3)\equiv\tfrac{n}{3}\big(S(2h)-2S(h)\big)\pmod {p^2}.
+\]
+Modulo \(p^2\) the two sums \(S(2h),S(h)\) are \(7201463803,36915014840\). The 2014 note in \cite{sunseq} records the correct zero modulo \(p\) and lists \(20060\) for the next digit. The displayed certificate gives \(11413\).
+
+The Coleman digit can also be computed with only \(p-1\) summands. Choose a primitive cube root \(x\bmod p^2\) and put \(A_d=\sum_{a=1}^{p-1}x^a/a^d\). Since \(p\equiv1\bmod3\), \(x^p=x\). Write each unit index below \(p^2\) as \(a+pb\). Expanding its inverse square and using \(\sum_{b=0}^{p-1}b x^b=(p-1)(1-x)/3\) in the defining integral gives
+\[
+ W_p\equiv\frac{18}{x-x^{-1}}\left(\frac{A_2}{1-x}
+                              -\frac{2p(p-1)}{3}A_3\right)\pmod{p^2}.
+\]
+Either cube root gives the stated value. As an independent check, the same integer power sums at degree \(n=2p-3\) give \(B_{2p-3}(1/3)\equiv22462p\bmod p^2\). Taylor expansion still applies here. By von Staudt--Clausen the only Bernoulli coefficient with a possible denominator \(p\) comes from \(B_{p-1}\), and \(p\mid\binom{2p-3}{p-1}\). The two-moment interpolation above now gives \(W_p/p\equiv2\cdot11413-(2/3)\cdot22462\equiv144604\bmod p\).
+\appendix
+\section{Counting divisibility at singular samples}\label{sec:refined}
+The argument on the original interval gave \eqref{eq:firstbound}. We now use the same matrix at primes below \(6m\). Some interpolation nodes there fall on poles. Translating the lower portion of the sampling interval by \(p/6\) moves it off these poles while preserving its endpoint modulo \(p\). Together with a second upper bound on denominators, this raises the lower density above \(1/10\) even before optimizing.
+
+For a large matching \(q\) put \(H=\lfloor q/6\rfloor,\ m=\lceil H/(u+2)\rceil,\ L=H-2m\), where \(5/3\le u\le2\). Thus \(L=um+O(1),\ L\le um\) and \(q=6(u+2)m+O(1)\). The \(2m\) nodes at \(q\) give nonsingularity as in \eqref{eq:anchor}. We first use \(u=11/6\), so \(q=23m+O(1)\).
+\begin{lemma}\label{lem:lifted}
+Let \(3m<p<6m\) be a matching prime, \(h=\lfloor p/6\rfloor,\ \eps_p=\ind_{p\equiv5\bmod6}\), and \(m\le L\le2m\). For nonsingular \(K_L(c)\),
+\begin{equation}\label{eq:rect}
+ \#\{i:s_i>0\}\ \ge\ (3h+\eps_p-L)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume \(3h+\eps_p>L\). Call a fractional index aligned if \(j\equiv p\bmod3\) and opposite otherwise. Keep the integer indices on both sides and all opposite fractional indices. Keep an aligned index only when \(j<p-3m\). A collision of distinct arguments across the two sides requires \(a+b=p\), hence an aligned \(j=p-3i\ge p-3m\). All these have been removed. On one side \(2m\) indices remain. On the other there are \(m\) integer indices and \(2h-m+\eps_p\) fractional ones, since the aligned progression starts at \(1\) or \(2\) according as \(p=6h+1\) or \(6h+5\).
+
+The intervening integer nodes \(h<n\le m\) include genuine poles of some products. Move precisely this part of the sampling lattice by \(-p/6\). Thus set
+\[
+ \alpha=p/6,\qquad \nu_n=\begin{cases}n-\alpha,&h<n\le m,\\ n,&m<n\le L.\end{cases}
+\]
+Every \(\nu_n\) is an ordinary rational evaluation point for every product. For the shifted nodes this holds because \(6\nu_n\) is odd and the possible poles are thirds. Moreover the shifted starting point is exactly \(h-\alpha=z\) or \(z'\). For a retained product \(f=\Delta P+\lambda F\), summing the differences on the two pieces therefore gives the rational identity
+\begin{align}
+ \Sop_L^c(f)+\sum_{h<n\le L} f(\nu_n)
+   ={}&P(m-\alpha)-P(m)+\lambda\left(\gamma_c-\sum_{n=1}^h F(n)\right)
+       \nonumber\\
+     &+\lambda\sum_{h<n\le m}\big(F(n-\alpha)-F(n)\big) \label{eq:shift}
+\end{align}
+using \(P(z')=P(z)\). Any cut for which the indicated rational evaluations exist gives the same identity with that cut in place of \(m\). We cut at \(m\) because it is the last possible integer pole. At a match the middle term belongs to \(p\Z_p\) by \eqref{eq:F}. For \(p>3m+1\), the last sum also belongs to \(p\Z_p\), since \(3n\pm1\) and \(n\) are units for \(1\le n\le m\), and \(\alpha\in p\Z_p\). The first difference has the same property. Indeed \(C_{ab}\) has unit denominator on the retained rectangle. The integer primitives at \(m\) have denominators at most \(2m\) before squaring. In \(S_j(m)\), with \(j=3v+r\), the denominators \(3m+3i+r\) are \(<p\) for retained aligned \(j\), and \(<2p\) of class \(j\not\equiv p\bmod3\) for opposite \(j\). The other positive denominators \(3m+3-3i-r\) are at most \(3m+1\). Reduction at \(m-\alpha\) thus agrees with reduction at \(m\).
+
+At the single boundary \(p=3m+1\), no aligned fractional index remains. For an opposite \(j=3v-1\) the sole term of \(S_j(t)\) with nonunit denominator at \(t=m\) is \(-1/(t+1/3)\), from \(i=1\). By \eqref{eq:primitive} the polar part of \(P(t)\) there is consequently \(-\lambda/(t+1/3)\). Its difference in \eqref{eq:shift} cancels exactly against the \(+1/(t+1/3)\) term of \(\lambda F(t)\) at \(n=m\). All other terms have unit denominators as above.
+
+Thus the retained rectangle is a matrix in \(pM(\Z_p)\) plus the signed sum of \(L-h\) rational outer products at \(\nu_n\). Lemma~\ref{lem:balance} gives at least \(2h+\eps_p+2m-2m-(L-h)=3h+\eps_p-L\) positive directions.
+\end{proof}
+
+\subsection*{A second upper bound on denominators}
+The small-prime cost \(12-G\) and the middle bound \(4-t/3\), \(t=p/m\), in Section~\ref{sec:collision} still apply since \(m\le L\le2m\) for large \(m\). We use the two elementary denominator lists from \cite[\S4]{base} for \(t>3\). Write
+\[
+ R_j(L)=\sum_{k=1}^{L+v}\frac3{3k+r}
+        +\sum_{k=1}^{L-v}\frac3{3k-r},\qquad
+ T_j=S_j(z)-R_j(L)+\eta_j\gamma_c,\quad j=3v+r .
+\]
+Shifting the two finite sums gives \(R_j(L)=S_j(L)+\sum_{n=1}^L O_r(n)\). Hence \(K_{ab}=C_{ab}(T_a-T_b)\) for \(a\ne b\). Mark each occurrence of \(j\) on its own side if \(p\) divides an individual reduced denominator in \(S_j(z)\) or \(R_j(L)\), or divides a sum \(j+k\) or nonzero difference \(j-k\) with the opposite set. Multiplication of each marked row or column by \(p\) clears all entries at this prime. For \(C_{ab}T_a\) the row clears \(T_a\) and the column clears \(C_{ab}\), with the roles reversed for the other term. Both copies pay on a diagonal. The unsquared integer denominators at \(L\) lie in \([1,L+v]\). Thus the number marked bounds \(H_p\).
+
+Put \(u=11/6,\ y=j/(3m)\), so each class of indices has spacing \(1/m\) in \(y\). For \(t>3\), the following are upper bounds for the number marked, divided by \(m\), up to \(O(1/m)\).
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Pole indices & Upper bound\\
+\midrule
+Two integer copies together & \((1-t/6)_+ +(2-t/3)_+\)\\
+Aligned fractional class & \(\min(1,(1+u-t/3)_+)\)\\
+Opposite fractional class & \((u-t/3)_++(1+u-2t/3)_+\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(p>3m\), nonzero index differences are \(<p\) in absolute value, index sums and \(2j\) are \(<2p\), \(3L+j<3p\) and \(3L-j<2p\). These bounds list all possible multiples of \(p\). For integer indices a pole at \(z\) requires \(j\ge p/2\). On the side opposite the aligned class the larger range \(j\ge p-3m\) also covers collisions. An aligned fractional index can be marked only for \(p\le3L+j\), which dominates \(2j\) and \(3m+j\). For an opposite index \(j=3v+r\), the two denominators from \(S_j(z)\) after clearing sixths are \(6i+2r-1\) and \(6i+2r-5\). They are positive and less than \(2p\) in absolute value except that the second can be \(-1\). One is divisible by \(3\) and the other is congruent to \(j\bmod3\), so neither can be a multiple of \(p\). There is no collision. Its shifted denominators of class \(-j\) must reach \(p\) and end at \(3L-j\). Those of class \(j\) must reach \(2p\) and end at \(3L+j\). These conditions give the last two tails in the table.
+
+Adding the three rows and using \eqref{eq:mid} where it is cheaper gives the following upper bound on \(H_p/m\). The first crossing is \(t=4\), and the tail \(1+u-2t/3\) stops at \(17/4\):
+\[
+\begin{array}{c|cccc}
+ t &(3,4] &(4,17/4] &(17/4,6] &(6,17/2]\\ \hline
+ H_p/m\ \le &
+ 4-t/3&26/3-3t/2&(35-5t)/6&17/6-t/3
+\end{array}
+\]
+There is an \(O(1/m)\) error, and beyond the last interval the height is zero. The four areas are \(17/6,119/192,175/64,25/24\). Together with \(12-G\) this yields the global upper coefficient \(C=779/48+(3/2)\log3\).
+
+\subsection*{The fixed endpoint already gives ten percent}
+At \(u=11/6\), \eqref{eq:rect} below \(6m\) and \eqref{eq:pos} above \(6m\) give \(P_p\ge mw(p/m)-O(1)\) at each matching prime in the window. The successive vertices of \(w\) are
+\[
+ (11/3,0),\quad (6,7/6),\quad(11,2),\quad(23,0).
+\]
+The weight vanishes outside this interval. The areas to the left and right of its peak are \(167/18\) and \(12\). After paying the height \(C\), \eqref{eq:balance} leaves mismatch weight with lower coefficient \(M=727/144-(3/2)\log3\).
+
+For \(0<y<2\) write \((a,b)=\{t:w(t)>y\}\). On a sequence of matching primes \(q\) realizing the lower limit \(\delta\), the mismatch mass in this interval divided by \(m\) is at most \(\delta(23-a)+o(1)\), by \(U(q)-U(am)\). Integration in \(y\) gives \(M\le B\delta\), where \(B=24+167/18=599/18\). Indeed \(\int_0^2(11-a)\dd y\) is the area to the left of the peak. Already this proves
+\[
+ \delta\ \ge\ \frac{727-216\log3}{4792}
+              =0.1021910988\ldots>\frac1{10}.
+\]
+For the strict comparison it suffices that \(\log3<11/10\).
+
+\subsection*{The optimized endpoint}
+There is a second upper bound on the mass at each level, given by all the primes in \((am,bm)\). This use of the prime number theorem at each level is the rearrangement in Tuma \cite[Thm.~20]{tuma}. For any \(5/3\le u\le2\) put \(Q=6(u+2)\). The height table follows from the same three index counts for \(t>3\). Its changes of formula occur at
+\[
+ 3,\qquad k=\frac{6(1+2u)}7,\qquad s=\frac{3(u+1)}2,\qquad 6,\qquad 3(u+1).
+\]
+The four upper functions between them are \(4-t/3,\ 5+2u-3t/2,\ 4+u-5t/6,\ 1+u-t/3\). Indeed the two middle-prime estimates cross at \(k\). The second opposite tail stops at \(s\). Here \(k>2u,\ 3<k<s<6\). The weight vertices become \((2u,0),(6,3-u),(6u,2),(Q,0)\). Integrating the height and weight functions as above gives
+\[
+ M(u)=\frac{-71u^2+258u-93}{28}-\frac32\log3,\qquad
+ B(u)=-2u^2+12u+18 .
+\]
+Each level contributes at most \(\min\{b-a,\delta(Q-a)\}+o(1)\), uniformly since the endpoints stay in a compact interval away from zero. Assume \(\delta\le1/8\). Near the peak set \(y=2-v\), so that \(b-a=12v,\ Q-a=12+6v\). The switch between the two upper bounds occurs at \(v=2\delta/(2-\delta)\le2/15<u-1\), within the indicated linear pieces. There is only one switch since \(b-\delta Q-(1-\delta)a\) increases as the level goes down. The improvement is the area of a triangle of height \(12\delta\) and width \(2\delta/(2-\delta)\). Thus
+\begin{equation}\label{eq:strong}
+ M(u)\ \le\ B(u)\delta-\frac{12\delta^2}{2-\delta} .
+\end{equation}
+For fixed \(d\) near \(0.10537\), the concave quadratic \(M(u)-dB(u)\) is maximized at \(u(d)=(129-168d)/(71-56d)\) in our interval. Define \(D_*\) by
+\[
+ M(u(d))-dB(u(d))+\frac{12d^2}{2-d}=0,\qquad
+ 0.105373005<d<0.105373006
+\]
+as its unique root there. To check existence, substitute the two rational endpoints, bounding \(\log3\) by \(2\sum_{j=0}^{39}2^{-(2j+1)}/(2j+1)\) with positive remainder at most \(8/(3\cdot81\cdot2^{81})\). The resulting gaps are respectively in \((3.41,3.42)\cdot10^{-9}\) and \((-2.79,-2.78)\cdot10^{-8}\). The left side is strictly decreasing there since \(B>32\) and the derivative of the last term is less than 2. At \(u=u(D_*)=1.70965981\ldots\), the right side of \eqref{eq:strong} increases on \([0,1/8]\). This proves \(\delta\ge D_*\), including the case \(\delta>1/8\), and completes the estimate from a matching-prime anchor.
+\section{Prime mass on every scale}\label{sec:allscales}
+The prime used in \eqref{eq:anchor} certifies nonsingularity, but ties the scale \(m\) to a matching prime. The pole-index difference equation lets us retain all but at most one row and one column at any prescribed scale. The distinction matters for intervals whose endpoints are specified in advance.
+
+Fix \(5/3\le u\le2\), take \(L=\lfloor um\rfloor\), and choose a nonsingular minor \(B\) of \(K_L(c)\) of size \(N-d\) with \(d\le1\), by Theorem~\ref{thm:corankone}. Choose it in the original rational coordinates, once for the entire scale. All minors of \(B\) are minors of \(K_L(c)\). In particular the row and column denominators in Appendix~\ref{sec:refined} also work for \(B\). In \eqref{eq:sm} and \eqref{eq:mid} the total negative exponent of any square submatrix with nonzero determinant is at most \(N+\rank(p^2 K\bmod p)\), by integral elimination on the submatrix. Also \(\log|\det B|\le O_c(m\log m)\) by the entry bound. If an \(a\)-by-\(b\) rectangle of the full matrix is a multiple of \(p\) plus a matrix of rank at most \(r\), its intersection with \(B\) has sides at least \(a-d,b-d\). Lemma~\ref{lem:balance} therefore gives at least
+\[
+ \big((a-d)+(b-d)-(N-d)-r\big)_+
+ \ \ge\ (a+b-N-r)_+-d
+\]
+positive exponents. Across \(p\le24m+O(1)\) the loss is \(O(m)\). Applying \eqref{eq:balance} to \(B\) now gives, for \emph{every} sufficiently large \(m\),
+\begin{equation}\label{eq:every}
+ \int w_u(t/m)\dd U(t)\ge\big(M(u)-o(1)\big)m,\qquad
+ U(x)=\sum_{\substack{p\le x\\p\in\Et}}\log p .
+\end{equation}
+Here \(w_u\) is zero outside its four vertices \((A,0),(6,3-u),(C,2),(Q,0)\), with \(A=2u,C=6u,Q=6(u+2)\), and is affine between them. Write \(W(u)=\int w_u=-2u^2+12u+6\). The same statement holds for real \(m\), since rounding changes the integral by \(O(1)\).
+\begin{corollary}\label{cor:all}
+For every fixed rational target and every sufficiently large \(x\), the interval \((x,3x]\) contains at least \(x/(28\log x)\) mismatch primes. Their lower relative logarithmic density satisfies
+\begin{equation}\label{eq:log-density}
+ \liminf_{x\to\infty}\frac{1}{\log\log x}
+   \sum_{\substack{p\le x\\p\in\Et}}\frac1p
+ \ \ge\ \frac{629-189\log3}{2576}=0.16357231267\ldots .
+\end{equation}
+Their lower relative natural density exceeds \(0.12301526\).
+\end{corollary}
+\begin{proof}
+For the interval statement take \(u=2\), \(m=5x/36\). In the variable \(t/m\) the interval is \((36/5,108/5]\). The area of \(w_2\) outside it is \(14/5\), by two trapezoids on the left and a triangle on the right. The prime number theorem bounds the weight there by \((14/5+o(1))m\). Inside the interval each weight is at most two. Thus the lower limit of \((U(3x)-U(x))/x\) is at least \((5/72)(139/28-(3/2)\log3-14/5)>1/28\), using \(\log3<11/10\). Dividing by \(\log(3x)\) proves the assertion.
+
+For the logarithmic density, integrate \eqref{eq:every} with measure \(\dd m/m^2\) on \([x/A,y/Q]\) when this interval is nonempty. Each included prime \(p\) contributes at most \(W(u)\log p/p\) upon substituting \(v=p/m\). Therefore
+\[
+ \sum_{\substack{x<p\le y\\p\in\Et}}\frac{\log p}{p}
+ \ \ge\ \frac{M(u)-o_x(1)}{W(u)}\log\frac{Ay}{Qx}.
+\]
+First let \(y\) tend to infinity with large \(x\) fixed, then let \(x\) increase. Partial summation with \(1/\log p\) gives \eqref{eq:log-density} on taking \(u=5/3\).
+
+For natural density the following elementary covering argument avoids any limit of rescaled measures. For a finite list \(a_j>0,\ b_j\ge0,\ 5/3\le u_j\le2\), put \(K(t)=\sum_j b_jw_{u_j}(t/a_j)\). Apply \eqref{eq:every} at \(m=a_jx\) and add. Replace the excess of \(K\) above the indicator of \([0,1]\) by its sum over all primes. The prime number theorem evaluates the normalized excess by its Riemann integral. Moreover \(0\le\#\{p\le x:p\in\Et\}\log x-U(x)\le\pi(x)\log x-\sum_{p\le x}\log p=o(x)\). Thus the lower relative natural density \(d\) satisfies
+\begin{equation}\label{eq:cover}
+ d\ \ge\ \sum_j b_j a_j M(u_j)
+  -\int_0^\infty\big(K(t)-\ind_{[0,1]}(t)\big)_+\dd t .
+\end{equation}
+One ratio already proves \(d>2/17\). For every \(u\) we have \(\sum_{j\ge0}w_u(3^j t)\le2\) for \(t>0\). At most two consecutive copies overlap since \(Q<9A\). On their overlap \(A\le y\le Q/3\), the sum \(w_u(y)+w_u(3y)\) is \(2\) at \(y=A\), because \(3A=C\). Its slope is at most \(1/2+3(-1/6)=0\). Use \(u=5/3,\ a=2/41\) and scales \(a3^{-j}\), each with coefficient \(1/2\). The only excess in \eqref{eq:cover} is the right-hand tip of the largest triangle, of area \(3/656\). First take a finite number of scales and then let it grow. The geometric series gives
+\[
+ d\ge \tfrac{3a}{4}M(5/3)-\tfrac3{656}
+   =\tfrac{2453}{13776}-\tfrac9{164}\log3>\tfrac2{17}.
+\]
+The two ratios used in the finite cover below also have a direct explanation. At \(u=5/3\) the two middle knots are \(6,10\) and the last knot is \(22\). Put \(r=5/11,\ h=3/11\) and \(H(t)=((22-t)_+-(10-t)_+)/12\). The function \(H\) equals one through \(10\) and falls to zero at \(22\). Substitution of the four knots gives
+\[
+ H(t)-\tfrac12 w_{5/3}(t)-rH(t/r)-2hH(t/h)
+ =\frac{(10r-t)_++2(10h-t)_+-3(10/3-t)_+}{12}\ge0 .
+\]
+The inequality follows from convexity of \(v\mapsto(v-t)_+\) and \(r+2h=1\).
+Integrating and applying \eqref{eq:every} gives
+\[
+ E=\liminf_{m\to\infty}\frac1m\int H(t/m)\dd U(t)
+ \ \ge\ \tfrac12 M(5/3)+(r^2+2h^2)E .
+\]
+Up to \(X=41/2\) the weight is at most one. The remaining triangle has area \((22-X)^2/24\).
+The prime number theorem and \(\log3<11/10\) therefore give
+\[
+ d\ge \frac{1}{X}\left(\frac{M(5/3)}{2(1-r^2-2h^2)}
+                  -\frac{(22-X)^2}{24}\right)>\frac3{25}.
+\]
+These two dilations, \(10/22\) and \(6/22\), give the starting scales for the finite cover.
+For the numerical bound in Theorem~\ref{thm:main} the following finite cover uses the middle knots themselves. Set \(a=1/21,\ r=5/11,\ h=3/11\), so \(r,h\) are \(10/22,6/22\). The three rightmost columns use \(0\le j\le8\).
+\[
+\begin{array}{c|ccccccc}
+ a_j/a & 1 & 99/100 & r & h & r^{2+j} & hr^{1+j} & h^2r^j\\
+ u_j & 5/3 & 11/6 & 5/3 & 5/3 & 5/3 & 5/3 & 5/3\\
+ 200b_j & 52&52&47&56&17&53&5
+\end{array}
+\]
+Here is a short way to verify the certificate. Split the integration interval at \(1\) and at the four vertices of each summand. On a segment of length \(l\) whose endpoint excesses are \(e_1,e_2\), charge zero if both are nonpositive and \(l(e_1+e_2)/2\) if both are nonnegative. In the remaining case charge \(l\max(e_1,e_2)^2/(2|e_1-e_2|)\). Summing gives the first bound below. Summing the 31 prescribed masses with the rational logarithm bounds following \eqref{eq:strong} gives the second.
+\[
+ \int_0^\infty (K-\ind_{[0,1]})_+\dd t<\frac{44903429}{10^{10}},
+ \qquad \sum_j b_j a_jM(u_j)>\frac{1275056043}{10^{10}} .
+\]
+Their difference in \eqref{eq:cover} yields \(d>0.12301526\).
+\end{proof}
+The covering inequality also has a quantitative limit. For any measurable \(0\le f\le1\) satisfying \(\int w_u(t/a)f(t)\dd t\ge aM(u)\) for all \(a,u\), the right side of \eqref{eq:cover} is at most \(\int_0^1f\). This follows by multiplying by the covering coefficients and using \(Kf\le\ind_{[0,1]}f+(K-\ind_{[0,1]})_+\). There is such an \(f\) of mass \(749/6000<1/8\). Set \(\rho=41/250,\ l=9/19,\ b=25/48\), and take \(f=\rho,1,0,1\) successively on the four intervals separated by \(l,b,1\). Its mass in \([0,1]\) is \(b-(1-\rho)l\).
+
+Here is an exact verification of all scales. With \(v=1/a\) put
+\begin{align*}
+ P(z,u)&=\tfrac14(z-2u)_+^2-\tfrac16(z-6)_+^2-\tfrac16(z-6u)_+^2+\tfrac1{12}(z-Q)_+^2,\\
+ G(v,u)&=W(u)-M(u)-P(v,u)-(1-\rho)P(lv,u)+P(bv,u).
+\end{align*}
+Since \(P(z,u)=\int_0^z w_u\), the condition is \(G\ge0\). For \(v\ge51\) it is constant in \(v\). On \(0\le v\le51,\ 5/3\le u\le2\), its second derivatives in the two coordinate directions are bounded above by \(3/8,22\), respectively. Indeed \(P_{zz}\) ranges from \(-1/6\) to \(1/2\), and \(P_{uu}\) takes only \(0,2,-10,-4\) off the knots. The first derivatives are continuous there. On the rational grid \(v=i/4\) and \(u=5/3+j/24\), \(0\le i\le204,\ 0\le j\le8\), the minimum after replacing \(\log3\) by \(1.0984\) is \(1327/157500\), by substitution in the two displayed polynomials with positive parts. Interpolating a function with second derivative at most \(B\) on an interval of width \(h\) loses at most \(Bh^2/8\) below its chord. Applying this in each direction costs at most \(71/9216<1327/157500\). This verifies the example and bounds the power of \eqref{eq:cover} independently of the actual distribution of Fermat quotients.
+For other interval ratios the same graph gives an exact criterion. Define
+\[
+ C_u(R)=W(u)-\max_{a>0}\int_a^{Ra}w_u(t)\dd t .
+\]
+If \(M(u)>C_u(R)\), take a maximizing \(a\) and \(m=x/a\) in \eqref{eq:every}. The prime number theorem bounds the weight outside \((x,Rx]\) by \((C_u(R)+o(1))m\). Inside, \(w_u\le2\), so \(U(Rx)-U(x)\ge (M(u)-C_u(R)-o(1))x/(2a)\). Near \(2.83<R<2.84\) the maximizing endpoints lie on the middle rising and last falling pieces. Equating \(w_u(a)=Rw_u(Ra)\) gives \(a=(RQ+C-12)/(R^2+1)\). The outside area and the parameter maximizing \(M(u)-C_u(R)\) near the crossing are
+\[
+ C_u(R)=\frac{R^2u^2-6R^2-6Ru^2+24R+u^2+24u-6}{R^2+1},
+ \qquad u_R=\frac{43R^2-69}{33R^2-56R+33}.
+\]
+The first equality follows by integrating the three affine pieces, the second by differentiating the resulting concave quadratic in \(u\). Substitution with the rational bounds on \(\log3\) used above brackets the crossing \(M(u_R)=C_{u_R}(R)\) at \(2.8333640625<R_*<2.8333640627\). The captured area strictly increases there. Thus every fixed \(R>R_*\) gives \(\gg_R x/\log x\) mismatches in every sufficiently large \((x,Rx]\). This threshold is sharp for \eqref{eq:every} alone. When all the outside areas are at least \(M(u)\), delete the primes in \((x_j,Rx_j]\) from the full set, with \(x_{j+1}/x_j\to\infty\). Every sufficiently large support meets at most one deleted interval. The prime number theorem on the bounded scaled support leaves at least the prescribed area for every weight, even though the deleted intervals contain no surviving primes.
+\section{The base-two quotient on every scale}
+\label{sec:base2}
+Bachmann's five-page paper gives the even-grid matrix and its denominator bound \cite[Table~1, (2.2), Lemmas~1--4]{bach}. Tuma obtained \(1/72\) for rational targets from the earlier four-page version \cite[Prop.~16]{tuma}. We retain the target shift and prove real nonsingularity at every dimension. Eliminating the poles then extends the modular calculation below \(6m\).
+\begin{proposition}\label{prop:base2}
+For each \(c\in\Q\), let \(E=\{p>2:p\nmid\den(c),\ q_p(2)\ne c\bmod p\}\). Then
+\[
+ \liminf_{x\to\infty}\frac{\#\{p\le x:p\in E\}}{\pi(x)}\ge\frac{57}{400},
+ \qquad
+ \liminf_{x\to\infty}\frac1{\log\log x}\sum_{\substack{p\le x\\p\in E}}\frac1p
+ \ge\frac{57}{200}.
+\]
+\end{proposition}
+\paragraph{The two parity blocks.}
+Put \(N=2m,\ \chi_a=\ind_{2\nmid a}\), and write \(\Delta F=F(1/2)-F(1/3)\). For \(1\le a,b\le N\) set
+\[
+ \begin{gathered}
+ F_{a,k}(x)=\sum_{\substack{i\equiv a\bmod 2\\ |i-x|<a}}|i-x|^{-k},
+ \qquad G_a=\Delta F_{a,1},\quad d_a=\Delta F_{a,2},\quad g_a=G_a-2c\chi_a,\\
+ K_{aa}=d_a,\qquad K_{ab}=2a(g_a-g_b)/(b^2-a^2)\quad(a\ne b).
+ \end{gathered}
+\]
+For \(x\in[1/3,1/2]\) the increment \(F_{a+2,k}-F_{a,k}\) is \((a+x)^{-k}+(a+2-x)^{-k}\). Its derivative lies between \(-k(a^{-k-1}-(a+2)^{-k-1})\) and zero. Telescoping for \(b>a\) of the same parity gives
+\[
+ 0<G_a-G_b\le(a^{-2}-b^{-2})/6,\qquad
+ 0<d_a-d_b\le(a^{-3}-b^{-3})/3 .
+\]
+The symmetric matrix \(J_{ab}=\sqrt{b/a}\,K_{ab}\) has the same determinant as \(K\). Within either parity block its off-diagonal entries have absolute value at most \(1/[3(ab)^{3/2}]\), so the off-diagonal part has norm at most \(\sum_{a\ge1}a^{-3}/3\le5/12\). Since \(d_1=7/4,\ d_2=-1106/225\), the odd diagonals are at least \(17/12\) and the even ones at most \(-1106/225\). Thus the odd block is positive definite and the even block negative definite. By restriction to these two \(m\)-dimensional spaces the inertia is \((m,m)\), for every real \(c\).
+\paragraph{The regular entries.}
+Fix \(p>\max(N,11)\) prime to \(\den(c)\), and put \(q=q_p(2)\), \(S=2\Z\cap(p/3,p/2)\), \(r=|S|\). Group the indices by \(u=\min(a,p-a)\). Take \(B\) to be the union of all pairs \(\{u,p-u\}\) and the singletons with \(u\in S\). Write \(R\) for its complement, \(P=(N-(p-1)/2)_+\) for the number of pairs and \(s\) for the number of selected singletons. For \(\mathcal L_{ij}=-K_{ij}/(2i)\) and \(v_t(i)=1/(i^2-t^2)\), on \(i,j\in R\) one has
+\begin{equation}\label{eq:base2regular}
+ \mathcal L_{ij}\equiv\sum_{t\in S}2t\,v_t(i)v_t(j)
+ -\frac{2(c-q)(\chi_i-\chi_j)}{i^2-j^2}\pmod p .
+\end{equation}
+The last term vanishes on the diagonal. Write \(O_a(t)=(t+a)^{-1}+(t-a)^{-1}\). The sample summand is \((O_i-O_j)/(i^2-j^2)\) off the diagonal and \(-((t+i)^{-2}-(t-i)^{-2})/(2i)\) on it. To see why Bachmann's endpoint calculation applies here, each \(a\in R\) satisfies \(a<p/2\), and even \(a\) also satisfies \(a<p/3\). Translate the sums over \(S\) by \(\pm a\). The boundary strips at \(X=p/d,\ d=2,3\), use \(X-a<j<X+a,\ j\equiv a\bmod2\). They avoid \(p\), and avoid zero by the bounds for even \(a\) and by parity for odd \(a\). Write \(p=dQ+\varepsilon\) with \(Q\) even and \(\varepsilon=\pm1\). Substitution \(j=Q+\varepsilon i\) gives \(j-X=\varepsilon(i-1/d)\). Reflecting the lower strip gives \(F_{a,k}(1/d)\). Differences of interval indicators remain valid on overlaps. The interior cancels at order two. At order one the odd-minus-even sum is \(-q\) by \cite[Lemma~1(ii)]{bach}. This gives \eqref{eq:base2regular} with the stated sign.
+\paragraph{Eliminating the poles.}
+In \(\F_p\) put \(h_a=pg_a,\ z_a=p^2d_a\). At \(1/2\) a pole contributes \((2,4)\) when \(a>p/2\). At \(1/3\) subtract \((3,9)\) for even \(a>p/3\), and \((3/2,9/4)\) for odd \(a>2p/3\). Indeed \(0<|di-1|<da<dp\). Among multiples of \(p\), parity and reduction modulo \(d\) select precisely these terms. The reduction \(p^2\mathcal L_{BB}\bmod p\) splits by \(u\) into blocks \(D_u\). For a pair \(a=u,\ b=p-u\), and for \(i\in R,\ j\) in the class of \(u\), respectively,
+\[
+ 2uD_u=\begin{pmatrix}-z_a&h_a-h_b\\ h_a-h_b&z_b\end{pmatrix},
+ \qquad p\mathcal L_{ij}\equiv-h_jv_u(i)\pmod p .
+\]
+For a singleton \(2uD_u=-z_u\). With \(h\) the column of residues in a class, the table gives \(\omega_u=h^{\mathsf T}D_u^{-1}h\). A dash denotes an absent second index.
+\[
+\begin{array}{c c c c c c}
+ |B_u| & u & (h_a,z_a)&(h_b,z_b)&\det(2uD_u)&\omega_u/(2u)\\\hline
+ 1 & u\in S       &(-3,-9)& - &9&1\\
+ 2 & 2\nmid u     &(0,0)&(-1,-5)&-1&0\\
+ 2 & 2\mid u,\ u<p/3 &(0,0)&(1/2,7/4)&-1/4&0\\
+ 2 & u\in S       &(-3,-9)&(2,4)&11&12/11
+\end{array}
+\]
+Each block is invertible. The row factors \(-2i\) relating \(K\) and \(\mathcal L\) are units. Since \(\mathcal L_{BB}^{-1}\) is divisible by \(p^2\) and \(p\mathcal L_{RB}\) is integral, integral row and column operations split off \(\mathcal L_{BB}\). Its Smith exponents are all \(-2\). The remaining block is integral. Its reduction subtracts \(\sum_u\omega_u v_uv_u^{\mathsf T}\) from \eqref{eq:base2regular}. Thus an isolated sample cancels, a paired sample has weight \(-2u/11\), and all other samples retain weight \(2t\). At a match \(c=q\bmod p\) the rank is at most \(r-s\) on \(|R|=N-2P-s\) indices. Hence at least \((N-2P-r)_+\) Smith exponents are positive.
+\paragraph{The density calculation.}
+Put \(v=\den(c)\), \(M_a=N+a\) for odd \(a\) and \(M_a=\max(N+a,3a)\) for even \(a\). With \(D_{aa}=2\operatorname{lcm}(1,\ldots,M_a)\) diagonal, \(A=vDKD\) is integral by \cite[Lemma~4]{bach}, since \(2a/(b^2-a^2)=1/(b-a)-1/(b+a)\) also clears in the shift. Here \(p^2>3N\) and \(p\mid D_{aa}\) precisely for \(a\ge p-N\) or even \(a>p/3\), that is, for \(a\in B\). Thus \(D\) supplies one \(p\) on each active coordinate. The scaled block \(p^2\mathcal L_{BB}\) is invertible over \(\Z_p\) and its Schur complement is unchanged. Thus each match contributes at least \((N-2P-r)_+\log p\) to \(\log|\det A|\). The entries of \(K\) are \(O_c(N)\), and the prime number theorem gives \(2\log\det D=(13+o(1))m^2\) by the integral below. Hence \(\log|\det A|\le(13+o(1))m^2\).
+\[
+ 2\int_0^1\!\bigl(2+2y+\max(2+2y,6y)\bigr)\dd y=13,\qquad
+ w(t)=\max\{0,\min(11t/12-2,\,2-t/12)\}.
+\]
+Since \(r=p/12+O(1)\), the local bound is \(mw(p/m)+O(1)\) on the support of \(w\). Its graph there is the triangle with vertices \((24/11,0),(4,5/3),(24,0)\). By the prime number theorem the total weight over all primes is \((\int w+o(1))m\), where \(\int w=200/11\). Removing the matching primes leaves, for every large \(m\),
+\[
+ \sum_{p\in E} w(p/m)\log p\ge(57/11-o(1))m,\qquad
+ U(x)=\sum_{\substack{p\le x\\p\in E}}\log p .
+\]
+At \(x=24m\) this gives \(U(x)-U(x/11)\ge(57/440-o(1))x\), since \(w\le5/3\). Rounding \(x/24\) costs \(O(\log x)\) at the endpoints. Thus \(d=\liminf U(x)/x\) satisfies \(d\ge57/440+d/11\), which gives the natural-density bound by the prime number theorem. For logarithmic density, multiply the weighted inequality by \(m^{-2}\) and sum up to \(X\). The Riemann sum for the compactly supported, piecewise smooth \(y^{-2}w(1/y)\) gives \(\sum_{m\ge1}w(p/m)/m^2=(\int w)/p+O(p^{-2})\). The resulting lower bound for \(\sum_{p\le24X,\,p\in E}\log(p)/p\) is \((57/200-o(1))\log X\). Partial summation with \(1/\log p\) proves the second assertion.
+
+\section{Interlacing, quadrature and the real spectrum}\label{sec:realproof}
+We prove the assertions about the real sampling formula \eqref{eq:two-grids}. The first \(2m\) points of the two shifted grids allow independent data. The later samples are evaluations outside the interval containing the poles.
+\begin{theorem}\label{thm:realrank}
+Fix \(c\in\R\) with \(|c-\log3|<\pi/\sqrt3\) and fix \(\eps>0\). For all sufficiently large \(m\) depending on \(c,\eps\), and all \(L\ge(1+\eps)m\), the Hankel form \(\ell(UV)\) is negative definite. In this range the minimum number of real nodes in the polynomial variable \(X\) needed for a positive quadrature rule for \(-\ell\) through degree \(2N-2\) is \(N=2m\).
+\end{theorem}
+For \(U\) of degree \(<N=2m\), apply this to \(f_U(t)=2tU(t^2)^2/D(t^2)\), so that \(\Sop_L^c(f_U)=\ell(U^2)\). Order the \(N\) points \(t_i=k+1/6,k+5/6\), \(0\le k<m\), and write \(s_i=t_i^2,\ S(X)=\prod_i(X-s_i)\). Between \(k+1/6\) and \(k+5/6\) lie \(k+1/3,k+2/3\), one from each pole set. Between the second point and the next first point lies the common pole \(k+1\). Consequently each \(D_J\) has one root \(r_i^J\) between \(s_i,s_{i+1}\), with \(r_N^J=m^2>s_N\). In particular \(D(s_i)>0\).
+\[
+ y_i=\operatorname{sgn}(S'(s_i))\sqrt{\frac{2t_i}{D(s_i)}}\,U(s_i),\qquad
+ b_i^2=\frac{D(s_i)}{t_i S'(s_i)^2},\quad b_i>0,\qquad H=\frac{S^2}{D}.
+\]
+These Lagrange coordinates have \(f_U(t_i)=y_i^2\). For \(t>m\), interpolation gives
+\begin{equation}\label{eq:outside}
+ f_U(t)=(v(t)^{\mathsf T}y)^2,\qquad
+ v_i(t)=\frac{\sqrt{tH(t^2)}\,b_i}{t^2-s_i}.
+\end{equation}
+We need its size when the distance from the last pole is a fixed fraction of the interval length. All the requisite weights are finite products. Put
+\[
+ A(z)=\frac{(z+1)^2(z+1/3)(z+2/3)}{(z+1/6)^2(z+5/6)^2},\qquad
+ P_d(j)=\prod_{h=0}^{j-1}A(d+h).
+\]
+For \(d\ge1/6\), \(P_d(j)\asymp(d+j)/d\) uniformly because \(zA(z)/(z+1)>0\) and its logarithm is \(O((1+z)^{-2})\) on \(z\ge1/6\). The logarithms of these factors have bounded sum. For \(\delta=1/6,5/6\) and \(t_i=k+\delta\), direct factorization gives
+\begin{equation}\label{eq:card}
+ t_i b_i^2=\frac{25}{1728}P_\delta(m+k)P_{1-\delta}(m-k-1).
+\end{equation}
+Indeed \(1/H(t^2)=\prod_{h=0}^{m-1}A(h+t)A(h-t)\) and \(A(-z-1)=z^2 A(z)/(z+1)^2\). At \(t_i\) reflect the \(k\) factors with \(h<k\) in the second product. Their additional factor is \((\delta/t_i)^2\). The double pole at \(h=k\), after multiplication by \((t^2-t_i^2)^2\), supplies the remaining constant \(4\delta^2(1-\delta)^2(1/3-\delta)(2/3-\delta)/(1-2\delta)^2=25/1728\). Thus \(b_i^2\ll m^2/t_i\). Interlacing gives \(S(X)/D_J(X)\le(X-s_1)/(X-m^2)\) for \(X>m^2\) by telescoping. For \(L\ge(1+\eps)m\), \(H(L^2)=O_\eps(1)\), so \eqref{eq:outside} gives
+\[
+ \|v(L)\|^2\ll_\eps L^{-3}\sum_i b_i^2
+       \ll_\eps \frac{\log(2m)}m .
+\]
+\begin{proof}[%
+Proof of Theorem~\ref{thm:realrank}]
+
+Put \(\eta=\min(\theta,1-\theta)>0\). Each factor \((X-s_i)/(X-r_i^J)\) is positive and decreasing beyond \(m^2\). Thus \(H(t^2)\) decreases, as does \(\sqrt t/(t^2-s_i)\). Each \(g(t)=v_i(t)v_j(t)\) is positive decreasing. Pair \(n>L\) with \(n-5/6,n-1/6\). The difference between \(g(n)\) and the weighted mean of these two values has absolute value at most \(g(n-1)-g(n)\). Telescoping leaves at most \(v_i(L)v_j(L)\) per entry. Consequently the paired tail contributes at most \(\|v(L)\|^2\|y\|^2\) to the quadratic form. The unpaired shifted nodes below \(L\) contribute at most \(-\eta\|y\|^2\), because they include all \(t_i\). The preceding estimate for \(\|v(L)\|^2\) proves strict negativity for large \(m\).
+
+Finally use the inner product \(\langle U,V\rangle=-\ell(UV)\). Assign an arbitrary value to the next moment \(-\ell(X^{2N-1})\), and define a symmetric operator \(T\) on degrees \(<N\) by \(\langle TU,V\rangle=-\ell(XUV)\). The vectors \(1,T1,\ldots,T^{N-1}1\) equal \(1,X,\ldots,X^{N-1}\), so \(1\) is cyclic. Its spectral measure has \(N\) distinct real nodes and positive weights. Pairing \(T^i1,T^j1\), \(i,j<N\), gives the required quadrature through degree \(2N-2\) \cite{gauss}. Fewer nodes would give a form of rank less than \(N\).
+\end{proof}
+
+There is also a consequence for the spectrum. At \(c=0\) the form is negative definite in this range, since \(\log3<3/2<\pi/\sqrt3\). The coefficient of \(c\) has signature \((m,m)\) by the \(m\) two-dimensional residue blocks in Section~\ref{sec:matrix}. A real change of basis therefore puts the Hankel pencil in the form \(-I+cT\) with \(T\) symmetric and invertible of signature \((m,m)\). Its determinant has \(m\) positive and \(m\) negative roots. All are simple by Theorem~\ref{thm:corankone} and the spectral theorem. These are exactly the eigenvalues of \(-\tfrac29\Lambda^{-1}K_L(0)\). At the primes of Corollary~\ref{cor:spectrum} with \(r\le N-2\), only the Fermat quotient has an eigenspace of dimension at least two.
+\subsection*{Where the real eigenvalues accumulate}
+The numbers \(c_\pm\) are also visible in the spectrum itself. Let \(L\ge(1+\eps)m\) and let \(m\to\infty\). For every \(a>0\), each interval \([c_\pm-m^{-a},c_\pm+m^{-a}]\) contains \(m-O_a(\log^2(2m))\) eigenvalues. In particular the probability measure giving mass \(1/(2m)\) to each eigenvalue converges to \((\delta_{c_-}+\delta_{c_+})/2\). The mean of this limiting measure is \(\log3\).
+
+To see the concentration, in the coordinates \(y\) write the form as \(D_c+E_c\), where \(D_c=-\diag(\theta,1-\theta,\ldots,\theta,1-\theta)\). The exterior part \(E_c\) is the signed sum of the matrices \(v(t)v(t)^{\mathsf T}\) over the three grids in \eqref{eq:two-grids}. Their total squared evaluation norm is at most \(O(m^4)\), a crude bound sufficient here. Indeed for \(1/6\le t-m\le m\), interlacing bounds \(H(t^2)\) by \((t^2/(t^2-m^2))^2\), giving \(\|v(t)\|^2\ll m^3\log(2m)/(t-m)^4\) by \eqref{eq:card}. For \(t>2m\) the bound is \(O(m^2\log(2m)/t^3)\).
+
+Write \(T=t^2\). Divide \(m/3\le T-m^2\le3m^2\) into \(O(\log(2m))\) intervals \([u,2u]\), shortening the last if needed. With \(T_0=m^2+2u\), expand \(1/(T-s_i)\) in powers of \((T_0-T)/(T_0-s_i)\), whose absolute value is at most \(1/2\). In each of the two grid classes separately, impose orthogonality to the \(k\) coefficient vectors with coordinates \(b_i/(T_0-s_i)^j,\ 1\le j\le k\). For \(T\ge4m^2\) use the first \(k\) vectors with coordinates \(b_i s_i^j,\ 0\le j<k\), since \(s_i/T\le1/4\). On the intersection of these subspaces, with orthogonal projection \(\Pi\), the geometric remainders give
+\[
+ \|\Pi v(t)\|\le 2^{-k}\|v(t)\|,\qquad
+ \|\Pi E_c\Pi\|\ll 4^{-k}m^4,\qquad
+ \operatorname{codim}(\operatorname{im}\Pi)=O(k\log(2m)).
+\]
+The constants are uniform for \(c\) near either endpoint. The projected space respects the two diagonal blocks of \(D_c\). Set \(s=m^{-a}\) and choose \(k=O_a(\log(2m))\) large enough that the middle bound is less than \(\sqrt3\,s/(4\pi)\). At \(c_+-s\) the form is then negative on the projected space. At \(c_++s\) it is positive on the retained coordinates of the second grid class, of dimension at least \(m-O_a(\log^2(2m))\). Since the pencil is congruent to \(-I+cT\), the increase in the positive index counts exactly the positive roots crossed, with a possible endpoint root counted in the closed interval. At \(c_-\) use the first class and traverse the interval in the opposite direction. This proves the assertion. The bound comes from approximating the actual exterior evaluations of the same Cauchy matrix.
+For example at \(m=24,L=48\), twenty eigenvalues lie in \((-0.71519,-0.71518)\) and twenty in \((2.91241,2.91242)\). One can certify these counts using only rational arithmetic. At the four endpoints in the order just given the positive indices of the form are \(20,0,0,20\), obtained by symmetric elimination. All forty roots counted in the two intervals are distinct.
+\subsection*{How large must the denominators be?}
+One might hope to express the spectrum in coordinates with very small denominators. Its characteristic polynomial gives a lower bound which is independent of all choices of basis. Put \(L=5m\) and let \(f_m(X)\) be the monic characteristic polynomial of \(-\tfrac29\Lambda^{-1}K_L(0)\). Write \(d_m\) for the least positive integer with \(d_m f_m\in\Z[X]\). Then
+\begin{equation}\label{eq:intrinsic-height}
+ \liminf_{m\to\infty}\frac{\log d_m}{m^2}
+   \ \ge\ 8+\frac1{32}\log(12/11),\qquad \log d_m=O(m^2).
+\end{equation}
+The two bounds come from the same rational spectrum. At the real place many roots lie exponentially close in pairs. At the finite places the reduction has a large eigenspace for every prime in an entire interval.
+
+First retain the first \(\lfloor11m/12\rfloor\) coordinates in each of the two real grids. Their \(s_i\) are at most \((11m/12)^2\). Impose orthogonality to \(b_i s_i^j\), \(0\le j<\lfloor m/12\rfloor\), separately on each grid. Each retains dimension at least \(5m/6-O(1)\). For every exterior sample \(T=t^2>m^2\) the geometric expansion of \(1/(T-s_i)\) now has ratio at most \((11/12)^2\). By \eqref{eq:outside} and the preceding \(O(m^4)\) bound, the norm of the projected exterior form is \(O(m^4(11/12)^{4\lfloor m/12\rfloor})\) near either endpoint. Put \(\sigma=(11/12)^{m/4}\). This norm is \(o(\sigma)\). At \(c_+-\sigma\) the form is negative on the entire retained space, so its positive index is at most \(m/3+O(1)\). At \(c_++\sigma\) it is positive on the retained second grid, giving index at least \(5m/6-O(1)\). The change of index puts at least \(m/2-O(1)\) roots within \(\sigma\) of \(c_+\). The same proof, traversing the interval in reverse, works at \(c_-\).
+
+All roots have at most polynomial size in \(m\). Here is a direct bound for the two Cauchy blocks of \(\Lambda^{-1}\). Their node lists interlace as \(x_1<y_1<\cdots<x_m<y_m\), after transposition if necessary. Put \(P=\prod(X-x_i),Q=\prod(X-y_i)\). The residues of \(Q/P\) are all negative and those of \(P/Q\) all positive. Expansion at infinity gives the same sum of their absolute values, \(S=\sum(y_i-x_i)=O(m^2)\), in either list. Rational interpolation gives the absolute inverse Cauchy entry
+\[
+ \frac{|Q(x_i)/P'(x_i)|\,|P(y_j)/Q'(y_j)|}{|x_i-y_j|}
+ \le 9S^2 .
+\]
+Indeed the rational function with denominator \(Q\) and values \(\delta_{hi}\) at \(x_h\) has numerator \(Q(x_i)P(X)/((X-x_i)P'(x_i))\). Take its residue at \(y_j\) and use \(|x_i-y_j|\ge1/9\). The row factors and the entries of \(K_L(0)\) also have polynomial size by \eqref{eq:primitives}. Hence the claimed root bound. For sufficiently large \(m\) the discriminant \(\Delta_m=\operatorname{disc}(f_m)\) is positive and equals the squared product of all root differences. There are at least \(m^2/4-O(m)\) pairs of distance at most \(2\sigma\) inside the two clusters. The remaining \(O(m^2)\) pairs contribute at most \(O(m^2\log m)\) to its logarithm. It follows that
+\[
+ \log\Delta_m\le-\big(\tfrac18\log(12/11)-o(1)\big)m^3 .
+\]
+
+\begin{lemma}\label{lem:resultant}
+If nonzero polynomials \(P,Q\in\Z_p[Y]\) of degrees \(n,l\) belong to \((p,Y)^a,(p,Y)^b\) respectively, with \(0\le a\le n,\ 0\le b\le l\), then
+\(v_p(\operatorname{Res}(P,Q))\ge ab\), allowing infinite valuation.
+\end{lemma}
+\begin{proof}
+In coefficient row \(i\) of the Sylvester determinant, the column \(Y^jP\) has valuation at least \(a+j-i\), and \(Y^jQ\) has valuation at least \(b+j-i\). In the first \(a+b\) rows, the smallest possible sum of the column weights is the sum of the lists \(a,\ldots,a+b-1\) and \(b,\ldots,a+b-1\). Subtract \(\sum_{i=0}^{a+b-1}i\) to get \(ab\). All later entries are integral.
+\end{proof}
+For \(18m<p<42m\) all sample denominators are units. In fact for samples beyond \(L\) one has \(3n+3m\le3h+3m<p\), and for the earlier samples \(3n+3m\le18m<p\). At the true quotient the corank is therefore \(k=2m-|h-5m|\) by \eqref{eq:loewner}. For an integer lift \(q\) of the quotient, integral row elimination makes \(k\) rows of \((q+Y)I+\tfrac29\Lambda^{-1}K_L(0)\) vanish modulo \((p,Y)\). Thus \(f_m(q+Y)\in(p,Y)^k\) and its derivative lies in \((p,Y)^{k-1}\) when \(k\ge1\). Lemma~\ref{lem:resultant} gives \(v_p(\Delta_m)\ge k(k-1)\), also true for \(k=0\). Multiplying these inequalities over the whole interval bounds the numerator. The prime number theorem gives
+\[
+ \log\operatorname{num}(\Delta_m)\ge
+ \left(\int_{18}^{42}(2-|t/6-5|)^2\dd t-o(1)\right)m^3
+ =(32-o(1))m^3 .
+\]
+Since \(d_m^{\,2N-2}\Delta_m\) is the discriminant of the integer polynomial \(d_m f_m\), these two estimates give the lower bound in \eqref{eq:intrinsic-height}. For the upper bound use the original affine pencil \(P(X)=K_{5m}(0)+(9/2)X\Lambda\). Its determinant is \(\det((9/2)\Lambda) f_m(X)\). Multiply \(P(X)\) by \(D=2\operatorname{lcm}(1,\ldots,18m)^2\). The formulas \eqref{eq:primitives}--\eqref{eq:moment} show that all coefficients become integers, and \(\log D=O(m)\). The leading coefficient of its determinant has absolute value \(\exp(O(m^2))\) by the determinant expansion and is a multiple of \(d_m\). Thus the quadratic scale in the denominator estimates is already present in the spectrum.
+\section{Eliminating the Fibonacci coordinate at level five}\label{sec:elim}
+What can the construction say about the base-five Fermat quotient alone? The construction gives a nonzero integer with a prescribed factor \(p^{(s-r)^2}\) at every matching prime of the chosen sign in the window for which \(r<s\). The exponent uses only the interval length \(r\) and the minor size \(s\), so the Fibonacci quotient can vary with the prime.
+
+Fix \(c\in\Q,\ \chi\in\{1,-1\},\ L=8m,\ N=3m,\ s=N-2\). Use the level-five pencil \eqref{eq:odddata} with \(z=-1/10\) for \(\chi=1\) and \(z=-3/10\) for \(\chi=-1\). Express its offsets by \eqref{eq:five} with \(q_p(5)=c\) and the Fibonacci quotient replaced by an indeterminate \(T\). Thus
+\[
+ \gamma_1=\tfrac58((15+\chi)T+(5-\chi)c)+5\chi,\qquad
+ \gamma_2=\tfrac58((15-\chi)T+(5+\chi)c)+\tfrac56(5-4\chi).
+\]
+There is a computable nonzero integer \(R=R_{m,\chi,c}\), depending only on the displayed parameters, with
+\begin{equation}\label{eq:eliminant}
+ \prod_{\substack{50m<p<110m,\ (5/p)=\chi\\
+         p\nmid\den(c),\ q_p(5)=c\bmod p}}
+    p^{(s-|\lfloor p/10\rfloor-L|)_+^2}\ \mid\ R .
+\end{equation}
+Here is a construction. Let \(K_0+TK_1\) denote the matrix in the original normalization (row factor \(-2a/5\)). Its \(s\)-minors have no common complex zero, by the level-five bound \(d\le2\). One has degree \(s\). In fact \(K_1\) comes from three distinct class constants and zero slopes. Corank two would give a pair of maximum degree \(N-2\) whose plain divided difference in \eqref{eq:testpoly} has \(2N-4\) zeros and degree at most \(2N-6\). The resulting periodic rational function would be constant. At least two whole classes would disagree, forcing \(4m\) zeros of its denominator, an impossibility.
+
+Put \(U=\operatorname{lcm}(1,\ldots,10m),\ V=\operatorname{lcm}(1,\ldots,45m),\ d=24\den(c)\). The matrix \(dUV K_0+dU XK_1\) is integral. The off-diagonal factor is \(5((b-a)^{-1}-(b+a)^{-1})\). The reciprocal denominators from \(z\) and \(L\) are at most \(10m\) and \(45m\) after clearing tenths and fifths, respectively. On the common integer nodes the unsquared denominators divide \(U\). Choose a degree-\(s\) minor \(A(X)\) of this scaled matrix. For each root of \(A\) take a minor nonzero there. A linear combination \(B(X)\) of these and \(A\) can be chosen of degree \(s\), coprime to \(A\), with coefficients of combination in \(\{0,\ldots,s+1\}\). The forbidden choices are at most \(s+1\) hyperplanes. The product of their linear forms cannot vanish on this whole grid by univariate interpolation in each variable. Take \(R=\operatorname{Res}(A,B)\).
+
+At a prime in \eqref{eq:eliminant} the scales are units and the specialized matrix at \(X=Vf_p\) has rank \(r=|\lfloor p/10\rfloor-L|\), by interval sampling. Choose an integer lift \(x\) of \(Vf_p\). With \(e=(s-r)_+\), every \(s\)-minor belongs to \((p,X-x)^e\), since elementary row operations make at least \(e\) rows vanish modulo this ideal. Lemma~\ref{lem:resultant} applied to \(A(x+Y),B(x+Y)\) gives \(v_p(R)\ge e^2\).
+
+For instance \(m=2,\chi=-1,\ c=3588\) meets both \(p=163,167\), with Fibonacci quotients \(160,44\), respectively. After clearing the common denominator of the matrix, the two quartics on rows \(1,2,5,6\) and columns \(3,4,5,8\) or \(3,4,5,9\) have a resultant of valuation exactly \(16\) at both primes.
+
+The remaining issue in this method is quantitative. The corresponding unscaled rational resultant has ordinary absolute value at most \(\exp(O_c(m^2\log(2m)))\), by the determinant bounds on its minors and on the Sylvester matrix. Scaling multiplies it by \((dU)^{2s^2}V^{s^2}\), giving \(\log|R|\le(585+o_c(1))m^3\). Summed over the two signs, the full prime weight available in \eqref{eq:eliminant} has coefficient \(\int_{50}^{110}(3-|t/10-8|)^2\dd t=180\) by the ordinary prime number theorem. The two crude upper bounds sum to \(1170\). A density bound for the base-five quotient alone requires a further height saving or a stronger source of divisibility.
+\section{Avoiding a rational Bernoulli value at one third}\label{sec:quadraticheight}
+\begin{theorem}\label{thm:quadraticheight}
+Fix \(b\in\Q\). Among the primes, the set \(E_b=\{p>3:p\nmid\den(b),\ B_{p-2}(1/3)\not\equiv b\bmod p\}\) has lower relative natural density at least \(3/2-\sqrt2\) and lower relative logarithmic density at least \(1/8\).
+\end{theorem}
+\begin{proof}
+Put \(I_m=\{1\le j<3m:3\nmid j\}\), \(N=2m\), and \(K_L=K_L^{(2)}(b)\). By \hyperref[sec:quadraticrank]{the characteristic-zero rank argument for repeated fractional poles}, for each \(m\) we can choose a nonsingular square submatrix \(M_m\) of \(K_m\) of size \(N-\delta\), \(\delta\in\{0,1\}\). Fix its row and column sets before varying \(p\). Write \(j=3u+r\), \(r=\pm1\). We use the two primitive sums
+\[
+ \begin{aligned}
+ S_j(t)&=\sum_{i=1}^u\bigl((t+i+r/3)^{-1}-(t+1-i-r/3)^{-1}\bigr),\\
+ T_j(t)&=\sum_{i=1}^u\bigl((t+i+r/3)^{-2}+(t+1-i-r/3)^{-2}\bigr).
+ \end{aligned}
+\]
+Both are invariant under \(t\mapsto-1-t\). For \(p>3\), \(p\nmid\den(b)\), put \(h=\lfloor p/6\rfloor\), \(z=-1/6\), \(z_p=h-p/6\). Thus \(z_p=z\) or \(-1-z\). With \(U=S_a-S_j\) and \(C_{aj}=6a/(j^2-a^2)\), the entries of \(K_h\) are
+\[
+ \begin{aligned}
+ (K_h)_{aj}&=C_{aj}\bigl(U(z_p)-U(h)\bigr) &&(a\ne j),\\
+ (K_h)_{jj}&=T_j(z_p)-T_j(h)
+       +r\left(27-\tfrac32b-\sum_{n=1}^hJ(n)\right).
+ \end{aligned}
+\]
+At a matching prime, where \(b\equiv B_{p-2}(1/3)\), the last parenthesis vanishes modulo \(p\) by \eqref{eq:excluded}. For \(2m<p<6m\) keep the indices
+\[
+ \mathcal G=\{j\in I_m:j\equiv-p\bmod3\}
+       \cup\{j\in I_m:j\equiv p\bmod3,\ j<p-3h\}.
+\]
+All denominators in \(S_j,T_j\) for \(j\in\mathcal G\) are units at \(h\). Indeed \(3h+3i+r\le3h+j\) is below \(p\) in class \(p\), and below \(2p\) in class \(-p\), where it cannot equal \(p\). Also \(3h+3-j\le3h+3-3i-r\le3h-r\) lies strictly between \(-p\) and \(p\), since \(3h+3>p/2\) and \(j<3p/2\). Its residue modulo three excludes zero. The same denominators are units at \(z_p\equiv h\bmod p\). This proves vanishing of the retained diagonal at a match and of each off-diagonal entry with \(a^2\not\equiv j^2\bmod p\).
+
+If \(a^2\equiv j^2\bmod p\) and \(a\ne j\), the factor \(C_{aj}=3((j-a)^{-1}-(j+a)^{-1})\) can lose one power of \(p\). The numerator then gains a second power. To see this, let \(u_p(x)=x^{-1}\) for \(x\in\F_p^\times\), and \(u_p(0)=0\). The same Bernoulli polynomial that supplies the target supplies a primitive. Put \(F(X)=B_{p-2}(X)/2\bmod p\). Its coefficients are \(p\)-integral, and the Bernoulli difference formula gives \(F(x+1)-F(x)=-x^{p-3}=-u_p(x)^2\) on all of \(\F_p\), including zero. Set \(A(v)=F(1+h+v)+F(1+h-v)\). Differentiating in \(t\) and telescoping gives
+\[
+ S'_j(h)=\sum_{i=1}^u\left(-\frac1{(h+i+r/3)^2}
+                   +\frac1{(h+1-i-r/3)^2}\right)
+       \equiv A(j/3)-A(r/3)\pmod p .
+\]
+The evenness of \(A\) identifies both initial values \(A(\pm1/3)\), and also the two final values when \(a^2\equiv j^2\). Hence \(U'(h)\equiv0\bmod p\). Expansion of the unit reciprocals yields \(U(z_p)-U(h)\equiv-(p/6)U'(h)\bmod p^2\). Since \(0<|j\pm a|<6m<p^2\), this proves that the colliding entry still vanishes modulo \(p\). Thus at a match the whole \(\mathcal G\)-square of \(K_h\) lies in \(pM(\Z_p)\).
+
+Write \(\epsilon=\ind_{p\equiv5\bmod6}\). For \(p=6h+1\) the retained indices in class \(p\) are \(1,4,\dots,3h-2\). For \(p=6h+5\) they are \(2,5,\dots,3h+2\). Thus \(g=m+h+\epsilon\) indices remain. By \eqref{eq:transport}, moving the cut from \(h\) to \(m\) adds a rational matrix of rank at most \(m-h\). Within the chosen minor at least \(g-\delta\) rows and \(g-\delta\) columns remain. Lemma~\ref{lem:balance} gives at least \((2g-N-(m-h)-\delta)_+=(3h+2\epsilon-m-\delta)_+\) positive Smith exponents. For \(p>6m\) the whole \(K_h\) vanishes modulo \(p\) at a match because \(3h+j<p\) and \(a+j<p\) for all indices. The bound on the minor is then \((2m-|h-m|-\delta)_+\). Together these bounds give \(m w(p/m)-O(1)\) positive directions at each matching prime in the support of
+\[
+ w(t)=
+ \begin{cases}
+ (t-2)/2,&2\le t\le6,\\
+ (18-t)/6,&6\le t\le18,\\
+ 0,&t\notin[2,18].
+ \end{cases}
+ \qquad \int_0^\infty w(t)\,\dd t=4+12=16 .
+\]
+
+It remains to bound the negative Smith mass \(H_p\) of \(M_m\). For \(2m<p<6m\), call the following indices free and mark both copies of every other index:
+\[
+ \begin{array}{ll}
+ j\equiv-p\bmod3,&3m-p<j<2p-3m,\\
+ j\equiv p\bmod3,&j<p-3m .
+ \end{array}
+\]
+Every free index belongs to \(\mathcal G\), so the free block of \(K_h\) is integral for any \(p\)-integral \(b\), since only the diagonal entries used the match. For \(h<n\le m\), the free sample denominators \(3n\pm j\) are units. In class \(p\), \(3n+j<p\). In class \(-p\), \(|3n-j|<p\) and \(3n+j<2p\) has the wrong residue modulo three to equal \(p\). Transport gives integrality of the free block at \(m\).
+
+A free index cannot have the same square modulo \(p\) as a marked one. Indeed every free \(j\) is \(<p\). In class \(-p\) the only possible distinct partner is \(p-j\), because \(p+j\) and \(2p-j\) are multiples of three and \(2p>3m\). The map \(j\mapsto p-j\) interchanges the endpoints of the free interval. A free index of class \(p\) requires \(p>3m\), and \(j<p-3m\) rules out any partner \(p-j\) in the list. Hence a mixed entry has integral \(C_{aj}\) and loses at most one \(p\) from the simple reciprocals. An entry with two marks loses at most two. Multiplying every marked row and column by \(p\) thus clears the matrix at \(p\). The number of marks bounds \(H_p\) by \eqref{eq:balance}, since the same factors clear every subdeterminant.
+
+For \(2m<p<3m\) the free interval in class \(-p\) contains \(p-2m+O(1)\) indices. For \(3m<p<6m\) every index in this class is free and at most \(2m-p/3+O(1)\) indices of class \(p\) are marked. At smaller primes use \(H_p\le4m\lfloor\log_p X\rfloor+N v_p(\den b)\), \(X=6m+6\). The term from the fixed target denominator contributes \(O_b(m)\) in total after weighting by \(\log p\). Indeed each simple denominator after clearing sixths or thirds is at most \(X\) in absolute value. Diagonal terms use squares and off-diagonal terms products of two simple reciprocals. Primes \(p\le\sqrt X\) cost \(o(m^2)\), and the primes between \(6m\) and \(X\) also cost \(o(m^2)\). The prime number theorem, with both copies of each marked index counted, gives
+\[
+ m^{-2}\sum_p H_p\log p
+ \le 8+\int_2^3(8-2t)\,\dd t+\int_3^6(4-2t/3)\,\dd t+o(1)=14+o(1).
+\]
+The primitive sums give entries \(O_b(m)\), so \(\log|\det M_m|\le O_b(m\log m)\). The product formula in \eqref{eq:balance} therefore bounds the total positive Smith mass, with weights \(\log p\), by \((14+o(1))m^2\). The prime number theorem supplies total available weight \((16+o(1))m^2\), and the \(O(1)\) loss per prime contributes \(O(m)\). The difference must come from the primes in \(E_b\). Thus at every scale
+\[
+ \sum_{p\in E_b} w(p/m)\log p\ \ge\ (2-o(1))m .
+\]
+Rounding extends this inequality to real \(m\) because \(w\) is Lipschitz and supported on \([2,18]\). At most two consecutive terms of \(\sum_{j\ge0}w(3^jt)\) are positive. On their overlap \(2\le y\le6\), \(w(y)+w(3y)=(y-2)/2+(18-3y)/6=2\). Apply the inequality at \(m=x/(18\cdot3^j)\), \(0\le j\le J\), with weights \(1/2\). Its left side is bounded by \(\sum_{p\le x,\,p\in E_b}\log p\). First let \(x\to\infty\), then \(J\to\infty\). The lower limit of this sum divided by \(x\) is at least \(\frac1{18}\sum_{j\ge0}3^{-j}=1/12\). For the stronger bound, cap the same geometric sum at \(X m\), with \(6\le X\le18\). Its half-weight equals one up to \(6m\), then equals \((18-t/m)/12\) up to \(18m\). The prime number theorem bounds the weighted mass beyond \(Xm\) by \((18-X)^2m/24+o(m)\). The geometric scales force total mass at least \((3/2-o(1))m\). Dividing by \(Xm\) gives
+\[
+ \underline d(E_b)\ge\frac{3/2-(18-X)^2/24}{X}
+       =\frac32-\sqrt2\quad\text{at }X=12\sqrt2 .
+\]
+Here and above, the log-mass bound gives the relative prime-count bound by \(\pi(x)\sim x/\log x\).
+
+For the logarithmic density integrate the scale inequality against \(\dd m/m^2\) from a fixed sufficiently large \(m_0\) to \(x/18\). Substitution \(t=p/m\) shows that each \(p\le x\) contributes at most \(16\log p/p\), while the integrated lower bound is \((2-o(1))\log x\). This gives the first inequality below. Partial summation with weight \(1/\log p\) gives the second.
+\[
+ \liminf_{x\to\infty}\frac{1}{\log x}
+  \sum_{\substack{p\le x\\p\in E_b}}\frac{\log p}{p}\ge\frac18,
+ \qquad
+ \liminf_{x\to\infty}\frac{1}{\log\log x}
+  \sum_{\substack{p\le x\\p\in E_b}}\frac1p\ge\frac18.\qedhere
+\]
+\end{proof}
+\subsection{The sharp natural density bound from the triangular weight}\label{sec:quadraticsharp}
+For the weight \(w\) of Section~\ref{sec:quadraticheight}, consider all sets of primes \(E\) satisfying the inequality on the left at every large real scale. The best possible conclusion on the right is
+\begin{equation}\label{eq:quadraticsharp}
+ \sum_{p\in E}w(p/m)\log p\ge(2-o(1))m
+ \quad\Longrightarrow\quad
+ \underline d(E)\ge d_\triangle:=\frac{97-7\sqrt{141}}{160}=0.08674753\ldots .
+\end{equation}
+In particular this improves the natural density bound for \(E_b\) in Theorem~\ref{thm:quadraticheight}.
+
+\emph{The lower bound.} Combine copies \(c_j w(t/a_j)\), \(j\ge0\), so that successive copies add to one on their overlap. Their slopes there are \(c_j/(2a_j)\) and \(-c_{j+1}/(6a_{j+1})\), and the sum of the intercepts is \(3c_{j+1}-c_j\). Thus cancellation of the slopes forces \(a_{j+1}/c_{j+1}=a_j/(3c_j)\). Height one forces \(c_{j+1}=(1+c_j)/3\). Write
+\[
+ r_j=3^{-j},\qquad c_j=\tfrac12+\eta r_j,\qquad
+ a_j=A r_jc_j,\qquad B(t)=\sum_{j\ge0}c_j w(t/a_j).
+\]
+Take \(0<\eta<3/125\). Since \(3<a_j/a_{j+1}<9\), only adjacent copies overlap. At \(6a_j\) the excess above one is \(2\eta r_j\). The left and right slopes give distances \(4A\eta r_j^2,12A\eta r_j^2\) to height one. Thus the total area above one is \(\sum_j16A\eta^2r_j^3=216A\eta^2/13\). Normalize the cutoff to one and take \(A(3+18\eta)<1<18Ac_0\). Beyond the cutoff only the first tent remains, with area \((18Ac_0-1)^2/(12A)\). Apply the scale inequality in \eqref{eq:quadraticsharp} at scales \(a_j x\), \(j\le J\). To bound the contribution in excess of the mass through \(x\), charge \((B-1)_+\) below the cutoff and \(B\) above it to all primes. The prime number theorem bounds the cost by \(x\) times the two areas plus \(o(x)\). Let \(x\to\infty\) first and then \(J\to\infty\). Summing the geometric series gives
+\[
+ \underline d(E)\ge
+ 2\sum_{j\ge0}c_j a_j-\frac{216A\eta^2}{13}-\frac{(18Ac_0-1)^2}{12A}
+ =3c_0-\frac{1}{12A}-AC,\qquad C=6+\frac{99\eta}{4}+\frac{540\eta^2}{13}.
+\]
+Choose \(A=(12C)^{-1/2}\). The bound becomes \(3/2+3\eta-\sqrt{C/3}\). Its stationary point is the positive root of \(11520\eta^2+6864\eta-169=0\), namely \(\eta=(13\sqrt{141}-143)/480\). Here \(0.0236<\eta<0.0237\) and \(0.112<A<0.113\) verify the cutoff conditions. Substitution gives \(1/8-21\eta/13=d_\triangle\).
+
+\emph{An attaining prime set.} First replace primes by a density \(f\) taking values zero and one. Let \(G(0)=G'(0)=0\), \(G''=f\). Integrating the tent twice by parts, its inequality \(\int w(t/m)f(t)\dd t\ge2m\) becomes \(D(x)\ge0\), where \(x=2m\) and
+\[
+ D(x)=G(9x)-4G(3x)+3G(x)-3x^2,\quad
+ D''(x)=81f(9x)-36f(3x)+3f(x)-6 .
+\]
+Thus \(D\) is convex wherever \(f(9x)=1\), concave on the gaps. We seek equality at the scales of the lower bound. Rescaling to \(A=1\) gives the contacts \(x_i=2r_ic_i=r_i(1+2z_i)\), where \(z_i=\eta r_i\). We place one stationary zero in each convex piece. For \(i\ge-1\) use the parabolas \(P_i(t)=t^2/2-h_i t+k_i\) with
+\[
+ h_i=r_i\left(\frac{21}8+\frac{63z_i}{52}\right),\qquad
+ k_i=r_i^2\left(\frac{63}{16}+\frac{189z_i}{52}+\frac{567z_i^2}{520}\right).
+\]
+These coefficients give \(P_{i-1}(9x)-4P_i(3x)+3P_{i+1}(x)-3x^2=21(x-x_i)^2\), by comparing powers of \(x\). Join consecutive parabolas by their common tangent of slope \(v_i\), from \(e_i\) on \(P_i\) to \(s_{i-1}\) on \(P_{i-1}\). The tangency equations give
+\[
+ v_i=\frac{k_{i-1}-k_i}{h_{i-1}-h_i}-\frac{h_{i-1}+h_i}{2},
+ \qquad e_i=v_i+h_i,\qquad s_{i-1}=v_i+h_{i-1}\qquad(i\ge0).
+\]
+Use \(P_i\) on \([s_i,e_i]\), its tangent on the following gap, and \(P_{-1}\) from \(s_{-1}\) to infinity. The slopes tend to zero at the origin. To check the ordering, write \(z=z_i\). Substitution gives
+\[
+ \frac{e_i}{r_i}-\frac{27}{8}=\frac{27z(48z+13)}{13(24z+13)},\qquad
+ 9-\frac{s_{i-1}}{r_i}=\frac{3(169-4992z-11520z^2)}{104(24z+13)}>0.
+\]
+The last numerator is positive even at \(z=\eta\), by its quadratic equation. Hence \(s_{i-1}<9r_i\), \(e_i\ge27r_i/8\). Since \(1<1+2z_i<9/8\), the points \(x_i,3x_i,9x_i\) lie inside arcs \(i+1,i,i-1\), respectively. Every gap has length \(h_{i-1}-h_i>0\). Taking \(G\) to be this joined curve gives \(D(x)=21(x-x_i)^2\) near each \(x_i\). Every convex piece thus has minimum zero. Concavity gives \(D\ge0\) between them. At \(T=s_{-1}\) the cumulative density divided by \(T\) is
+\[
+ \frac{G'(T)}T=\frac{v_0}{s_{-1}}=
+ \frac{2(1224\eta^2+507\eta+169)}{11520\eta^2+12480\eta+3887}
+ =d_\triangle .
+\]
+Finally set \(X_n=3^{n^2}\), \(n\ge2\). On \([X_n/n,X_n]\) place \(f(Tt/X_n)\). Elsewhere take density one. Each \([x,9x]\) meets at most one modified block, so its density dominates a rescaling of \(f\) throughout that window. The mean density through \(X_n\) differs from \(d_\triangle\) by at most \(1/n\). Select all primes in the filled intervals. Since the arc endpoints are comparable to successive powers of three, every window contains \(O(1)\) boundaries. The prime number theorem and partial summation therefore replace its tent integral by the prime sum with uniform error \(o(x)\). For the mean at \(X_n\), discard \([0,\epsilon X_n]\) at cost \(O(\epsilon X_n)\) and apply the same argument to the remaining \(O_\epsilon(1)\) intervals. Letting \(\epsilon\downarrow0\) proves attainment in \eqref{eq:quadraticsharp}.
+\paragraph{Sources and verification.}
+The construction and earlier bounds are due to the project drafts cited below. Prior results on avoidance of nonzero rational targets include Matsusaka--Seki \cite[Thm.~8.1]{ms} and Evans \cite[Thm.~1.2(i)]{evans}. Tuma \cite[Prop.~16]{tuma} treats quantitative avoidance for the base-two quotient. The arguments here use only the ordinary prime number theorem as a prime-distribution input. The English and Japanese texts were prepared with AI assistance. The accompanying \texttt{verify\_thirds.py} checks the new identities, the local estimates and the numerical bounds. The proofs above establish the assertions with unbounded parameters.
+\begin{thebibliography}{99}\small
+\bibitem{short} HRN3KS project, \emph{A short proof of positive lower density for base-three non-Wieferich primes}, \href{https://github.com/HRN3KS/non-wieferich-primes-base3/blob/b768f0e6f563fef6f731884606a5e455dcceabb7/non_wieferich_base3.tex}{short elementary proof, revision \texttt{b768f0e}} (2026).
+\bibitem{counting} HRN3KS project, \emph{Counting base-three non-Wieferich primes by finite interpolation}, \href{https://github.com/HRN3KS/non-wieferich-primes-base3/blob/1bf855a4ebd37f53ecdc3c7186de3adfbf8611a5/non_wieferich_base3.tex}{elementary counting proof, revision \texttt{1bf855a}} (2026).
+\bibitem{base} HRN3KS project, \emph{Non-Wieferich primes to base 3}, \href{https://github.com/HRN3KS/non-wieferich-primes-base3/blob/1dcdf91c86df6be25a7bdb3b458bfe683f17cd69/non_wieferich_base3.tex}{main manuscript, revision \texttt{1dcdf91}} (2026).
+\bibitem{wss} HRN3KS project, \emph{A positive density of non-Wall--Sun--Sun primes}, \href{https://github.com/HRN3KS/non-wall-sun-sun-primes/blob/5d8262fdffe93acf789507ad75077d7c5362228c/non_wall_sun_sun_elementary.tex}{elementary proof, revision \texttt{5d8262f}} (2026).
+\bibitem{general} HRN3KS project, \href{https://github.com/HRN3KS/non-wieferich-primes-base3/blob/1dcdf91c86df6be25a7bdb3b458bfe683f17cd69/research/general/common_matrix.md}{\emph{Interval harmonic sums and a common matrix for integer bases}} and \href{https://github.com/HRN3KS/non-wieferich-primes-base3/tree/1dcdf91c86df6be25a7bdb3b458bfe683f17cd69/research/base5}{base-five notes} (in Japanese), revision \texttt{1dcdf91} (2026).
+\bibitem{loewner} B.\,D.\,O. Anderson and A.\,C. Antoulas, \href{https://doi.org/10.1016/0024-3795(90)90140-8}{Rational interpolation and state-variable realizations}, \emph{Linear Algebra Appl.} \textbf{137--138} (1990), 479--509.
+\bibitem{artin} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/09I7}{Artin--Schreier extensions, Tag 09I7}.
+\bibitem{gao} S. Gao, \href{https://www.math.clemson.edu/~sgao/papers/RS.pdf}{A new algorithm for decoding Reed--Solomon codes}, in \emph{Communications, Information and Network Security}, Kluwer (2003), 55--68.
+\bibitem{recon} C. D'Andrea, T. Krick and A. Szanto, \href{https://arxiv.org/abs/1211.6895}{Subresultants, Sylvester sums and the rational interpolation problem}, arXiv:1211.6895.
+\bibitem{prony} S. Kunis, T. Peter, T. R\"omer and U. von der Ohe, \href{https://doi.org/10.1016/j.laa.2015.10.023}{A multivariate generalization of Prony's method}, \emph{Linear Algebra Appl.} (2016).
+\bibitem{finite} M. Avitabile and S. Mattarei, \href{https://arxiv.org/abs/1809.01237}{Generalized finite polylogarithms}, \emph{Glasgow Math. J.} \textbf{63} (2021), 66--80.
+\bibitem{entropy} T. Leinster, \href{https://doi.org/10.4310/CNTP.2021.v15.n2.a2}{Entropy modulo a prime}, \emph{Commun. Number Theory Phys.} \textbf{15} (2021), 279--314.
+\bibitem{bach} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes}, \href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1} (2026).
+\bibitem{chen} S. Chen and M.\,F. Singer, \href{https://arxiv.org/abs/1203.4200}{Residues and telescopers for rational functions}, \emph{Adv. Appl. Math.} \textbf{49} (2012), 111--133.
+\bibitem{dobson} J.\,B. Dobson, \href{https://arxiv.org/abs/1405.5463}{On the Andrews congruence for the Fibonacci quotient}, \emph{Fibonacci Quart.} \textbf{52} (2014), 314--317.
+\bibitem{evans} D. Evans, \emph{Irrationality of finite logarithms in a congruence-class ad\`ele ring}, \href{https://arxiv.org/abs/2607.27774v2}{arXiv:2607.27774v2} (2026).
+\bibitem{lerch} M. Lerch, \href{https://dml.cz/handle/10338.dmlcz/501571}{Zur Theorie des Fermatschen Quotienten}, \emph{Math. Ann.} \textbf{60} (1905), 471--490.
+\bibitem{mats} T. Matsusaka, \emph{One of the numbers \(Z_{\mathcal A}(3)\) and \(Z_{\mathcal A}(5)\) is non-zero}, \href{https://arxiv.org/abs/2611.36287v1}{arXiv:2611.36287v1} (2026).
+\bibitem{ms} T. Matsusaka and S. Seki, \href{https://arxiv.org/abs/2604.25566}{Some results on naive transcendence in the ring of integers modulo infinitely large primes}, \emph{J. Aust. Math. Soc.} (2026).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.5.E9}{\S5.5, equation 5.5.9} (multiplication formula for the digamma function).
+\bibitem{digamma} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.7.E6}{digamma series, equation 5.7.6}, \href{https://dlmf.nist.gov/5.5}{recurrence, reflection, and multiplication, \S5.5}, and \href{https://dlmf.nist.gov/5.11.E2}{asymptotics, equation 5.11.2}.
+\bibitem{asakura} M. Asakura, \href{https://doi.org/10.5802/jtnb.1250}{New \(p\)-adic hypergeometric functions and syntomic regulators}, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{35} (2023), 393--451, Thms.~2.7 and~2.9.
+\bibitem{besser} A. Besser, \href{https://arxiv.org/abs/math/0006051}{Finite and \(p\)-adic polylogarithms}, \emph{Compositio Math.} \textbf{130} (2002), 215--223, Prop.~2.1.
+\bibitem{coleman} R. F. Coleman, \href{https://doi.org/10.1007/BF01399500}{Dilogarithms, regulators and \(p\)-adic \(L\)-functions}, \emph{Invent. Math.} \textbf{69} (1982), 171--208.
+\bibitem{pansun} H. Pan and Z.-W. Sun, \href{https://doi.org/10.3934/fcnt.2026012}{Supercongruences for central trinomial coefficients}, \emph{Front. Comb. Number Theory} \textbf{2} (2026), 55--62.
+\bibitem{sunseq} Z.-W. Sun, \href{https://oeis.org/A245089}{OEIS A245089}, the residues of \(B_{p-2}(1/3)\), comment of 13 December 2014.
+\bibitem{maosun} G.-S. Mao and Z.-W. Sun, \href{https://arxiv.org/abs/1412.0523}{Two congruences involving harmonic numbers with applications}, \emph{Int. J. Number Theory} \textbf{12} (2016), 527--539.
+\bibitem{baker} A. Baker, \href{https://doi.org/10.1112/S0025579300003971}{Linear forms in the logarithms of algebraic numbers}, \emph{Mathematika} \textbf{13} (1966), 204--216.
+\bibitem{brumer} A. Brumer, \href{https://doi.org/10.1112/S0025579300003703}{On the units of algebraic number fields}, \emph{Mathematika} \textbf{14} (1967), 121--124.
+\bibitem{mahler} K. Mahler, \href{https://ems.press/books/dms/252/4974}{Ein Beweis der Transzendenz der \(P\)-adischen Exponentialfunktion}, \emph{J. reine angew. Math.} \textbf{169} (1932), 61--66.
+\bibitem{morita} Y. Morita, \href{https://doi.org/10.15083/00039754}{A \(p\)-adic analogue of the \(\Gamma\)-function}, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} \textbf{22} (1975), 255--266.
+\bibitem{liu} J.-C. Liu, \href{https://doi.org/10.1017/S0004972718000278}{Supercongruences involving \(p\)-adic gamma functions}, \emph{Bull. Aust. Math. Soc.} \textbf{98} (2018), 27--37, \S2.
+\bibitem{skula} L. Skula, \href{https://dml.cz/handle/10338.dmlcz/120531}{Fermat and Wilson quotients for \(p\)-adic integers}, \emph{Acta Math. Inform. Univ. Ostraviensis} \textbf{6} (1998), 167--181, Thms.~3.4 and~4.2.
+\bibitem{shiratani} K. Shiratani, \href{https://www.jstage.jst.go.jp/article/kyushumfs/28/1/28_1_59/_article}{On certain values of \(p\)-adic \(L\)-functions}, \emph{Mem. Fac. Sci. Kyushu Univ. Ser. A} \textbf{28} (1974), 59--82.
+\bibitem{gausspsi} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.4.E19}{Gauss's formula at rational arguments, equation 5.4.19}, and \href{https://dlmf.nist.gov/5.9.E16}{digamma integral, equation 5.9.16}.
+\bibitem{gauss} G. H. Golub and J. H. Welsch, \href{https://www.ams.org/journals/mcom/1969-23-106/S0025-5718-69-99647-1/}{Calculation of Gauss quadrature rules}, \emph{Math. Comp.} \textbf{23} (1969), 221--230.
+\bibitem{pade} G.\,D. Allen, C.\,K. Chui, W.\,R. Madych, F.\,J. Narcowich and P.\,W. Smith, \href{https://doi.org/10.1017/S0004972700043641}{Pad\'e approximation and gaussian quadrature}, \emph{Bull. Austral. Math. Soc.} \textbf{11} (1974), 63--69.
+\bibitem{bass} H. Bass, \href{https://doi.org/10.1017/S0027763000026258}{Generators and relations for cyclotomic units}, \emph{Nagoya Math. J.} \textbf{27} (1966), 401--407, Thm.~2.
+\bibitem{conrad} M. Conrad, \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa93/aa9315.pdf}{On explicit relations between cyclotomic numbers}, \emph{Acta Arith.} \textbf{93} (2000), 67--76.
+\bibitem{tuma} O. Tuma, \emph{Quantitative Avoidance of Rational Values by Finite Zeta Residues}, v1.0 (2026), \href{https://doi.org/10.5281/zenodo.24615455}{doi:10.5281/zenodo.24615455}.
+\bibitem{williams} H.\,C. Williams, \href{https://doi.org/10.1016/0012-365X(91)90298-G}{Some formulas concerning the fundamental unit of a real quadratic field}, \emph{Discrete Math.} \textbf{92} (1991), 431--440.
+\end{thebibliography}
+\end{document}
